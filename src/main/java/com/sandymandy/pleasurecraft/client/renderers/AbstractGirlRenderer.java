@@ -1,19 +1,16 @@
 package com.sandymandy.pleasurecraft.client.renderers;
 
-import com.mojang.datafixers.util.Either;
 import com.sandymandy.pleasurecraft.entity.base.SceneEntity;
 import com.sandymandy.pleasurecraft.networking.C2S.BonePosSyncC2SPacket;
-import com.sandymandy.pleasurecraft.registries.PleasureCraftDataTickets;
 import com.sandymandy.pleasurecraft.util.renderer.OffsetVertexConsumer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.EntityRendererFactory;
-import net.minecraft.client.render.entity.state.LivingEntityRenderState;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ModelTransformationMode;
 import net.minecraft.item.ShieldItem;
 import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.Identifier;
@@ -26,46 +23,33 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
-import software.bernie.geckolib.renderer.base.GeoRenderState;
 import software.bernie.geckolib.renderer.layer.BlockAndItemGeoLayer;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
-public abstract class AbstractGirlRenderer<T extends SceneEntity, R extends LivingEntityRenderState & GeoRenderState> extends GeoEntityRenderer<T, R> {
+public abstract class AbstractGirlRenderer<T extends SceneEntity> extends GeoEntityRenderer<T> {
 
 
     protected ItemStack mainHandItem;
 
     public AbstractGirlRenderer(EntityRendererFactory.Context renderManager, GeoModel<T> model) {
         super(renderManager, model);
-        this.addRenderLayer(new BlockAndItemGeoLayer<>(this) {
+        this.addRenderLayer(new BlockAndItemGeoLayer<T>(this) {
             private float heldItemScale = 1.0F;
 
             @Override
-            protected List<RenderData<R>> getRelevantBones(R renderState, BakedGeoModel model) {
-                List<RenderData<R>> list = new ArrayList<>();
-
-                // Weapon bone
-                list.add(new RenderData<>(
-                        "weapon",
-                        ItemDisplayContext.THIRD_PERSON_RIGHT_HAND,
-                        (bone, state) -> {
-                            // Return Either<ItemStack, BlockState>
-                            ItemStack stack = AbstractGirlRenderer.this.mainHandItem;
-                            return Either.left(stack);
-                        }
-                ));
-
-                return list;
+            @Nullable
+            protected ItemStack getStackForBone(GeoBone bone, T entity) {
+                if (bone.getName().equals("weapon")) {
+                    return AbstractGirlRenderer.this.mainHandItem;
+                }
+                return null;
             }
 
             @Override
-            public void addRenderData(T animatable, Void relatedObject, R renderState) {
-                // You don’t need extra data for this layer,
-                // but you could attach custom tickets if needed
+            protected ModelTransformationMode getTransformTypeForStack(GeoBone bone, ItemStack stack, T entity) {
+                // Always treat it as if held in the right hand
+                return ModelTransformationMode.THIRD_PERSON_RIGHT_HAND;
             }
 
             @Override
@@ -73,9 +57,9 @@ public abstract class AbstractGirlRenderer<T extends SceneEntity, R extends Livi
                     MatrixStack matrices,
                     GeoBone bone,
                     ItemStack stack,
-                    ItemDisplayContext displayContext,
-                    R renderState,
+                    T entity,
                     VertexConsumerProvider bufferSource,
+                    float tickDelta,
                     int light,
                     int overlay
             ) {
@@ -96,7 +80,7 @@ public abstract class AbstractGirlRenderer<T extends SceneEntity, R extends Livi
                 matrices.scale(this.heldItemScale, this.heldItemScale, this.heldItemScale);
 
                 // Call parent to actually render
-                super.renderStackForBone(matrices, bone, stack, displayContext, renderState, bufferSource, light, overlay);
+                super.renderStackForBone(matrices, bone, stack, entity, bufferSource, tickDelta, light, overlay);
             }
 
         });
@@ -105,35 +89,24 @@ public abstract class AbstractGirlRenderer<T extends SceneEntity, R extends Livi
     }
 
     @Override
-    public void addRenderData(T animatable, Void relatedObject, R renderState) {
-        renderState.addGeckolibData(PleasureCraftDataTickets.IS_STRIPPED, animatable.isStripped());
-        renderState.addGeckolibData(PleasureCraftDataTickets.IS_IN_SCENE, animatable.isSceneActive());
-        renderState.addGeckolibData(PleasureCraftDataTickets.GIRL_ID, animatable.getGirlID());
-        renderState.addGeckolibData(PleasureCraftDataTickets.ENTITY_ID, animatable.getId());
-        renderState.addGeckolibData(PleasureCraftDataTickets.GIRL_FIRST_PASSENGER, animatable.getFirstPassenger());
-        renderState.addGeckolibData(PleasureCraftDataTickets.GIRL_MAIN_HAND_STACK, animatable.getMainHandStack());
-        renderState.addGeckolibData(PleasureCraftDataTickets.GIRL_BONE_VISIBILITY, animatable.boneVisibility);
-        renderState.addGeckolibData(PleasureCraftDataTickets.GIRL_BONE_UV_OFFSETS, animatable.boneUVOffsets);
-        renderState.addGeckolibData(PleasureCraftDataTickets.GIRL_BONE_TEXTURE_OVERRIDES, new HashMap<>(animatable.boneTextureOverrides));
-        renderState.addGeckolibData(PleasureCraftDataTickets.PLAYER_TEXTURES, new HashMap<>(animatable.playerTexture));
-        renderState.addGeckolibData(PleasureCraftDataTickets.PASSENGER_BONE_NAME, animatable.passengerBoneName);
+    public void defaultRender(MatrixStack poseStack, T animatable, VertexConsumerProvider bufferSource,
+                              @Nullable RenderLayer renderType, @Nullable VertexConsumer buffer,
+                              float partialTick, int packedLight) {
+        super.defaultRender(poseStack, animatable, bufferSource, renderType, buffer, partialTick, packedLight);
     }
 
     @Override
-    public void defaultRender(R renderState, MatrixStack poseStack, VertexConsumerProvider bufferSource, @Nullable RenderLayer renderType, @Nullable VertexConsumer buffer) {
-        super.defaultRender(renderState, poseStack, bufferSource, renderType, buffer);
-    }
+    public void preRender(MatrixStack poseStack, T entity, BakedGeoModel model,
+                          VertexConsumerProvider bufferSource, VertexConsumer buffer,
+                          boolean isReRender, float partialTick, int packedLight,
+                          int packedOverlay, int color) {
+        this.mainHandItem = entity.getMainHandStack();
 
-    @Override
-    public void preRender(R renderState, MatrixStack poseStack, BakedGeoModel model, @Nullable VertexConsumerProvider bufferSource, @Nullable VertexConsumer buffer, boolean isReRender, int packedLight, int packedOverlay, int renderColor) {
-        this.mainHandItem = renderState.getGeckolibData(PleasureCraftDataTickets.GIRL_MAIN_HAND_STACK);
+        super.preRender(poseStack, entity, model, bufferSource, buffer, isReRender,
+                partialTick, packedLight, packedOverlay, color);
 
-        super.preRender(renderState, poseStack, model, bufferSource, buffer, isReRender, packedLight, packedOverlay, renderColor);
-
-        Map<String, Boolean> boneVisibility = renderState.getGeckolibData(PleasureCraftDataTickets.GIRL_BONE_VISIBILITY);
-
-        if (boneVisibility != null) {
-            for (Map.Entry<String, Boolean> entry : boneVisibility.entrySet()) {
+        if (entity.boneVisibility != null) {
+            for (Map.Entry<String, Boolean> entry : entity.boneVisibility.entrySet()) {
                 String boneName = entry.getKey();
                 boolean isVisible = entry.getValue();
 
@@ -146,34 +119,29 @@ public abstract class AbstractGirlRenderer<T extends SceneEntity, R extends Livi
     }
 
     @Override
-    public void renderFinal(R renderState, MatrixStack poseStack, BakedGeoModel model, VertexConsumerProvider bufferSource, @Nullable VertexConsumer buffer, int packedLight, int packedOverlay, int renderColor) {
-        String passengerBoneName = renderState.getGeckolibData(PleasureCraftDataTickets.PASSENGER_BONE_NAME);
+    public void renderFinal(MatrixStack matrices, T entity, BakedGeoModel model,
+                            VertexConsumerProvider vertexConsumers, VertexConsumer vertexConsumer,
+                            float tickDelta, int light, int overlay, int color) {
 
-        GeoBone bone = getGeoModel().getBone(passengerBoneName).get();
+        GeoBone bone = getGeoModel().getBone(entity.passengerBoneName).get();
 
         Vector3d bonePos = bone.getWorldPosition();
         Vec3d passengerBonePos = new Vec3d(bonePos.x, bonePos.y, bonePos.z);
-        ClientPlayNetworking.send(new BonePosSyncC2SPacket(renderState.getGeckolibData(PleasureCraftDataTickets.ENTITY_ID), passengerBonePos));
-        super.renderFinal(renderState, poseStack, model, bufferSource, buffer, packedLight, packedOverlay, renderColor);
+        ClientPlayNetworking.send(new BonePosSyncC2SPacket(entity.getId(), passengerBonePos));
+        super.renderFinal(matrices, entity, model, vertexConsumers, vertexConsumer,
+                tickDelta, light, overlay, color);
     }
 
     @Override
-    public void applyRenderLayers(R renderState,
-                                  MatrixStack poseStack,
-                                  BakedGeoModel model,
-                                  @Nullable RenderLayer renderType,
-                                  VertexConsumerProvider bufferSource,
-                                  @Nullable VertexConsumer buffer,
-                                  int packedLight,
-                                  int packedOverlay,
-                                  int renderColor) {
+    public void applyRenderLayers(MatrixStack poseStack, T animatable, BakedGeoModel model, @Nullable RenderLayer renderType, VertexConsumerProvider bufferSource, @Nullable VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay, int renderColor) {
+
 
         // First call super to run normal layers
-        super.applyRenderLayers(renderState, poseStack, model, renderType, bufferSource, buffer, packedLight, packedOverlay, renderColor);
+        super.applyRenderLayers(poseStack, animatable, model, renderType, bufferSource, buffer, partialTick, packedLight, packedOverlay, renderColor);
 
         // Now perform overlays for any bones needing a texture override
-        Map<String, Identifier> boneTexOverrides = renderState.getGeckolibData(PleasureCraftDataTickets.GIRL_BONE_TEXTURE_OVERRIDES);
-        Map<String, Identifier> playerTextures = renderState.getGeckolibData(PleasureCraftDataTickets.PLAYER_TEXTURES);
+        Map<String, Identifier> boneTexOverrides = animatable.boneTextureOverrides;
+        Map<String, Identifier> playerTextures = animatable.playerTexture;
 
         if (boneTexOverrides != null && !boneTexOverrides.isEmpty()) {
             for (Map.Entry<String, Identifier> e : boneTexOverrides.entrySet()) {
@@ -188,7 +156,7 @@ public abstract class AbstractGirlRenderer<T extends SceneEntity, R extends Livi
                     VertexConsumer overrideBuffer = bufferSource.getBuffer(overrideLayer);
 
                     // call GeoEntityRenderer's implementation directly to draw this bone with overrideBuffer
-                    super.renderRecursively(renderState, poseStack, bone, overrideLayer, bufferSource, overrideBuffer, false, packedLight, packedOverlay, renderColor);
+                    super.renderRecursively(poseStack, animatable, bone, overrideLayer, bufferSource, overrideBuffer, false, partialTick, packedLight, packedOverlay, renderColor);
                 });
             }
         }
@@ -204,26 +172,21 @@ public abstract class AbstractGirlRenderer<T extends SceneEntity, R extends Livi
                     RenderLayer playerLayer = RenderLayer.getEntityTranslucent(playerTex);
                     VertexConsumer playerBuffer = bufferSource.getBuffer(playerLayer);
 
-                    super.renderRecursively(renderState, poseStack, bone, playerLayer, bufferSource, playerBuffer, false, packedLight, packedOverlay, renderColor);
+                    super.renderRecursively(poseStack, animatable, bone, playerLayer, bufferSource, playerBuffer, false, partialTick, packedLight, packedOverlay, renderColor);
                 });
             }
         }
     }
 
     @Override
-    public void renderRecursively(R renderState,
-                                  MatrixStack poseStack,
-                                  GeoBone bone,
-                                  RenderLayer renderType,
-                                  VertexConsumerProvider bufferSource,
-                                  VertexConsumer buffer,
-                                  boolean isReRender,
-                                  int packedLight,
-                                  int packedOverlay,
+    public void renderRecursively(MatrixStack poseStack, T animatable, GeoBone bone,
+                                  RenderLayer renderType, VertexConsumerProvider bufferSource,
+                                  VertexConsumer buffer, boolean isReRender,
+                                  float partialTick, int packedLight, int packedOverlay,
                                   int renderColor) {
 
-        Map<String, Identifier> boneTexOverrides = renderState.getGeckolibData(PleasureCraftDataTickets.GIRL_BONE_TEXTURE_OVERRIDES);
-        Map<String, Vec2f> boneUVOffsets = renderState.getGeckolibData(PleasureCraftDataTickets.GIRL_BONE_UV_OFFSETS);
+        Map<String, Identifier> boneTexOverrides = animatable.boneTextureOverrides;
+        Map<String, Vec2f> boneUVOffsets = animatable.boneUVOffsets;
 
         // Skip rendering this bone in the base pass if it has a texture override
         if (boneTexOverrides != null && boneTexOverrides.containsKey(bone.getName())) {
@@ -242,7 +205,7 @@ public abstract class AbstractGirlRenderer<T extends SceneEntity, R extends Livi
             }
         }
 
-        super.renderRecursively(renderState, poseStack, bone, renderType, bufferSource,
-                targetBuffer, isReRender, packedLight, packedOverlay, renderColor);
+        super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource,
+                targetBuffer, isReRender, partialTick, packedLight, packedOverlay, renderColor);
     }
 }

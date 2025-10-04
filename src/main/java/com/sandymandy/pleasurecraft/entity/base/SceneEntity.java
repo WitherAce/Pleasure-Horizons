@@ -26,13 +26,9 @@ import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import software.bernie.geckolib.animatable.manager.AnimatableManager;
-import software.bernie.geckolib.animatable.processing.AnimationController;
-import software.bernie.geckolib.animatable.processing.AnimationTest;
-import software.bernie.geckolib.animation.Animation;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.*;
 import software.bernie.geckolib.animation.keyframe.event.KeyFrameEvent;
+import software.bernie.geckolib.animation.keyframe.event.SoundKeyframeEvent;
 import software.bernie.geckolib.animation.keyframe.event.data.SoundKeyframeData;
 
 import java.util.List;
@@ -234,7 +230,7 @@ public class SceneEntity extends AbstractGirlEntity{
         return list.get(RANDOM.nextInt(list.size()));
     }
 
-    private PlayState setSceneAnimIfChanged(AnimationTest<?> state, String anim, Animation.LoopType loop) {
+    private PlayState setSceneAnimIfChanged(AnimationState<?> state, String anim, Animation.LoopType loop) {
         if (anim == null || anim.isEmpty()) return null;
 
         // Only reset if different from last
@@ -388,7 +384,7 @@ public class SceneEntity extends AbstractGirlEntity{
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
-        controllerRegistrar.add(new AnimationController<>("girl_animations", 4, this::handleAnimations).setSoundKeyframeHandler(new SoundKeyframeHandler(this)));
+        controllerRegistrar.add(new AnimationController<>(this, "girl_animations", 4, this::handleAnimations).setSoundKeyframeHandler(new SoundKeyframeHandler(this)));
 
 
         // Attack controller, higher priority so it can override
@@ -397,7 +393,7 @@ public class SceneEntity extends AbstractGirlEntity{
 
     }
 
-//    private PlayState handleAttackAnimations(AnimationTest<SceneEntity> state) {
+//    private PlayState handleAttackAnimations(AnimationState<SceneEntity> state) {
 //        // Calculate horizontal velocity (not required, but kept from original)
 //     double dx = this.getX() - this.prevX;
 //       double dz = this.getZ() - this.prevZ;
@@ -429,9 +425,9 @@ public class SceneEntity extends AbstractGirlEntity{
 //
 //    }
 
-    private PlayState handleAnimations(AnimationTest<SceneEntity> state) {
+    private PlayState handleAnimations(AnimationState<SceneEntity> state) {
         if (isSceneActive() && getOverrideAnim().isEmpty()) {
-            final AnimationController<?> controller = state.controller();
+            final AnimationController<?> controller = state.getController();
             final SceneOptions options = this.getCurrentSceneOptions();
 
             // Notify server when an animation finishes (only once per cycle)
@@ -500,7 +496,7 @@ public class SceneEntity extends AbstractGirlEntity{
             }
         }
         else {
-            AnimationController<?> controller = state.controller();
+            AnimationController<?> controller = state.getController();
             String overrideAnim = this.getOverrideAnim();
             boolean overrideLoop = this.getOverrideLoopState();
             boolean overrideHold = this.getOverrideHoldState();
@@ -561,7 +557,7 @@ public class SceneEntity extends AbstractGirlEntity{
     }
 
 
-    private String getDefaultAnimation(AnimationTest<?> state) {
+    private String getDefaultAnimation(AnimationState<?> state) {
         if (!this.isOnGround() && !isSitting()) return "fly";
         if (state.isMoving() && !isSitting()) return "walk";
         if (isSitting()) return "sit";
@@ -596,7 +592,7 @@ public class SceneEntity extends AbstractGirlEntity{
         return this.getCurrentSceneOptions().isBedScene();
     }
 
-    private static class SoundKeyframeHandler implements AnimationController.KeyframeEventHandler<SceneEntity, SoundKeyframeData> {
+    private static class SoundKeyframeHandler implements AnimationController.SoundKeyframeHandler<SceneEntity> {
 
         private final SceneEntity entity;
 
@@ -605,10 +601,10 @@ public class SceneEntity extends AbstractGirlEntity{
         }
 
         @Override
-        public void handle(KeyFrameEvent<SceneEntity, SoundKeyframeData> event) {
+        public void handle(SoundKeyframeEvent<SceneEntity> event) {
             if (!this.entity.getWorld().isClient()) return;
 
-            String key = event.keyframeData().getSound();
+            String key = event.getKeyframeData().getSound();
             ClientPlayNetworking.send(new SoundEventSyncC2SPacket(this.entity.getId(), key));
         }
     }

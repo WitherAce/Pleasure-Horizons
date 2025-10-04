@@ -40,7 +40,7 @@ public abstract class LevelRendererMixin {
                           CallbackInfo ci) {
         if (Freecam.isEnabled() && ModConfig.INSTANCE.visual.showPlayer) {
             Vec3d position = camera.getPos();
-            float partialTick = deltaTracker.getTickProgress(false);
+            float partialTick = deltaTracker.getTickDelta(false);
             renderEntity(MC.player, position.x, position.y, position.z, partialTick, poseStack, bufferBuilders.getEntityVertexConsumers());
         }
     }

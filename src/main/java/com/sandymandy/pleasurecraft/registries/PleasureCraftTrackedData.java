@@ -3,8 +3,8 @@ package com.sandymandy.pleasurecraft.registries;
 import com.sandymandy.pleasurecraft.PleasureCraft;
 import com.sandymandy.pleasurecraft.util.SceneOptions;
 import com.sandymandy.pleasurecraft.util.ScenePhase;
-import net.fabricmc.fabric.api.object.builder.v1.entity.FabricTrackedDataRegistry;
 import net.minecraft.entity.data.TrackedDataHandler;
+import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 
@@ -21,9 +21,9 @@ public class PleasureCraftTrackedData {
 
     public static void registerTrackedData(){
         PleasureCraft.LOGGER.info("Registering custom TrackedDataHandlers for PleasureCraft");
-        FabricTrackedDataRegistry.register(Identifier.of(PleasureCraft.MOD_ID, "scene_option"), PleasureCraftTrackedData.SCENE_OPTION);
-        FabricTrackedDataRegistry.register(Identifier.of(PleasureCraft.MOD_ID, "scene_phase"), PleasureCraftTrackedData.SCENE_PHASE);
-        FabricTrackedDataRegistry.register(Identifier.of(PleasureCraft.MOD_ID, "vec3d"), PleasureCraftTrackedData.VEC3D);
+        TrackedDataHandlerRegistry.register(PleasureCraftTrackedData.SCENE_OPTION);
+        TrackedDataHandlerRegistry.register(PleasureCraftTrackedData.SCENE_PHASE);
+        TrackedDataHandlerRegistry.register(PleasureCraftTrackedData.VEC3D);
 
     }
 }

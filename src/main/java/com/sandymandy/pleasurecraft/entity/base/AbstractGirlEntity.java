@@ -295,7 +295,7 @@ public abstract class AbstractGirlEntity extends TameableGirlEntity implements G
 
     private void tryTame(PlayerEntity player) {
         if (this.random.nextInt(3) == 0) {
-            this.setTamedBy(player);
+            this.setOwner(player);
             this.navigation.stop();
             setTarget(null);
             this.getWorld().sendEntityStatus(this, EntityStatuses.ADD_POSITIVE_PLAYER_REACTION_PARTICLES);
@@ -309,7 +309,7 @@ public abstract class AbstractGirlEntity extends TameableGirlEntity implements G
     public void breakUp(PlayerEntity player) {
         if(!player.getWorld().isClient){
             this.setTamed(false,true); // Mark the entity as untamed
-            this.setOwner((LivingEntity) null); // Remove the owner UUID
+            this.setOwnerUuid(null); // Remove the owner UUID
             this.setSitting(false); // Ensure the entity is not sitting
             this.setStripped(false);
             this.setCurrentRelationshipLevel(0);
@@ -529,13 +529,13 @@ public abstract class AbstractGirlEntity extends TameableGirlEntity implements G
 
         RegistryWrapper.WrapperLookup registryLookup = this.getWorld().getRegistryManager();
         Inventories.readNbt(nbt, this.inventory.getItems(), registryLookup);
-        this.setSitting(nbt.getBoolean("SitSate").get());
-        this.setStripped(nbt.getBoolean("StripState").get());
-        this.setCurrentRelationshipLevel(nbt.getInt("RelationshipLevel").get());
+        this.setSitting(nbt.getBoolean("SitSate"));
+        this.setStripped(nbt.getBoolean("StripState"));
+        this.setCurrentRelationshipLevel(nbt.getInt("RelationshipLevel"));
         if (nbt.contains("BaseX") && nbt.contains("BaseY") && nbt.contains("BaseZ")) {
-            int x = nbt.getInt("BaseX").get();
-            int y = nbt.getInt("BaseY").get();
-            int z = nbt.getInt("BaseZ").get();
+            int x = nbt.getInt("BaseX");
+            int y = nbt.getInt("BaseY");
+            int z = nbt.getInt("BaseZ");
             this.setBasePos(new BlockPos(x, y, z));
         }
     }

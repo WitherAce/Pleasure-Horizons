@@ -25,6 +25,7 @@ import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.scoreboard.Team;
+import net.minecraft.server.ServerConfigHandler;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Hand;
@@ -35,20 +36,19 @@ import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
+import java.util.UUID;
 
 public class TameableGirlEntity extends PathAwareEntity implements Tameable {
-     /**
+    /**
      * The tracked flags of tameable entities. Has the {@code 1} flag for {@linkplain
      * #isInSittingPose() sitting pose} and the {@code 4} flag for {@linkplain
      * #isTamed() tamed}.
      */
-     protected static final TrackedData<Byte> TAMEABLE_FLAGS = DataTracker.registerData(TameableGirlEntity.class, TrackedDataHandlerRegistry.BYTE);
-    protected static final TrackedData<Optional<LazyEntityReference<LivingEntity>>> OWNER_UUID = DataTracker.registerData(
-            TameableGirlEntity.class, TrackedDataHandlerRegistry.LAZY_ENTITY_REFERENCE
-    );
+
+    protected static final TrackedData<Byte> TAMEABLE_FLAGS = DataTracker.registerData(TameableGirlEntity.class, TrackedDataHandlerRegistry.BYTE);
+    protected static final TrackedData<Optional<UUID>> OWNER_UUID = DataTracker.registerData(TameableGirlEntity.class, TrackedDataHandlerRegistry.OPTIONAL_UUID);
     private static final TrackedData<Boolean> SITTING = DataTracker.registerData(TameableGirlEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
     public final GirlInventory inventory = GirlInventory.ofSize();
-    public Vec3d prevVelocity = Vec3d.ZERO;
 
 
     protected TameableGirlEntity(EntityType<? extends TameableGirlEntity> entityType, World world) {
@@ -85,9 +85,8 @@ public class TameableGirlEntity extends PathAwareEntity implements Tameable {
     @Override
     public void writeCustomDataToNbt(NbtCompound nbt) {
         super.writeCustomDataToNbt(nbt);
-        LazyEntityReference<LivingEntity> lazyEntityReference = this.getOwnerReference();
-        if (lazyEntityReference != null) {
-            lazyEntityReference.writeNbt(nbt, "Owner");
+        if (this.getOwnerUuid() != null) {
+            nbt.putUuid("Owner", this.getOwnerUuid());
         }
 
         nbt.putBoolean("Sitting", this.isSitting());
@@ -96,20 +95,27 @@ public class TameableGirlEntity extends PathAwareEntity implements Tameable {
     @Override
     public void readCustomDataFromNbt(NbtCompound nbt) {
         super.readCustomDataFromNbt(nbt);
-        LazyEntityReference<LivingEntity> lazyEntityReference = LazyEntityReference.fromNbtOrPlayerName(nbt, "Owner", this.getWorld());
-        if (lazyEntityReference != null) {
+        UUID uUID;
+        if (nbt.containsUuid("Owner")) {
+            uUID = nbt.getUuid("Owner");
+        } else {
+            String string = nbt.getString("Owner");
+            uUID = ServerConfigHandler.getPlayerUuidByName(this.getServer(), string);
+        }
+
+        if (uUID != null) {
             try {
-                this.dataTracker.set(OWNER_UUID, Optional.of(lazyEntityReference));
+                this.setOwnerUuid(uUID);
                 this.setTamed(true, false);
             } catch (Throwable var4) {
                 this.setTamed(false, true);
             }
         } else {
-            this.dataTracker.set(OWNER_UUID, Optional.empty());
+            this.setOwnerUuid(null);
             this.setTamed(false, true);
         }
 
-        this.setSitting(nbt.getBoolean("Sitting").get());
+        this.setSitting(nbt.getBoolean("Sitting"));
         this.setInSittingPose(this.isSitting());
     }
 
@@ -141,7 +147,7 @@ public class TameableGirlEntity extends PathAwareEntity implements Tameable {
             double d = this.random.nextGaussian() * 0.02;
             double e = this.random.nextGaussian() * 0.02;
             double f = this.random.nextGaussian() * 0.02;
-            this.getWorld().addParticleClient(particleEffect, this.getParticleX(1.0), this.getRandomBodyY() + 0.5, this.getParticleZ(1.0), d, e, f);
+            this.getWorld().addParticle(particleEffect, this.getParticleX(1.0), this.getRandomBodyY() + 0.5, this.getParticleZ(1.0), d, e, f);
         }
     }
 
@@ -191,23 +197,20 @@ public class TameableGirlEntity extends PathAwareEntity implements Tameable {
 
     @Nullable
     @Override
-    public LazyEntityReference<LivingEntity> getOwnerReference() {
-        return (LazyEntityReference<LivingEntity>)this.dataTracker.get(OWNER_UUID).orElse(null);
+    public UUID getOwnerUuid() {
+        return (UUID)this.dataTracker.get(OWNER_UUID).orElse(null);
     }
 
-    public void setOwner(@Nullable LivingEntity owner) {
-        this.dataTracker.set(OWNER_UUID, Optional.ofNullable(owner).map(LazyEntityReference::new));
+    public void setOwnerUuid(@Nullable UUID uuid) {
+        this.dataTracker.set(OWNER_UUID, Optional.ofNullable(uuid));
     }
 
-    public void setOwner(@Nullable LazyEntityReference<LivingEntity> owner) {
-        this.dataTracker.set(OWNER_UUID, Optional.ofNullable(owner));
-    }
-
-    public void setTamedBy(PlayerEntity player) {
+    public void setOwner(PlayerEntity player) {
         this.setTamed(true, true);
-        this.setOwner(player);
+        this.setOwnerUuid(player.getUuid());
         if (player instanceof ServerPlayerEntity serverPlayerEntity) {
-            PleasureCraftCriteria.TAME_GIRL.trigger(serverPlayerEntity, this);        }
+            PleasureCraftCriteria.TAME_GIRL.trigger(serverPlayerEntity, this);
+        }
     }
 
     @Override
@@ -223,22 +226,16 @@ public class TameableGirlEntity extends PathAwareEntity implements Tameable {
         return true;
     }
 
-    @Nullable
     @Override
     public Team getScoreboardTeam() {
-        Team team = super.getScoreboardTeam();
-        if (team != null) {
-            return team;
-        } else {
-            if (this.isTamed()) {
-                LivingEntity livingEntity = this.getTopLevelOwner();
-                if (livingEntity != null) {
-                    return livingEntity.getScoreboardTeam();
-                }
+        if (this.isTamed()) {
+            LivingEntity livingEntity = this.getOwner();
+            if (livingEntity != null) {
+                return livingEntity.getScoreboardTeam();
             }
-
-            return null;
         }
+
+        return super.getScoreboardTeam();
     }
 
 
