@@ -5,9 +5,13 @@ import com.sandymandy.pleasurecraft.util.variables.SceneOptions;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.entity.damage.DamageSource;
+import net.minecraft.entity.damage.DamageTypes;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
+import net.minecraft.registry.tag.DamageTypeTags;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
 
 import java.util.List;
@@ -54,6 +58,14 @@ public class SlimeEntity extends SceneEntity{
                         0f,
                         List.of("doggygoonbed", "doggywait"))
         );
+    }
+
+    @Override
+    public boolean damage(ServerWorld world, DamageSource source, float amount) {
+        if (source.isIn(DamageTypeTags.IS_FALL)) {
+            return false;
+        }
+        return super.damage(world, source, amount);
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {
