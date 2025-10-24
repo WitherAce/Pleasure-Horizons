@@ -127,6 +127,23 @@ public abstract class AbstractGirlRenderer<T extends SceneEntity, R extends Livi
     }
 
     @Override
+    public RenderLayer getRenderType(R renderState, @Nullable Identifier texture) {
+        if (shouldUseTranslucentRendering(renderState)) {
+            if (texture != null) {
+                return RenderLayer.getEntityTranslucent(texture);
+            }
+        }
+        return super.getRenderType(renderState, texture);
+    }
+
+    /**
+     * Override this method if the entity should use translucent rendering
+     */
+    protected boolean shouldUseTranslucentRendering(R renderState) {
+        return false; // Default to false
+    }
+
+    @Override
     public void preRender(R renderState, MatrixStack poseStack, BakedGeoModel model, @Nullable VertexConsumerProvider bufferSource, @Nullable VertexConsumer buffer, boolean isReRender, int packedLight, int packedOverlay, int renderColor) {
         this.mainHandItem = renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_MAIN_HAND_STACK);
 

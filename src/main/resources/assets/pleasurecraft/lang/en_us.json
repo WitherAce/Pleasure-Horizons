@@ -1,4 +1,6 @@
 {
+  "item.pleasurecraft.slime_spawn_egg": "Slime Spawn Egg",
+
   "item.pleasurecraft.lucy_spawn_egg": "Lucy Spawn Egg",
 
   "item.pleasurecraft.mika_spawn_egg": "Mika Spawn Egg",
@@ -6,6 +8,8 @@
   "item.pleasurecraft.momo_spawn_egg": "Momo Spawn Egg",
 
   "entity.pleasurecraft.lucy": "Lucy",
+
+  "entity.pleasurecraft.slime": "Slime",
 
   "entity.pleasurecraft.mika": "Mika",
 
