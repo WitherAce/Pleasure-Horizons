@@ -4,9 +4,16 @@
   "package": "com.sandymandy.pleasurecraft.mixins",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "bugfix.ScreenHandlerMixin"
+    "bugfix.ScreenHandlerMixin",
+    "freecam.BlockStateBaseMixin",
+    "freecam.EntityMixin"
   ],
   "client": [
+    "freecam.BubbleColumnAmbientSoundHandlerMixin",
+    "freecam.CameraMixin",
+    "freecam.ClientPacketListenerMixin",
+    "freecam.EntityRenderDispatcherMixin",
+    "freecam.LevelRendererMixin",
     "geckolib.GeoBoneMixin"
   ],
   "injectors": {

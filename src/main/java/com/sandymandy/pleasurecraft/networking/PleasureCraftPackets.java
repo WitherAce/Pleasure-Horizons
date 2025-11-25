@@ -64,27 +64,22 @@ public class PleasureCraftPackets {
                 ));
 
         ServerPlayNetworking.registerGlobalReceiver(BonePosSyncC2SPacket.ID,
-                (packet, context) -> {
-                    var server = context.player().getEntityWorld().getServer();
-                    if (server == null) return;
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
+                    var world = context.player().getEntityWorld();
+                    var entity = world.getEntityById(packet.entityId());
 
-                    server.execute(() -> {
-                        var world = context.player().getEntityWorld();
-                        var entity = world.getEntityById(packet.entityId());
+                    if (!(entity instanceof GirlEntityScene girl))
+                        return;
 
-                        if (!(entity instanceof GirlEntityScene girl))
-                            return;
+                    if (!girl.scenePlayer.equals(context.player())) {
+                        // Not the owner — ignore
+                        return;
+                    }
 
-                        if (!girl.isOwner(context.player())) {
-                            // Not the owner — ignore
-                            return;
-                        }
-
-                        // 3. Safe → update the bone pos
-                        girl.setPassengerBonePosition(packet.position());
-                    });
-                }
-        );
+                    // 3. Safe → update the bone pos
+                    girl.setPassengerBonePosition(packet.position());
+                    PleasureCraft.LOGGER.info(packet.position()+"");
+                }));
 
 
         ServerPlayNetworking.registerGlobalReceiver(AnimationSyncC2SPacket.ID,

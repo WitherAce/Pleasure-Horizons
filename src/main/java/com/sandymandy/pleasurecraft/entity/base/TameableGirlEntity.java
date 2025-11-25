@@ -825,9 +825,11 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
     public Vec3d getPassengerPos() {
         boolean isZero = this.getPassengerBonePosition().lengthSquared() < 1.0E-12; // ~0
         if(isZero){
+            PleasureCraft.LOGGER.info("ENTITYYY");
             return this.getEntityPos().add(1.5, 0.9, 0);
         }
         else {
+            PleasureCraft.LOGGER.info("BONEEEEEEE: " + this.getPassengerBonePosition().add(0, this.passengerYOffset, 0));
             return this.getPassengerBonePosition().add(0, this.passengerYOffset, 0);
         }
     }

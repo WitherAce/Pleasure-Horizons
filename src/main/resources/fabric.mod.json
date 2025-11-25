@@ -21,9 +21,6 @@
 		"client": [
 			"com.sandymandy.pleasurecraft.PleasureCraftClient"
 		],
-		"fabric-datagen": [
-			"com.sandymandy.pleasurecraft.PleasureCraftDataGenerator"
-		],
         "modmenu": [
           "com.sandymandy.pleasurecraft.ModMenuIntegration"
         ]

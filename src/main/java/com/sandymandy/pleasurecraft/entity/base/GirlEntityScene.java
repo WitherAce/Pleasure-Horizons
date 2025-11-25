@@ -532,7 +532,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
         //Rendering
         this.updateClothingAndArmor();
         this.applySkinToBone(scenePlayer);
-//        this.playerModelLogic();
+        this.playerModelLogic();
 
         //Scene
         keyFrameEventHandler();

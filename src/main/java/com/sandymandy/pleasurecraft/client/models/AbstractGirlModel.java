@@ -92,14 +92,14 @@ public abstract class AbstractGirlModel<T extends GirlEntityScene> extends GeoMo
             head.setRotY(-yaw * MathHelper.RADIANS_PER_DEGREE);
         }
 
-        GeoBone headBone = this.getAnimationProcessor().getBone("Head2");
+        GeoBone  headBone = this.getAnimationProcessor().getBone("Head2");
         if (headBone != null) {
             MinecraftClient client = MinecraftClient.getInstance();
 
             boolean isFirstPerson = client.options.getPerspective().isFirstPerson();
             boolean isPlayerRider = client.getCameraEntity() == animationState.renderState().getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_FIRST_PASSENGER);
 
-            ((GeoBoneExtension) headBone).setHiddenWithoutHidingChildren(isFirstPerson && isPlayerRider);
+            ((GeoBoneExtension) headBone).pleasureCraft$setHiddenWithoutHidingChildren(isFirstPerson && isPlayerRider);
         }
 
         GeoBone boobWindow = this.getAnimationProcessor().getBone("boobWindow");

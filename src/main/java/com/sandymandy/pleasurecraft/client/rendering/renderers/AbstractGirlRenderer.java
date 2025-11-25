@@ -197,8 +197,8 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
     public void renderFinal(R renderState, MatrixStack poseStack, BakedGeoModel model, OrderedRenderCommandQueue renderTasks, CameraRenderState cameraState, int packedLight, int packedOverlay, int renderColor) {
         String passengerBoneName = renderState.getGeckolibData(PleasureCraftDataTicketRegistry.PASSENGER_BONE_NAME);
 
-        if(getGeoModel().getBone(passengerBoneName).isPresent()){
-            GeoBone bone = getGeoModel().getBone(passengerBoneName).get();
+        if(model.getBone(passengerBoneName).isPresent()){
+            GeoBone bone = model.getBone(passengerBoneName).get();
             Vector3d bonePos = bone.getWorldPosition();
             Vec3d passengerBonePos = new Vec3d(bonePos.x, bonePos.y, bonePos.z);
             ClientPlayNetworking.send(new BonePosSyncC2SPacket(renderState.getGeckolibData(PleasureCraftDataTicketRegistry.ENTITY_ID), passengerBonePos));
