@@ -44,13 +44,13 @@ public class BedGoal extends Goal {
 
     @Override
     public boolean shouldContinue() {
-        return this.entity.targetBedPos != null && Utils.checkForBlockAt(this.entity.getWorld(), this.entity.targetBedPos, null, BlockTags.BEDS);
+        return this.entity.targetBedPos != null && Utils.checkForBlockAt(this.entity.getEntityWorld(), this.entity.targetBedPos, null, BlockTags.BEDS);
     }
 
     @Override
     public void start() {
         PleasureCraft.usedBeds.put(this.entity.getUuid(),this.entity.targetBedPos);
-        var state = this.entity.getWorld().getBlockState(this.entity.targetBedPos);
+        var state = this.entity.getEntityWorld().getBlockState(this.entity.targetBedPos);
         if (state.contains(Properties.HORIZONTAL_FACING)) {
             this.bedFacing = state.get(Properties.HORIZONTAL_FACING);
         }
@@ -99,7 +99,7 @@ public class BedGoal extends Goal {
                 this.entity.setWaitingAtBedState(true);
 
                 // Server-authoritative snap: position + yaw together
-                if (!this.entity.getWorld().isClient()) {
+                if (!this.entity.getEntityWorld().isClient()) {
                     this.entity.refreshPositionAndAngles(
                             this.snapPos,
                             targetYaw, this.entity.getPitch()

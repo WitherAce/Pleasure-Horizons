@@ -19,7 +19,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.texture.PlayerSkinProvider;
-import net.minecraft.client.util.SkinTextures;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.DyedColorComponent;
 import net.minecraft.entity.EntityType;
@@ -28,6 +27,8 @@ import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerSkinType;
+import net.minecraft.entity.player.SkinTextures;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.server.network.ServerPlayerEntity;
@@ -196,7 +197,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
     }
 
     public void setBoneVisibility(List<String> bones, boolean visible){
-        if(!getWorld().isClient){
+        if(!getEntityWorld().isClient()){
             return;
         }
 
@@ -298,7 +299,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
         if (option.sceneType().equals(SceneType.ON_BED)) {
             //  Check for a bed before starting
             Utils.BlockInfo bedInfo = Utils.findNearbyBed(
-                    this.getWorld(),
+                    this.getEntityWorld(),
                     this.getBlockPos(),
                     15// radius
             );
@@ -341,7 +342,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
         this.setCumThreshold(getCurrentSceneOptions().cumThreshold());
         setThrusting(false);
         this.targetBedPos = null;
-        scenePlayer.startRiding(this, false);
+        scenePlayer.startRiding(this, false, false);
         setIntroIndex(0);
         lastSceneAnim = "";
         playPhase(ScenePhase.INTRO);
@@ -371,7 +372,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
 
     public void stopScene() {
         if (!this.isSceneActive()) return;
-        if(this.getWorld().isClient()){
+        if(this.getEntityWorld().isClient()){
             ClientPlayNetworking.send(new StopSceneOnServerC2SPacket(this.getId()));
             return;
         }
@@ -394,7 +395,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
     }
 
     public void playPhase(ScenePhase phase) {
-        if (this.getWorld().isClient()) {
+        if (this.getEntityWorld().isClient()) {
             ClientPlayNetworking.send(new ScenePhaseSyncC2SPacket(this.getId(), phase));
             return;
         }
@@ -407,7 +408,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
         if (this.isSceneActive() && this.getSceneProgress() >= this.getCumThreshold() && getCurrentScenePhase() != ScenePhase.CUM) {
             playPhase(ScenePhase.CUM);
 
-            if (!this.getWorld().isClient()) {
+            if (!this.getEntityWorld().isClient()) {
                 if (this.getFirstPassenger() instanceof ServerPlayerEntity rider) {
                     // send packet to rider only
                     ServerPlayNetworking.send(rider, new PlayCumHudAnimationS2CPacket());
@@ -429,15 +430,15 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
     }
 
     private void onSceneActive(){
-        if(this.getWorld().isClient()) return;
+        if(this.getEntityWorld().isClient()) return;
 
-        if(bedPos != null && isBedScene() && !Utils.checkForBlockAt(this.getWorld(),bedPos,null,BlockTags.BEDS)){
+        if(bedPos != null && isBedScene() && !Utils.checkForBlockAt(this.getEntityWorld(),bedPos,null,BlockTags.BEDS)){
             stopScene();
         }
     }
 
     private void playerModelLogic(){
-        if(!this.getWorld().isClient()) return;
+        if(!this.getEntityWorld().isClient()) return;
         boolean isActivePhase = switch (getCurrentScenePhase()) {
             case NONE, BED_IDLE, LAYING_DOWN -> false; // Inactive/resting
             default -> true; // Active NSFW phases
@@ -500,7 +501,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
 
     private void handleSceneFootstepSounds(){
         BlockPos posBelow = this.getBlockPos().down();
-        BlockState state = this.getWorld().getBlockState(posBelow);
+        BlockState state = this.getEntityWorld().getBlockState(posBelow);
         BlockSoundGroup soundGroup = state.getSoundGroup();
         SoundEvent stepSound = soundGroup.getStepSound();
 
@@ -531,13 +532,13 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
         //Rendering
         this.updateClothingAndArmor();
         this.applySkinToBone(scenePlayer);
-        this.playerModelLogic();
+//        this.playerModelLogic();
 
         //Scene
         keyFrameEventHandler();
-        if(this.getWorld().isClient())messageHandler();
+        if(this.getEntityWorld().isClient())messageHandler();
 
-        if(!this.getWorld().isClient()) {
+        if(!this.getEntityWorld().isClient()) {
             soundHandler();
             handleSceneFootstepSounds();
             this.setSceneState(getCurrentScenePhase() != ScenePhase.NONE);
@@ -562,7 +563,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
         if(!this.hasPassengers() && this.isSceneActive() && isStopPhase) stopScene();
 
         // Handle scene speed
-        if(!this.getWorld().isClient()) {
+        if(!this.getEntityWorld().isClient()) {
             handleSceneSpeed();
         }
     }
@@ -584,11 +585,11 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
         // Detect swing (built-in swing progress > 0)
         if (this.getHandSwingProgress(state.getPartialTick()) > 0.0F && !this.swinging) {
             this.swinging = true;
-            this.lastSwing = this.getWorld().getTime();
+            this.lastSwing = this.getEntityWorld().getTime();
         }
 
         // End swing after 7 ticks
-        if (this.swinging && this.lastSwing + 7L <= this.getWorld().getTime()) {
+        if (this.swinging && this.lastSwing + 7L <= this.getEntityWorld().getTime()) {
             this.swinging = false;
         }
 
@@ -746,7 +747,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
     }
 
     public void animationFinished(){
-        if (this.getWorld().isClient()) return;
+        if (this.getEntityWorld().isClient()) return;
         if (!this.isSceneActive()) return;
 
         switch (getCurrentScenePhase()) {
@@ -805,7 +806,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
     // Call this to force an animation
 
     public void playAnimation(String animationName, boolean loop, boolean holdOnLastFrame) {
-        if (!this.getWorld().isClient) { // run only on server
+        if (!this.getEntityWorld().isClient()) { // run only on server
             this.setOverrideAnim(animationName != null ? animationName : "");
             this.setOverrideLoop(loop);
             this.setOverrideHold(holdOnLastFrame);
@@ -822,7 +823,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
     }
 
     public void applySkinToBone(PlayerEntity player) {
-        if (!this.getWorld().isClient()) return;
+        if (!this.getEntityWorld().isClient()) return;
 
 
         Identifier texture;
@@ -837,8 +838,9 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
             GameProfile profile = player.getGameProfile();
 
             // Get the skin identifier
-            texture = skinProvider.getSkinTextures(profile).texture();
-            setIsPlayerModelSlim(skinProvider.getSkinTextures(profile).model() == SkinTextures.Model.SLIM);
+            SkinTextures skinTextures = skinProvider.supplySkinTextures(profile, false).get();
+            texture = skinTextures.body().texturePath();
+            setIsPlayerModelSlim(skinTextures.model() == PlayerSkinType.SLIM);
 
             // if isn't null set the player texture
             if (texture != null) {
@@ -850,7 +852,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
     }
 
     private void updateClothingAndArmor() {
-        if (this.getWorld().isClient()) return;
+        if (this.getEntityWorld().isClient()) return;
 
         boolean stripped = isStripped();
 
@@ -868,13 +870,13 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
         ClothingArmorVisibilityS2CPacket packet =
                 new ClothingArmorVisibilityS2CPacket(this.getId(), armorList);
 
-        for (ServerPlayerEntity player : Objects.requireNonNull(this.getServer()).getPlayerManager().getPlayerList()) {
+        for (ServerPlayerEntity player : Objects.requireNonNull(this.getEntityWorld().getServer()).getPlayerManager().getPlayerList()) {
             ServerPlayNetworking.send(player, packet);
         }
     }
 
     public void applyClothingAndArmor() {
-        if (!this.getWorld().isClient()) return;
+        if (!this.getEntityWorld().isClient()) return;
 
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             List<String> armorBones = getArmorBones().get(slot);
@@ -942,8 +944,8 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
     public void messageAsEntity(boolean sendFromServer, String message){
         String finalMessage = "<"+getGirlDisplayName()+"> " + message;
 
-        if((sendFromServer && !this.getWorld().isClient()) || scenePlayer == null){
-            PleasureCraftMessages.GlobleMessage(this.getWorld(), finalMessage);
+        if((sendFromServer && !this.getEntityWorld().isClient()) || scenePlayer == null){
+            PleasureCraftMessages.GlobleMessage(this.getEntityWorld(), finalMessage);
         }
         else{
             PleasureCraftMessages.PlayerSpecificMessage(scenePlayer,finalMessage);
@@ -955,7 +957,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
         if(scenePlayer == null) return;
 
         GameProfile profile = scenePlayer.getGameProfile();
-        String finalMessage = "<" + profile.getName() + "> " + message;
+        String finalMessage = "<" + profile.name() + "> " + message;
         PleasureCraftMessages.PlayerSpecificMessage(scenePlayer, finalMessage);
     }
 
@@ -1013,7 +1015,7 @@ public class GirlEntityScene extends TameableGirlEntity implements GeoEntity {
 
         @Override
         public void handle(KeyFrameEvent<GirlEntityScene, SoundKeyframeData> event) {
-            if (!this.entity.getWorld().isClient()) return;
+            if (!this.entity.getEntityWorld().isClient()) return;
 
             String key = event.keyframeData().getSound().toLowerCase();
             ClientPlayNetworking.send(new SoundEventSyncC2SPacket(this.entity.getId(), key));

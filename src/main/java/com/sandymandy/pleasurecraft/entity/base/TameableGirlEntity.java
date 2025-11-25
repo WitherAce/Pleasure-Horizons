@@ -29,6 +29,7 @@ import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.entity.mob.PathAwareEntity;
+import net.minecraft.entity.passive.TameableEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.Inventories;
 import net.minecraft.item.Item;
@@ -384,7 +385,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
         ItemStack itemStack = player.getStackInHand(Hand.MAIN_HAND);
         Item itemInHand = itemStack.getItem();
         if(this.getOverrideAnim().isEmpty()) {
-            if (!this.getWorld().isClient()) {
+            if (!this.getEntityWorld().isClient()) {
                 if (this.isTamed()) {
 
                     if (this.isFoodItem(itemStack) && this.getHealth() < this.getMaxHealth()) {
@@ -393,7 +394,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
                         FoodComponent foodComponent = itemStack.get(DataComponentTypes.FOOD);
                         float f = foodComponent != null ? foodComponent.nutrition() : 1.0F;
                         this.heal(2.0F * f);
-                        this.getWorld().sendEntityStatus(this, EntityStatuses.CONSUME_ITEM);
+                        this.getEntityWorld().sendEntityStatus(this, EntityStatuses.CONSUME_ITEM);
                         return ActionResult.CONSUME;
                     }
 
@@ -404,7 +405,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
                                 itemStack.decrementUnlessCreative(1, player);
                                 player.sendMessage(Text.literal("She Liked The Gift"), true);
                                 setCurrentRelationshipLevel(getCurrentRelationshipLevel() + 1);
-                                this.getWorld().sendEntityStatus(this, EntityStatuses.ADD_BREEDING_PARTICLES);
+                                this.getEntityWorld().sendEntityStatus(this, EntityStatuses.ADD_BREEDING_PARTICLES);
                                 return ActionResult.SUCCESS;
                             } else {
                                 return ActionResult.PASS;
@@ -441,7 +442,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
                         return ActionResult.SUCCESS;
                     }
 
-                    if (!this.getWorld().isClient()) {
+                    if (!this.getEntityWorld().isClient()) {
                         if (itemInHand.equals(getTameItem()) && !player.isSneaking()) {
                             itemStack.decrementUnlessCreative(1, player);
                             this.tryTame(player);
@@ -465,27 +466,27 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
             this.setTamedBy(player);
             this.navigation.stop();
             setTarget(null);
-            this.getWorld().sendEntityStatus(this, EntityStatuses.ADD_POSITIVE_PLAYER_REACTION_PARTICLES);
+            this.getEntityWorld().sendEntityStatus(this, EntityStatuses.ADD_POSITIVE_PLAYER_REACTION_PARTICLES);
             player.sendMessage(Text.literal("You Asked " + getGirlDisplayName() + " Out And She Said §aYes" ), true);
             this.setBasePosHere();
         } else {
-            this.getWorld().sendEntityStatus(this, EntityStatuses.ADD_NEGATIVE_PLAYER_REACTION_PARTICLES);
+            this.getEntityWorld().sendEntityStatus(this, EntityStatuses.ADD_NEGATIVE_PLAYER_REACTION_PARTICLES);
         }
     }
 
     public void breakUp(PlayerEntity player) {
-        if(!player.getWorld().isClient){
+        if(!player.getEntityWorld().isClient()){
             this.setTamed(false,true); // Mark the entity as untamed
             this.setOwner((LivingEntity) null); // Remove the owner UUID
-            TamedGirlManager.get((ServerWorld) this.getWorld()).removeGirl(this.getUuid());
+            TamedGirlManager.get((ServerWorld) this.getEntityWorld()).removeGirl(this.getUuid());
             this.setSitting(false); // Ensure the entity is not sitting
             this.setStripped(false);
-            this.dropInventory((ServerWorld) this.getWorld());
+            this.dropInventory((ServerWorld) this.getEntityWorld());
             this.setCurrentRelationshipLevel(0);
             if(!isTamed() && !isOwner(player)){
                 player.sendMessage(Text.literal("§cYou Broke Up With " + getGirlDisplayName()), true);
             }
-            this.getWorld().sendEntityStatus(this, EntityStatuses.ADD_VILLAGER_ANGRY_PARTICLES);
+            this.getEntityWorld().sendEntityStatus(this, EntityStatuses.ADD_VILLAGER_ANGRY_PARTICLES);
 
         }
     }
@@ -515,7 +516,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
     public void readCustomData(ReadView view) {
         super.readCustomData(view);
 
-        var w = this.getWorld();
+        var w = this.getEntityWorld();
         if (w != null) {
             Inventories.readData(view, this.inventory.getItems());
         }
@@ -540,7 +541,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
         this.setBasePos(new BlockPos(x, y, z));
 
         LazyEntityReference<LivingEntity> lazyEntityReference =
-                LazyEntityReference.fromDataOrPlayerName(view, "Owner", this.getWorld());
+                LazyEntityReference.fromDataOrPlayerName(view, "Owner", this.getEntityWorld());
 
         if (lazyEntityReference != null) {
             try {
@@ -569,7 +570,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
             double d = this.random.nextGaussian() * 0.02;
             double e = this.random.nextGaussian() * 0.02;
             double f = this.random.nextGaussian() * 0.02;
-            this.getWorld().addParticleClient(particleEffect, this.getParticleX((double)1.0F), this.getRandomBodyY() + (double)0.5F, this.getParticleZ((double)1.0F), d, e, f);
+            this.getEntityWorld().addParticleClient(particleEffect, this.getParticleX((double)1.0F), this.getRandomBodyY() + (double)0.5F, this.getParticleZ((double)1.0F), d, e, f);
         }
 
     }
@@ -625,7 +626,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
     }
 
     public void setOwner(@Nullable LivingEntity owner) {
-        this.dataTracker.set(OWNER_UUID, Optional.ofNullable(owner).map(LazyEntityReference::new));
+        this.dataTracker.set(OWNER_UUID, Optional.ofNullable(owner).map(LazyEntityReference::of));
     }
 
     public void setOwner(@Nullable LazyEntityReference<LivingEntity> owner) {
@@ -689,7 +690,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
 
     @Override
     public void onDeath(DamageSource damageSource) {
-        if (this.getWorld() instanceof ServerWorld serverWorld
+        if (this.getEntityWorld() instanceof ServerWorld serverWorld
                 && serverWorld.getGameRules().getBoolean(GameRules.SHOW_DEATH_MESSAGES)
                 && this.getOwner() instanceof ServerPlayerEntity serverPlayerEntity) {
             serverPlayerEntity.sendMessage(this.getDamageTracker().getDeathMessage());
@@ -749,12 +750,12 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
         if (pathNodeType != PathNodeType.WALKABLE) {
             return false;
         } else {
-            BlockState blockState = this.getWorld().getBlockState(pos.down());
+            BlockState blockState = this.getEntityWorld().getBlockState(pos.down());
             if (!this.canTeleportOntoLeaves() && blockState.getBlock() instanceof LeavesBlock) {
                 return false;
             } else {
                 BlockPos blockPos = pos.subtract(this.getBlockPos());
-                return this.getWorld().isSpaceEmpty(this, this.getBoundingBox().offset(blockPos));
+                return this.getEntityWorld().isSpaceEmpty(this, this.getBoundingBox().offset(blockPos));
             }
         }
     }
@@ -770,8 +771,8 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
     @Override
     public void tick() {
         super.tick();
-        if (!this.getWorld().isClient()) {
-            ServerWorld world = (ServerWorld) this.getWorld();
+        if (!this.getEntityWorld().isClient()) {
+            ServerWorld world = (ServerWorld) this.getEntityWorld();
 
             if (this.isTamed()) {
                 TamedGirlManager.get(world).updateGirl(this);
@@ -824,7 +825,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
     public Vec3d getPassengerPos() {
         boolean isZero = this.getPassengerBonePosition().lengthSquared() < 1.0E-12; // ~0
         if(isZero){
-            return this.getPos().add(1.5, 0.9, 0);
+            return this.getEntityPos().add(1.5, 0.9, 0);
         }
         else {
             return this.getPassengerBonePosition().add(0, this.passengerYOffset, 0);
@@ -873,7 +874,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
 
             // Send a message referencing whichever Pos we have
             PleasureCraftMessages.GlobleMessage(
-                    this.getWorld(),
+                    this.getEntityWorld(),
                     getGirlDisplayName() + " died and respawned at base: " +
                             this.getBasePos().getX() + ", " +
                             this.getBasePos().getY() + ", " +
@@ -891,7 +892,7 @@ public abstract class TameableGirlEntity extends PathAwareEntity implements Tame
         else if(isMovementLocked() &! damageType.equals("outOfWorld") || damageType.equals("genericKill")){
             if(!this.hasPassengers()){
                 PleasureCraftMessages.GlobleMessage(
-                        this.getWorld(),getGirlDisplayName() + " is busy at the moment");
+                        this.getEntityWorld(),getGirlDisplayName() + " is busy at the moment");
             }
             return false;
         }

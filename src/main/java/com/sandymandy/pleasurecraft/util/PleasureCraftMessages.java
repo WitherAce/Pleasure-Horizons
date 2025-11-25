@@ -9,7 +9,7 @@ import java.util.Objects;
 public class PleasureCraftMessages {
     public static void GlobleMessage(World world, String messageContent) {
         Text message = Text.literal(messageContent);
-        if (world.isClient) return; // Don't run on client
+        if (world.isClient()) return; // Don't run on client
 
 
         Objects.requireNonNull(world.getServer())

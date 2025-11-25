@@ -95,7 +95,7 @@ public class GirlsCommand {
         ServerPlayerEntity player = source.getPlayer();
         if (player == null) return 0;
 
-        ServerWorld world = player.getWorld();
+        ServerWorld world = player.getEntityWorld();
         TamedGirlManager manager = TamedGirlManager.get(world);
 
         var owned = manager.getGirlsOwnedBy(player.getUuid());

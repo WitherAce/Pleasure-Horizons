@@ -50,7 +50,7 @@ public class GirlInventoryScreenHandler extends ScreenHandler {
     public GirlInventoryScreenHandler(int syncId, PlayerInventory playerInventory, int girlId) {
         super(GIRL_INVENTORY_SCREEN_HANDLER, syncId);
         PlayerEntity player = playerInventory.player;
-        World world = player.getWorld();
+        World world = player.getEntityWorld();
 
         Entity entity = world.getEntityById(girlId);
         if (!(entity instanceof TameableGirlEntity girlEntity)) {

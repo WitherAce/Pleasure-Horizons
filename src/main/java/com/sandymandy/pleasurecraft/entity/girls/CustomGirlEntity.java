@@ -63,7 +63,7 @@ public class CustomGirlEntity extends GirlEntityAI {
         this.setHealth((float) profile.maxHealth());
 
         // Update hitbox dimension
-        if (!this.getWorld().isClient()) {
+        if (!this.getEntityWorld().isClient()) {
             this.dataTracker.set(HITBOX_HEIGHT, profile.hitboxHeight());
         }
         this.calculateDimensions();
@@ -127,7 +127,7 @@ public class CustomGirlEntity extends GirlEntityAI {
     public void tick() {
         super.tick();
 
-        if (!this.getWorld().isClient()) {
+        if (!this.getEntityWorld().isClient()) {
             this.dataTracker.set(GIRL_ID, getProfile().id());
             this.dataTracker.set(GIRL_NAME, getProfile().name());
 
@@ -144,7 +144,7 @@ public class CustomGirlEntity extends GirlEntityAI {
     public ActionResult interactMob(PlayerEntity player, Hand hand) {
         ItemStack itemStack = player.getStackInHand(Hand.MAIN_HAND);
 
-        if (!this.getWorld().isClient()) {
+        if (!this.getEntityWorld().isClient()) {
             if (this.isTamed()) {
                 if (this.isOwner(player)) {
                     if (player.isSneaking() && itemStack.getItem().equals(Items.STICK)) {

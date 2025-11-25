@@ -13,6 +13,7 @@ import com.sandymandy.pleasurecraft.settlement.SettlementDisplay;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gl.RenderPipelines;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.render.RenderLayer;
@@ -146,14 +147,17 @@ public class SettlementHubScreen extends HandledScreen<SettlementHubScreenHandle
         }
     }
 
-    // === Interaction ===
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        int button = click.button();
+
         int x = (width - WINDOW_WIDTH) / 2;
         int y = (height - WINDOW_HEIGHT) / 2;
 
-        // Handle tab switching first
-        if (button == 0) {
+        // --- TAB SWITCHING ---
+        if (button == 0) { // left click
             for (SettlementTab tab : tabs.values()) {
                 if (tab.isClickOnTab(x, y, mouseX, mouseY)) {
                     this.selectedTab = tab;
@@ -162,30 +166,34 @@ public class SettlementHubScreen extends HandledScreen<SettlementHubScreenHandle
             }
         }
 
-        // Forward mouse clicks to the current tab, but adjust coordinates
+        // --- FORWARD CLICK TO TAB ---
         if (selectedTab != null) {
             double localMouseX = mouseX - (x + PAGE_X);
             double localMouseY = mouseY - (y + PAGE_Y);
             selectedTab.mouseClicked(localMouseX, localMouseY, button);
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
 
+
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+    public boolean mouseDragged(Click click, double deltaX, double deltaY) {
+        int button = click.button();
+
         if (button != 0) {
             this.movingTab = false;
             return false;
-        } else {
-            if (!this.movingTab) {
-                this.movingTab = true;
-            } else if (this.selectedTab != null) {
-                this.selectedTab.move(deltaX, deltaY);
-            }
-            return true;
         }
+
+        if (!this.movingTab) {
+            this.movingTab = true;
+        } else if (this.selectedTab != null) {
+            this.selectedTab.move(deltaX, deltaY);
+        }
+
+        return true;
     }
 
     @Override

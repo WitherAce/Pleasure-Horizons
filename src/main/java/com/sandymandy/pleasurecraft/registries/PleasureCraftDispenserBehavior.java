@@ -24,7 +24,7 @@ public class PleasureCraftDispenserBehavior {
                 BlockPos blockPos = pointer.pos().offset(pointer.state().get(DispenserBlock.FACING));
                 CarvedGirlPumpkinBlock carvedGirlPumpkinBlock = (CarvedGirlPumpkinBlock)PleasureCraftBlocks.CARVED_GIRL_PUMPKIN;
                 if (world.isAir(blockPos) && carvedGirlPumpkinBlock.canDispense(world, blockPos)) {
-                    if (!world.isClient) {
+                    if (!world.isClient()) {
                         world.setBlockState(blockPos, carvedGirlPumpkinBlock.getDefaultState(), Block.NOTIFY_ALL);
                         world.emitGameEvent(null, GameEvent.BLOCK_PLACE, blockPos);
                     }

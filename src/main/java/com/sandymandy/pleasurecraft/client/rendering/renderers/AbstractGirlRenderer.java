@@ -8,9 +8,10 @@ import com.sandymandy.pleasurecraft.util.rendering.OffsetVertexConsumer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.VertexConsumer;
-import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.entity.state.LivingEntityRenderState;
+import net.minecraft.client.render.state.CameraRenderState;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemDisplayContext;
 import net.minecraft.item.ItemStack;
@@ -41,7 +42,7 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
 
     public AbstractGirlRenderer(EntityRendererFactory.Context renderManager, GeoModel<T> model) {
         super(renderManager, model);
-        this.addRenderLayer(new BlockAndItemGeoLayer<>(this) {
+        this.withRenderLayer(new BlockAndItemGeoLayer<>(this) {
             private float heldItemScale = 1.0F;
 
             @Override
@@ -63,21 +64,20 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
             }
 
             @Override
-            public void addRenderData(T animatable, Void relatedObject, R renderState) {
+            public void addRenderData(T animatable, Void relatedObject, R renderState, float partialTick) {
                 // You don’t need extra data for this layer,
                 // but you could attach custom tickets if needed
             }
 
             @Override
-            protected void renderStackForBone(
+            protected void submitItemStackRender(
                     MatrixStack matrices,
                     GeoBone bone,
                     ItemStack stack,
                     ItemDisplayContext displayContext,
                     R renderState,
-                    VertexConsumerProvider bufferSource,
-                    int light,
-                    int overlay
+                    OrderedRenderCommandQueue renderTasks,
+                    CameraRenderState cameraState, int packedLight, int packedOverlay, int renderColor
             ) {
                 if (bone.getName().equals("weapon") && stack == AbstractGirlRenderer.this.mainHandItem) {
                     // Rotate around X -90°
@@ -96,7 +96,7 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
                 matrices.scale(this.heldItemScale, this.heldItemScale, this.heldItemScale);
 
                 // Call parent to actually render
-                super.renderStackForBone(matrices, bone, stack, displayContext, renderState, bufferSource, light, overlay);
+                super.submitItemStackRender(matrices, bone, stack, displayContext, renderState, renderTasks, cameraState, packedLight, packedOverlay, renderColor);
             }
 
         });
@@ -122,7 +122,7 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
     }
 
     @Override
-    public void addRenderData(T animatable, Void relatedObject, R renderState) {
+    public void addRenderData(T animatable, Void relatedObject, R renderState, float partialTick) {
         renderState.addGeckolibData(PleasureCraftDataTicketRegistry.IS_STRIPPED, animatable.isStripped());
         renderState.addGeckolibData(PleasureCraftDataTicketRegistry.IS_IN_SCENE, animatable.isSceneActive());
         renderState.addGeckolibData(PleasureCraftDataTicketRegistry.HAS_VEHICLE, animatable.hasVehicle());
@@ -145,10 +145,10 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
     }
 
     @Override
-    public void preRender(R renderState, MatrixStack poseStack, BakedGeoModel model, @Nullable VertexConsumerProvider bufferSource, @Nullable VertexConsumer buffer, boolean isReRender, int packedLight, int packedOverlay, int renderColor) {
+    public void preRender(R renderState, MatrixStack poseStack, BakedGeoModel model, OrderedRenderCommandQueue renderTasks, CameraRenderState cameraState, int packedLight, int packedOverlay, int renderColor) {
         this.mainHandItem = renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_MAIN_HAND_STACK);
 
-        super.preRender(renderState, poseStack, model, bufferSource, buffer, isReRender, packedLight, packedOverlay, renderColor);
+        super.preRender(renderState, poseStack, model, renderTasks, cameraState, packedLight, packedOverlay, renderColor);
 
         Map<String, Boolean> boneVisibility = renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_BONE_VISIBILITY);
         Map<String, Vec3d> boneSize = renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_BONE_SIZE_OVERRIDES);
@@ -194,7 +194,7 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
     }
 
     @Override
-    public void renderFinal(R renderState, MatrixStack poseStack, BakedGeoModel model, VertexConsumerProvider bufferSource, @Nullable VertexConsumer buffer, int packedLight, int packedOverlay, int renderColor) {
+    public void renderFinal(R renderState, MatrixStack poseStack, BakedGeoModel model, OrderedRenderCommandQueue renderTasks, CameraRenderState cameraState, int packedLight, int packedOverlay, int renderColor) {
         String passengerBoneName = renderState.getGeckolibData(PleasureCraftDataTicketRegistry.PASSENGER_BONE_NAME);
 
         if(getGeoModel().getBone(passengerBoneName).isPresent()){
@@ -203,95 +203,88 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
             Vec3d passengerBonePos = new Vec3d(bonePos.x, bonePos.y, bonePos.z);
             ClientPlayNetworking.send(new BonePosSyncC2SPacket(renderState.getGeckolibData(PleasureCraftDataTicketRegistry.ENTITY_ID), passengerBonePos));
         }
-        super.renderFinal(renderState, poseStack, model, bufferSource, buffer, packedLight, packedOverlay, renderColor);
+        super.renderFinal(renderState, poseStack, model, renderTasks, cameraState, packedLight, packedOverlay, renderColor);
     }
 
     @Override
-    public void applyRenderLayers(R renderState,
-                                  MatrixStack poseStack,
-                                  BakedGeoModel model,
-                                  @Nullable RenderLayer renderType,
-                                  VertexConsumerProvider bufferSource,
-                                  @Nullable VertexConsumer buffer,
-                                  int packedLight,
-                                  int packedOverlay,
-                                  int renderColor) {
+    public void applyRenderLayers(
+            R renderState,
+            MatrixStack poseStack,
+            BakedGeoModel model,
+            OrderedRenderCommandQueue renderTasks,
+            CameraRenderState cameraState,
+            int packedLight,
+            int packedOverlay,
+            int renderColor,
+            boolean didRenderModel
+    ) {
+        super.applyRenderLayers(renderState, poseStack, model, renderTasks, cameraState,
+                packedLight, packedOverlay, renderColor, didRenderModel);
 
-        // First call super to run normal layers
-        super.applyRenderLayers(renderState, poseStack, model, renderType, bufferSource, buffer, packedLight, packedOverlay, renderColor);
+        if (!didRenderModel)
+            return;
 
-        // Now perform overlays for any bones needing a texture override
-        Map<String, Identifier> boneTexOverrides = renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_BONE_TEXTURE_OVERRIDES);
-        Map<String, Identifier> boneTexOverridesLayer2 = renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_BONE_TEXTURE_OVERRIDES_LAYER_TWO);
-        Map<String, Identifier> boneTexOverridesLayer3 = renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_BONE_TEXTURE_OVERRIDES_LAYER_THREE);
+        Map<String, Identifier> layer1 =
+                renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_BONE_TEXTURE_OVERRIDES);
+        Map<String, Identifier> layer2 =
+                renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_BONE_TEXTURE_OVERRIDES_LAYER_TWO);
+        Map<String, Identifier> layer3 =
+                renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_BONE_TEXTURE_OVERRIDES_LAYER_THREE);
 
-        if (boneTexOverrides != null && !boneTexOverrides.isEmpty()) {
-            for (Map.Entry<String, Identifier> e : boneTexOverrides.entrySet()) {
-                String boneName = e.getKey();
-                Identifier tex = e.getValue();
-                if (tex == null) continue;
+        if (layer1 != null && !layer1.isEmpty())
+            renderOverrideLayer(renderState, poseStack, model, renderTasks, cameraState,
+                    packedLight, packedOverlay, renderColor, layer1);
 
-                // get the bone from the model
-                model.getBone(boneName).ifPresent(bone -> {
-                    // prepare a translucent entity layer for this texture
-                    RenderLayer overrideLayer = RenderLayer.getEntityTranslucent(tex);
-                    VertexConsumer overrideBuffer = bufferSource.getBuffer(overrideLayer);
+        if (layer2 != null && !layer2.isEmpty())
+            renderOverrideLayer(renderState, poseStack, model, renderTasks, cameraState,
+                    packedLight, packedOverlay, renderColor, layer2);
 
-                    // call GeoEntityRenderer's implementation directly to draw this bone with overrideBuffer
-                    super.renderRecursively(renderState, poseStack, bone, overrideLayer, bufferSource, overrideBuffer, false, packedLight, packedOverlay, renderColor);
+        if (layer3 != null && !layer3.isEmpty())
+            renderOverrideLayer(renderState, poseStack, model, renderTasks, cameraState,
+                    packedLight, packedOverlay, renderColor, layer3);
+    }
+
+    private void renderOverrideLayer(
+            R renderState,
+            MatrixStack poseStack,
+            BakedGeoModel model,
+            OrderedRenderCommandQueue renderTasks,
+            CameraRenderState cameraState,
+            int packedLight,
+            int packedOverlay,
+            int renderColor,
+            Map<String, Identifier> layerMap
+    ) {
+        for (Map.Entry<String, Identifier> entry : layerMap.entrySet()) {
+            String boneName = entry.getKey();
+            Identifier tex = entry.getValue();
+            if (tex == null)
+                continue;
+
+            model.getBone(boneName).ifPresent(bone -> {
+                RenderLayer layer = RenderLayer.getEntityTranslucent(tex);
+
+                renderTasks.submitCustom(poseStack, layer, (posedMatrix, buffer) -> {
+                    MatrixStack newStack = new MatrixStack();
+                    newStack.peek().copy(posedMatrix);
+                    super.renderBone(
+                            renderState,
+                            newStack,
+                            bone,
+                            buffer,
+                            cameraState,
+                            packedLight,
+                            packedOverlay,
+                            renderColor
+                    );
                 });
-            }
+            });
         }
-
-        if (boneTexOverridesLayer2 != null && !boneTexOverridesLayer2.isEmpty()) {
-            for (Map.Entry<String, Identifier> e : boneTexOverridesLayer2.entrySet()) {
-                String boneName = e.getKey();
-                Identifier tex = e.getValue();
-                if (tex == null) continue;
-
-                // get the bone from the model
-                model.getBone(boneName).ifPresent(bone -> {
-                    // prepare a translucent entity layer for this texture
-                    RenderLayer overrideLayer = RenderLayer.getEntityTranslucent(tex);
-                    VertexConsumer overrideBuffer = bufferSource.getBuffer(overrideLayer);
-
-                    // call GeoEntityRenderer's implementation directly to draw this bone with overrideBuffer
-                    super.renderRecursively(renderState, poseStack, bone, overrideLayer, bufferSource, overrideBuffer, false, packedLight, packedOverlay, renderColor);
-                });
-            }
-        }
-
-        if (boneTexOverridesLayer3 != null && !boneTexOverridesLayer3.isEmpty()) {
-            for (Map.Entry<String, Identifier> e : boneTexOverridesLayer3.entrySet()) {
-                String boneName = e.getKey();
-                Identifier tex = e.getValue();
-                if (tex == null) continue;
-
-                // get the bone from the model
-                model.getBone(boneName).ifPresent(bone -> {
-                    // prepare a translucent entity layer for this texture
-                    RenderLayer overrideLayer = RenderLayer.getEntityTranslucent(tex);
-                    VertexConsumer overrideBuffer = bufferSource.getBuffer(overrideLayer);
-
-                    // call GeoEntityRenderer's implementation directly to draw this bone with overrideBuffer
-                    super.renderRecursively(renderState, poseStack, bone, overrideLayer, bufferSource, overrideBuffer, false, packedLight, packedOverlay, renderColor);
-                });
-            }
-        }
-
     }
 
     @Override
-    public void renderRecursively(R renderState,
-                                  MatrixStack poseStack,
-                                  GeoBone bone,
-                                  RenderLayer renderType,
-                                  VertexConsumerProvider bufferSource,
-                                  VertexConsumer buffer,
-                                  boolean isReRender,
-                                  int packedLight,
-                                  int packedOverlay,
-                                  int renderColor) {
+    public void renderBone(R renderState, MatrixStack poseStack, GeoBone bone, VertexConsumer buffer, CameraRenderState cameraState,
+                           int packedLight, int packedOverlay, int renderColor) {
 
         Map<String, Identifier> boneTexOverrides = renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_BONE_TEXTURE_OVERRIDES);
         Map<String, Vec2f> boneUVOffsets = renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_BONE_UV_OFFSETS);
@@ -323,7 +316,6 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
             }
         }
 
-        super.renderRecursively(renderState, poseStack, bone, renderType, bufferSource,
-                targetBuffer, isReRender, packedLight, packedOverlay, targetColor);
+        super.renderBone(renderState, poseStack, bone, targetBuffer, cameraState, packedLight, packedOverlay, targetColor);
     }
 }

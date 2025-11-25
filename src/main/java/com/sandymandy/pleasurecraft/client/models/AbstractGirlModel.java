@@ -97,7 +97,7 @@ public abstract class AbstractGirlModel<T extends GirlEntityScene> extends GeoMo
             MinecraftClient client = MinecraftClient.getInstance();
 
             boolean isFirstPerson = client.options.getPerspective().isFirstPerson();
-            boolean isPlayerRider = client.cameraEntity == animationState.renderState().getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_FIRST_PASSENGER);
+            boolean isPlayerRider = client.getCameraEntity() == animationState.renderState().getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_FIRST_PASSENGER);
 
             ((GeoBoneExtension) headBone).setHiddenWithoutHidingChildren(isFirstPerson && isPlayerRider);
         }

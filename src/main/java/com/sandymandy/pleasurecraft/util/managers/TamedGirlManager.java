@@ -88,7 +88,7 @@ public class TamedGirlManager extends PersistentState {
         girls.get(ownerId).add(new GirlEntry(
                 girl.getUuid(),
                 girl.getGirlDisplayName(),
-                girl.getPos()
+                girl.getEntityPos()
         ));
 
         markDirty();

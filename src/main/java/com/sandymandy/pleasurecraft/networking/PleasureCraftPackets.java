@@ -45,8 +45,8 @@ public class PleasureCraftPackets {
         PleasureCraft.LOGGER.info("Registering C2S Packets for PleasureCraft");
         // --- C2S (client → server) ---
         ServerPlayNetworking.registerGlobalReceiver(InventoryButtonC2SPacket.ID,
-                (packet, context) -> Objects.requireNonNull(context.player().getServer()).execute(() -> {
-                            var entity = context.player().getWorld().getEntityById(packet.entityId());
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
+                            var entity = context.player().getEntityWorld().getEntityById(packet.entityId());
                             if (entity instanceof GirlEntityScene girl) {
                                 switch (packet.actionId()) {
                                     case "stripOrDressup" -> girl.requestStrip();
@@ -65,11 +65,11 @@ public class PleasureCraftPackets {
 
         ServerPlayNetworking.registerGlobalReceiver(BonePosSyncC2SPacket.ID,
                 (packet, context) -> {
-                    var server = context.player().getServer();
+                    var server = context.player().getEntityWorld().getServer();
                     if (server == null) return;
 
                     server.execute(() -> {
-                        var world = context.player().getWorld();
+                        var world = context.player().getEntityWorld();
                         var entity = world.getEntityById(packet.entityId());
 
                         if (!(entity instanceof GirlEntityScene girl))
@@ -88,8 +88,8 @@ public class PleasureCraftPackets {
 
 
         ServerPlayNetworking.registerGlobalReceiver(AnimationSyncC2SPacket.ID,
-                (packet, context) -> Objects.requireNonNull(context.player().getServer()).execute(() -> {
-                            var entity = context.player().getWorld().getEntityById(packet.entityId());
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
+                            var entity = context.player().getEntityWorld().getEntityById(packet.entityId());
                             if (entity instanceof GirlEntityScene girl) {
                                 girl.setOverrideAnim(packet.animationState());
                                 girl.setOverrideLoop(packet.loopState());
@@ -100,7 +100,7 @@ public class PleasureCraftPackets {
                 ));
 
         ServerPlayNetworking.registerGlobalReceiver(CumKeybindC2SPacket.ID,
-                (packet, context) -> Objects.requireNonNull(context.player().getServer()).execute(() -> {
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
                     var entity = context.player().getVehicle();
                     if (entity instanceof GirlEntityScene girl) {
                         if (packet.pressed()) {
@@ -110,7 +110,7 @@ public class PleasureCraftPackets {
                 }));
 
         ServerPlayNetworking.registerGlobalReceiver(ThrustKeybindC2SPacket.ID,
-                (packet, context) -> Objects.requireNonNull(context.player().getServer()).execute(() -> {
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
                     var entity = context.player().getVehicle();
                     if (entity instanceof GirlEntityScene girl) {
                         girl.setThrusting(packet.held());
@@ -118,56 +118,56 @@ public class PleasureCraftPackets {
                 }));
 
         ServerPlayNetworking.registerGlobalReceiver(StartSceneC2SPacket.ID,
-                (packet, context) -> Objects.requireNonNull(context.player().getServer()).execute(() -> {
-                    var entity = context.player().getWorld().getEntityById(packet.entityId());
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
+                    var entity = context.player().getEntityWorld().getEntityById(packet.entityId());
                     if (entity instanceof GirlEntityScene girl) {
                         girl.startScene(packet.sceneOptions());
                     }
                 }));
 
         ServerPlayNetworking.registerGlobalReceiver(InInventoryC2SPacket.ID,
-                (packet, context) -> Objects.requireNonNull(context.player().getServer()).execute(() -> {
-                    var entity = context.player().getWorld().getEntityById(packet.entityId());
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
+                    var entity = context.player().getEntityWorld().getEntityById(packet.entityId());
                     if (entity instanceof GirlEntityScene girl) {
                         girl.setInInventory(packet.data());
                     }
                 }));
 
         ServerPlayNetworking.registerGlobalReceiver(AnimationFinishC2SPacket.ID,
-                (packet, context) -> Objects.requireNonNull(context.player().getServer()).execute(() -> {
-                    var entity = context.player().getWorld().getEntityById(packet.entityId());
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
+                    var entity = context.player().getEntityWorld().getEntityById(packet.entityId());
                     if (entity instanceof GirlEntityScene girl) {
                         girl.animationFinished();
                     }
                 }));
 
         ServerPlayNetworking.registerGlobalReceiver(ScenePhaseSyncC2SPacket.ID,
-                (packet, context) -> Objects.requireNonNull(context.player().getServer()).execute(() -> {
-                    var entity = context.player().getWorld().getEntityById(packet.entityId());
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
+                    var entity = context.player().getEntityWorld().getEntityById(packet.entityId());
                     if (entity instanceof GirlEntityScene girl) {
                         girl.playPhase(packet.phase());
                     }
                 }));
 
         ServerPlayNetworking.registerGlobalReceiver(StopSceneOnServerC2SPacket.ID,
-                (packet, context) -> Objects.requireNonNull(context.player().getServer()).execute(() -> {
-                    var entity = context.player().getWorld().getEntityById(packet.entityId());
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
+                    var entity = context.player().getEntityWorld().getEntityById(packet.entityId());
                     if (entity instanceof GirlEntityScene girl) {
                         girl.stopScene();
                     }
                 }));
 
         ServerPlayNetworking.registerGlobalReceiver(SoundEventSyncC2SPacket.ID,
-                (packet, context) -> Objects.requireNonNull(context.player().getServer()).execute(() -> {
-                    var entity = context.player().getWorld().getEntityById(packet.entityId());
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
+                    var entity = context.player().getEntityWorld().getEntityById(packet.entityId());
                     if (entity instanceof GirlEntityScene girl) {
                         girl.setAnimationKeyFrameEventState(packet.soundEvent());
                     }
                 }));
 
         ServerPlayNetworking.registerGlobalReceiver(GirlCustomizeC2SPacket.ID,
-                (packet, context) -> Objects.requireNonNull(context.player().getServer()).execute(() -> {
-                    var entity = context.player().getWorld().getEntityById(packet.entityId());
+                (packet, context) -> Objects.requireNonNull(context.player().getEntityWorld().getServer()).execute(() -> {
+                    var entity = context.player().getEntityWorld().getEntityById(packet.entityId());
                     if (entity instanceof GirlEntityScene girl) {
 
                         girl.setBreastSize(packet.breastSize());
