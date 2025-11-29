@@ -1,8 +1,8 @@
 package com.sandymandy.pleasurecraft.config.keys;
 
-import net.minecraft.client.util.InputUtil;
-
 import static org.lwjgl.glfw.GLFW.GLFW_KEY_UNKNOWN;
+
+import net.minecraft.client.util.InputUtil;
 
 public class FreecamKeyMappingBuilder {
     private final String translationKey;
@@ -73,7 +73,7 @@ public class FreecamKeyMappingBuilder {
         }
         if (action != null) {
             return new FreecamKeyMapping(translationKey, type, keyCode, self -> {
-                while (self.isPressed()) {
+                while (self.wasPressed()) {
                     action.run();
                 }
             });

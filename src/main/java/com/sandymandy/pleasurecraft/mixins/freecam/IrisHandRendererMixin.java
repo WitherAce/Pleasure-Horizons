@@ -1,7 +1,7 @@
 package com.sandymandy.pleasurecraft.mixins.freecam;
 
-import com.sandymandy.pleasurecraft.config.ModConfig;
 import com.sandymandy.pleasurecraft.freecam.Freecam;
+import com.sandymandy.pleasurecraft.config.ModConfig;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,7 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 )
 public class IrisHandRendererMixin {
 
-    // Hide hand in freecam if showHand is disabled
     @Inject(method = "canRender", at = @At("HEAD"), cancellable = true)
     private void onRenderItemInHand(CallbackInfoReturnable<Boolean> cir) {
         if (Freecam.isEnabled() && !ModConfig.INSTANCE.visual.showHand) {

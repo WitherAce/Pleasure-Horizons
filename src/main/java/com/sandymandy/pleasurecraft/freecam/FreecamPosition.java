@@ -25,6 +25,7 @@ public class FreecamPosition {
         setRotation(entity.getYaw(), entity.getPitch());
     }
 
+    // From net.minecraft.client.render.Camera.setRotation
     public void setRotation(float yaw, float pitch) {
         this.pitch = pitch;
         this.yaw = yaw;
@@ -34,23 +35,28 @@ public class FreecamPosition {
         diagonalPlane.set(1.0f, 0.0f, 0.0f).rotate(rotation);
     }
 
+    // Invert the rotation so that it is mirrored
+    // As-per net.minecraft.client.render.Camera.update
     public void mirrorRotation() {
         setRotation(yaw + 180.0F, -pitch);
     }
 
+    // Move forward/backward relative to the current rotation
     public void moveForward(double distance) {
         move(distance, 0, 0);
     }
 
+    // Move relative to current rotation
+    // From net.minecraft.client.render.Camera.moveBy
     public void move(double fwd, double up, double right) {
         x += (double) horizontalPlane.x() * fwd
            + (double) verticalPlane.x()   * up
            + (double) diagonalPlane.x()   * right;
-
+        
         y += (double) horizontalPlane.y() * fwd
            + (double) verticalPlane.y()   * up
            + (double) diagonalPlane.y()   * right;
-
+        
         z += (double) horizontalPlane.z() * fwd
            + (double) verticalPlane.z()   * up
            + (double) diagonalPlane.z()   * right;

@@ -10,8 +10,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import static com.sandymandy.pleasurecraft.freecam.Freecam.MC;
 
 @Mixin(ClientPlayerEntity.class)
+@SuppressWarnings("EqualsBetweenInconvertibleTypes")
 public class LocalPlayerMixin {
 
+    // Needed for Baritone compatibility.
     @Inject(method = "isCamera", at = @At("HEAD"), cancellable = true)
     private void onIsCamera(CallbackInfoReturnable<Boolean> cir) {
         if (Freecam.isEnabled() && this.equals(MC.player)) {

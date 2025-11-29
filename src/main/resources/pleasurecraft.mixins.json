@@ -4,16 +4,28 @@
   "package": "com.sandymandy.pleasurecraft.mixins",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "bugfix.ScreenHandlerMixin",
-    "freecam.BlockStateBaseMixin",
-    "freecam.EntityMixin"
+    "bugfix.ScreenHandlerMixin"
   ],
   "client": [
+    "freecam.BlockStateBaseMixin",
+    "freecam.EntityMixin",
+    "freecam.IrisHandRendererMixin",
+    "freecam.IrisShadowRendererMixin",
+    "freecam.LivingEntityMixin",
+    "freecam.AvatarRendererMixin",
     "freecam.BubbleColumnAmbientSoundHandlerMixin",
     "freecam.CameraMixin",
     "freecam.ClientPacketListenerMixin",
     "freecam.EntityRenderDispatcherMixin",
+    "freecam.GameRendererMixin",
+    "freecam.GuiMixin",
+    "freecam.ItemInHandRendererMixin",
     "freecam.LevelRendererMixin",
+    "freecam.LightTextureMixin",
+    "freecam.LocalPlayerMixin",
+    "freecam.MinecraftMixin",
+    "freecam.MultiPlayerGameModeMixin",
+    "freecam.OptionsMixin",
     "geckolib.GeoBoneMixin"
   ],
   "injectors": {

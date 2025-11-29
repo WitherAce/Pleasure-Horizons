@@ -23,6 +23,7 @@ import static com.sandymandy.pleasurecraft.config.ModConfig.InteractionMode.PLAY
 @Mixin(ClientPlayerInteractionManager.class)
 public class MultiPlayerGameModeMixin {
 
+    // Prevents interacting with blocks when allowInteract is disabled.
     @Inject(method = "interactBlock", at = @At("HEAD"), cancellable = true)
     private void onInteractBlock(ClientPlayerEntity player, Hand hand, BlockHitResult hitResult, CallbackInfoReturnable<ActionResult> cir) {
         if (freecam$disableInteract()) {
@@ -30,6 +31,7 @@ public class MultiPlayerGameModeMixin {
         }
     }
 
+    // Prevents interacting with entities when allowInteract is disabled, and prevents interacting with self.
     @Inject(method = "interactEntity", at = @At("HEAD"), cancellable = true)
     private void onInteractEntity(PlayerEntity player, Entity entity, Hand hand, CallbackInfoReturnable<ActionResult> cir) {
         if (entity.equals(MC.player) || freecam$disableInteract()) {
@@ -37,6 +39,7 @@ public class MultiPlayerGameModeMixin {
         }
     }
 
+    // Prevents interacting with entities when allowInteract is disabled, and prevents interacting with self.
     @Inject(method = "interactEntityAtLocation", at = @At("HEAD"), cancellable = true)
     private void onInteractEntityAtLocation(PlayerEntity player, Entity entity, EntityHitResult hitResult, Hand hand, CallbackInfoReturnable<ActionResult> cir) {
         if (entity.equals(MC.player) || freecam$disableInteract()) {
@@ -44,6 +47,7 @@ public class MultiPlayerGameModeMixin {
         }
     }
 
+    // Prevents attacking self.
     @Inject(method = "attackEntity", at = @At("HEAD"), cancellable = true)
     private void onAttackEntity(PlayerEntity player, Entity target, CallbackInfo ci) {
         if (target.equals(MC.player)) {

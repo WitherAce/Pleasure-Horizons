@@ -17,6 +17,7 @@ import static com.sandymandy.pleasurecraft.config.ModConfig.InteractionMode.PLAY
 @Mixin(MinecraftClient.class)
 public class MinecraftMixin {
 
+    // Prevents attacks when allowInteract is disabled.
     @Inject(method = "doAttack", at = @At("HEAD"), cancellable = true)
     private void onDoAttack(CallbackInfoReturnable<Boolean> cir) {
         if (freecam$disableInteract()) {
@@ -24,6 +25,7 @@ public class MinecraftMixin {
         }
     }
 
+    // Prevents item pick when allowInteract is disabled.
     @Inject(method = "doItemPick", at = @At("HEAD"), cancellable = true)
     private void onDoItemPick(CallbackInfo ci) {
         if (freecam$disableInteract()) {
@@ -31,6 +33,7 @@ public class MinecraftMixin {
         }
     }
 
+    // Prevents block breaking when allowInteract is disabled.
     @Inject(method = "handleBlockBreaking", at = @At("HEAD"), cancellable = true)
     private void onHandleBlockBreaking(CallbackInfo ci) {
         if (freecam$disableInteract()) {
@@ -38,6 +41,7 @@ public class MinecraftMixin {
         }
     }
 
+    // Prevents hotbar keys from changing selected slot when freecam key is held
     @Inject(method = "handleInputEvents", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/option/KeyBinding;wasPressed()Z", ordinal = 2), cancellable = true)
     private void onHandleInputEvents(CallbackInfo ci) {
         if (KEY_TOGGLE.get().isPressed() || KEY_TRIPOD_RESET.get().isPressed()) {
@@ -45,7 +49,8 @@ public class MinecraftMixin {
         }
     }
 
-    @Inject(method = "disconnect", at = @At(value = "HEAD"))
+    // Disables freecam if the player disconnects.
+    @Inject(method = "disconnect(Lnet/minecraft/client/gui/screen/Screen;Z)V", at = @At(value = "HEAD"))
     private void onDisconnect(CallbackInfo ci) {
         Freecam.onDisconnect();
     }

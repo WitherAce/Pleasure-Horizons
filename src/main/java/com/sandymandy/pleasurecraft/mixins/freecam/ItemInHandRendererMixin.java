@@ -2,7 +2,6 @@ package com.sandymandy.pleasurecraft.mixins.freecam;
 
 import com.sandymandy.pleasurecraft.freecam.Freecam;
 import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.item.HeldItemRenderer;
 import net.minecraft.client.util.math.MatrixStack;
@@ -20,6 +19,7 @@ public class ItemInHandRendererMixin {
 
     @Unique private float freecam$tickDelta;
 
+    // Makes arm movement depend upon FreeCamera movement rather than player movement.
     @ModifyVariable(method = "renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/network/ClientPlayerEntity;I)V", at = @At("HEAD"), argsOnly = true)
     private ClientPlayerEntity onRenderItem(ClientPlayerEntity player) {
         if (Freecam.isEnabled()) {
@@ -29,10 +29,11 @@ public class ItemInHandRendererMixin {
     }
 
     @Inject(method = "renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/network/ClientPlayerEntity;I)V", at = @At("HEAD"))
-    private void storeTickDelta(float tickDelta, MatrixStack matrices, OrderedRenderCommandQueue orderedRenderCommandQueue, ClientPlayerEntity player, int light, CallbackInfo ci) {
-        this.freecam$tickDelta = tickDelta;
+    private void storeTickDelta(float partialTick, MatrixStack poseStack, OrderedRenderCommandQueue nodeCollector, ClientPlayerEntity player, int packedLight, CallbackInfo ci) {
+        this.freecam$tickDelta = partialTick;
     }
 
+    // Makes arm shading depend upon FreeCamera position rather than player position.
     @ModifyVariable(method = "renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/network/ClientPlayerEntity;I)V", at = @At("HEAD"), argsOnly = true)
     private int onRenderItem2(int light) {
         if (Freecam.isEnabled()) {
