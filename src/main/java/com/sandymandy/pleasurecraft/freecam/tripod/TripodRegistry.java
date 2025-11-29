@@ -34,14 +34,19 @@ public class TripodRegistry {
 
     }
 
+    /**
+     * Clear all tripods for all dimensions.
+     */
     public void clear() {
         tripods.clear();
     }
 
+    // Get the current dimension
     private static DimensionType dimension() {
         return MC.world.getDimension();
     }
 
+    // Construct a new dimension entry
     private static Map<TripodSlot, FreecamPosition> newEntry(DimensionType dimension) {
         return new EnumMap<>(TripodSlot.class);
     }

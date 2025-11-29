@@ -33,12 +33,10 @@ public class Freecam {
 
     @ApiStatus.Internal
     public static void preTick(MinecraftClient mc) {
-        if (disableNextTick && isEnabled()){
-            toggle();
-        }
         disableNextTick = false;
 
         if (isEnabled()) {
+            // Prevent player from being controlled when freecam is enabled
             if (mc.player != null && mc.player.input instanceof KeyboardInput && !isPlayerControlEnabled()) {
                 Input input = new Input();
                 PlayerInput keyPresses = mc.player.input.playerInput;
@@ -95,7 +93,6 @@ public class Freecam {
 
     @ApiStatus.AvailableSince("0.3.1")
     public static void toggle() {
-
         if (tripodEnabled) {
             toggleTripod(activeTripod);
             return;
@@ -290,9 +287,7 @@ public class Freecam {
             return;
         }
         freeCamera.copyPositionAndRotation(MC.player);
-        freeCamera.applyPerspective(
-                ModConfig.INSTANCE.visual.perspective
-        );
+        freeCamera.applyPerspective(ModConfig.INSTANCE.visual.perspective);
     }
 
     @ApiStatus.AvailableSince("0.4.0")
