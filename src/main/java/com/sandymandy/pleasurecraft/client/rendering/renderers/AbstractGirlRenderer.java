@@ -231,16 +231,13 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
         Map<String, Identifier> layer3 =
                 renderState.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_BONE_TEXTURE_OVERRIDES_LAYER_THREE);
 
-        if (layer1 != null && !layer1.isEmpty())
-            renderOverrideLayer(renderState, poseStack, model, renderTasks, cameraState,
+        renderOverrideLayer(renderState, poseStack, model, renderTasks, cameraState,
                     packedLight, packedOverlay, renderColor, layer1);
 
-        if (layer2 != null && !layer2.isEmpty())
-            renderOverrideLayer(renderState, poseStack, model, renderTasks, cameraState,
+        renderOverrideLayer(renderState, poseStack, model, renderTasks, cameraState,
                     packedLight, packedOverlay, renderColor, layer2);
 
-        if (layer3 != null && !layer3.isEmpty())
-            renderOverrideLayer(renderState, poseStack, model, renderTasks, cameraState,
+        renderOverrideLayer(renderState, poseStack, model, renderTasks, cameraState,
                     packedLight, packedOverlay, renderColor, layer3);
     }
 
@@ -262,7 +259,7 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
                 continue;
 
             model.getBone(boneName).ifPresent(bone -> {
-                RenderLayer layer = RenderLayer.getEntityTranslucent(tex);
+                RenderLayer layer = this.getRenderType(renderState, tex);
 
                 renderTasks.submitCustom(poseStack, layer, (posedMatrix, buffer) -> {
                     MatrixStack newStack = new MatrixStack();
