@@ -3,10 +3,8 @@ package com.sandymandy.pleasurecraft.freecam;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.piston.PistonBehavior;
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.input.KeyboardInput;
 import net.minecraft.client.network.ClientConnectionState;
-import net.minecraft.client.network.ClientLoginNetworkHandler;
 import net.minecraft.client.network.ClientPlayNetworkHandler;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.client.world.ClientChunkLoadProgress;
@@ -15,10 +13,10 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityPose;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.network.NetworkSide;
 import net.minecraft.network.packet.Packet;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.tag.FluidTags;
-import net.minecraft.resource.featuretoggle.FeatureFlags;
 import net.minecraft.resource.featuretoggle.FeatureSet;
 import net.minecraft.server.ServerLinks;
 import net.minecraft.util.PlayerInput;
@@ -35,48 +33,42 @@ import static com.sandymandy.pleasurecraft.freecam.Freecam.MC;
 @ApiStatus.AvailableSince("0.4.0")
 public class FreeCamera extends ClientPlayerEntity {
 
-    private static final ClientPlayNetworkHandler NETWORK_HANDLER =
-            new ClientPlayNetworkHandler(
-                    MC,
-                    MC.getNetworkHandler().getConnection(),
-                    new ClientConnectionState(
-                            // worldLoadHandler
-                            new ClientChunkLoadProgress(),
-                            // profile
-                            new GameProfile(UUID.randomUUID(), "FreeCamera"),
-                            // telemetryManager
-                            MinecraftClient.getInstance().getTelemetryManager()
-                                    .createWorldSession(true, null, null),
-                            // registry manager
-                            MinecraftClient.getInstance().player.getRegistryManager().toImmutable(),
-                            // feature flags
-                            FeatureFlags.DEFAULT_ENABLED_FEATURES,
-                            // server brand
-                            null,
-                            // server info
-                            null,
-                            // disconnect screen
-                            null,
-                            // server cookies
-                            Collections.emptyMap(),
-                            // chat state
-                            null,
-                            // report details
-                            Collections.emptyMap(),
-                            // server links
-                            ServerLinks.EMPTY,
-                            // known players
-                            Collections.emptyMap(),
-                            // insecure chat warning
-                            false
-                    )
-            ) {
-
-                @Override
-                public void sendPacket(Packet<?> packet) {
-                }
-            };
-
+    private static final ClientPlayNetworkHandler NETWORK_HANDLER = new ClientPlayNetworkHandler(
+            MC,
+            new net.minecraft.network.ClientConnection(NetworkSide.CLIENTBOUND),
+            new ClientConnectionState(
+                    // levelLoadTracker
+                    new ClientChunkLoadProgress(),
+                    // localGameProfile
+                    new GameProfile(UUID.randomUUID(), "FreeCamera"),
+                    // worldSessionTelemetryManager
+                    MC.getTelemetryManager().createWorldSession(false, null, null),
+                    // receivedRegistries
+                    MC.player.getRegistryManager().toImmutable(),
+                    // enabledFeatures
+                    FeatureSet.empty(),
+                    // serverBrand
+                    null,
+                    // serverData
+                    null,
+                    // postDisconnectScreen
+                    null,
+                    // serverCookies
+                    Collections.emptyMap(),
+                    // chatState
+                    null,
+                    // customReportDetails
+                    Collections.emptyMap(),
+                    // serverLinks
+                    ServerLinks.EMPTY,
+                    // seenPlayers
+                    Collections.emptyMap(),
+                    // seenInsecureChatWarning
+                    false)) {
+        @Override
+        public void sendPacket(Packet<?> packet) {
+        }
+    };
 
     public FreeCamera(int id) {
         super(MC, MC.world, NETWORK_HANDLER, MC.player.getStatHandler(), MC.player.getRecipeBook(), PlayerInput.DEFAULT, false);
@@ -101,23 +93,32 @@ public class FreeCamera extends ClientPlayerEntity {
         lastRenderYaw = renderYaw;
     }
 
+    // Mutate the position and rotation based on perspective
+    // If checkCollision is true, move as far as possible without colliding
     public void applyPerspective(ModConfig.Perspective perspective) {
         FreecamPosition position = new FreecamPosition(this);
 
         switch (perspective) {
             case INSIDE:
+                // No-op
                 break;
             case FIRST_PERSON:
+                // Move just in front of the player's eyes
                 moveForwardUntilCollision(position, 0.4);
                 break;
             case THIRD_PERSON_MIRROR:
+                // Invert the rotation and fallthrough into the THIRD_PERSON case
                 position.mirrorRotation();
             case THIRD_PERSON:
+                // Move back as per F5 mode
                 moveForwardUntilCollision(position, -4.0);
                 break;
         }
     }
 
+    // Move FreeCamera forward using FreecamPosition.moveForward.
+    // If checkCollision is true, stop moving forward before hitting a collision.
+    // Return true if successfully able to move.
     private boolean moveForwardUntilCollision(FreecamPosition position, double distance, boolean checkCollision) {
         if (!checkCollision) {
             position.moveForward(distance);
@@ -127,6 +128,7 @@ public class FreeCamera extends ClientPlayerEntity {
         return moveForwardUntilCollision(position, distance);
     }
 
+    // Same as above, but always check collision.
     private boolean moveForwardUntilCollision(FreecamPosition position, double maxDistance) {
         boolean negative = maxDistance < 0;
         maxDistance = negative ? -1 * maxDistance : maxDistance;
@@ -150,80 +152,86 @@ public class FreeCamera extends ClientPlayerEntity {
     }
 
     public void spawn() {
-        ClientWorld world = (ClientWorld) this.getEntityWorld();
-        if (world != null) {
-            world.addEntity(this);
-        }
+        ((ClientWorld) getEntityWorld()).addEntity(this);
     }
 
     public void despawn() {
-        ClientWorld world = (ClientWorld) this.getEntityWorld();
-
-        if (world != null && world.getEntityById(getId()) != null) {
-            world.removeEntity(getId(), RemovalReason.DISCARDED);
-        }
+        ((ClientWorld) getEntityWorld()).removeEntity(getId(), RemovalReason.DISCARDED);
     }
 
+    // Prevents fall damage sound when FreeCamera touches ground with noClip disabled.
     @Override
     protected void fall(double heightDifference, boolean onGround, BlockState landedState, BlockPos landedPosition) {
     }
 
+    // Needed for hand swings to be shown in freecam since the player is replaced by FreeCamera in HeldItemRenderer.renderItem()
     @Override
     public float getHandSwingProgress(float tickDelta) {
         return MC.player.getHandSwingProgress(tickDelta);
     }
 
+    // Needed for item use animations to be shown in freecam since the player is replaced by FreeCamera in HeldItemRenderer.renderItem()
     @Override
     public int getItemUseTimeLeft() {
         return MC.player.getItemUseTimeLeft();
     }
 
+    // Also needed for item use animations to be shown in freecam.
     @Override
     public boolean isUsingItem() {
         return MC.player.isUsingItem();
     }
 
+    // Prevents slow down from ladders/vines.
     @Override
     public boolean isClimbing() {
         return false;
     }
 
+    // Prevents slow down from water.
     @Override
     public boolean isTouchingWater() {
         return false;
     }
 
+    // Makes night vision apply to FreeCamera when Iris is enabled.
     @Override
     public StatusEffectInstance getStatusEffect(RegistryEntry<StatusEffect> holder) {
         return MC.player.getStatusEffect(holder);
     }
 
+    // Prevents pistons from moving FreeCamera when collision.ignoreAll is enabled.
     @Override
     public PistonBehavior getPistonBehavior() {
         return PistonBehavior.IGNORE;
     }
 
+    // Prevents collision with solid entities (shulkers, boats)
     @Override
     public boolean collidesWith(Entity other) {
         return false;
     }
 
+    // Ensures that the FreeCamera is always in the swimming pose.
     @Override
     public void setPose(EntityPose pose) {
         super.setPose(EntityPose.SWIMMING);
     }
 
+    // Prevents slow down due to being in swimming pose. (Fixes being unable to sprint)
     @Override
     public boolean shouldSlowDown() {
         return false;
     }
 
+    // Prevents water submersion sounds from playing.
     @Override
     protected boolean updateWaterSubmersionState() {
         this.isSubmergedInWater = this.isSubmergedIn(FluidTags.WATER);
         return this.isSubmergedInWater;
     }
 
+    // Prevents water submersion sounds from playing.
     @Override
     protected void onSwimmingStart() {}
 

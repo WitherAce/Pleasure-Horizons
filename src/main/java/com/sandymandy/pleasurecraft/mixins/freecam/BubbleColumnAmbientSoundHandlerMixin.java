@@ -15,6 +15,7 @@ public class BubbleColumnAmbientSoundHandlerMixin {
 
     @Shadow @Final private ClientPlayerEntity player;
 
+    // Prevent bubble column sound in freecam
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
     private void onTick(CallbackInfo ci) {
         if (player instanceof FreeCamera) {

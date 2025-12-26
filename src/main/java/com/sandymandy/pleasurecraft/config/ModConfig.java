@@ -1,7 +1,6 @@
 package com.sandymandy.pleasurecraft.config;
 
 import com.sandymandy.pleasurecraft.config.gui.BoundedContinuous;
-import com.sandymandy.pleasurecraft.config.gui.ModBindingsConfig;
 import me.shedaniel.autoconfig.AutoConfig;
 import me.shedaniel.autoconfig.ConfigData;
 import me.shedaniel.autoconfig.ConfigHolder;
@@ -47,10 +46,6 @@ public class ModConfig implements ConfigData {
 
     @ConfigEntry.Category("freecam")
     @ConfigEntry.Gui.CollapsibleObject
-    public ControlsConfig controls = new ControlsConfig();
-
-    @ConfigEntry.Category("freecam")
-    @ConfigEntry.Gui.CollapsibleObject
     public MovementConfig movement = new MovementConfig();
 
     @ConfigEntry.Category("freecam")
@@ -64,11 +59,6 @@ public class ModConfig implements ConfigData {
     @ConfigEntry.Category("freecam")
     @ConfigEntry.Gui.CollapsibleObject
     public NotificationConfig notification = new NotificationConfig();
-
-    public static class ControlsConfig {
-        @ModBindingsConfig
-        private Object keys;
-    }
 
     public static class MovementConfig {
         @ConfigEntry.Gui.Tooltip

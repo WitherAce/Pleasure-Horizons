@@ -41,7 +41,7 @@ class FreecamComboKeyMapping extends FreecamKeyMapping {
     }
 
     /**
-     * Override {@link KeyMapping#setDown(boolean) vanilla's setter}, so we can
+     * Override {@link KeyBinding#setPressed(boolean) vanilla's setter}, so we can
      * invoke {@link #keyUp()} and {@link #keyDown()} when the state changes.
      */
     @Override

@@ -18,6 +18,7 @@ import static com.sandymandy.pleasurecraft.config.ModConfig.InteractionMode.PLAY
 @Mixin(GameRenderer.class)
 public class GameRendererMixin {
 
+    // Hide hand in freecam if showHand is disabled
     @Inject(method = "renderHand", at = @At("HEAD"), cancellable = true)
     private void onRenderItemInHand(CallbackInfo ci) {
         if (Freecam.isEnabled() && !ModConfig.INSTANCE.visual.showHand) {
@@ -25,6 +26,7 @@ public class GameRendererMixin {
         }
     }
 
+    // Disables block outlines when allowInteract is disabled.
     @Inject(method = "shouldRenderBlockOutline", at = @At("HEAD"), cancellable = true)
     private void onShouldRenderBlockOutline(CallbackInfoReturnable<Boolean> cir) {
         if (Freecam.isEnabled() && !Freecam.isPlayerControlEnabled() && !freecam$allowInteract()) {
@@ -32,9 +34,10 @@ public class GameRendererMixin {
         }
     }
 
-    @ModifyVariable(method = "updateCrosshairTarget", at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/client/MinecraftClient;getCameraEntity()Lnet/minecraft/entity/Entity;"))
+    // Makes mouse clicks come from the player rather than the freecam entity when player control is enabled or if interaction mode is set to player.
+    @ModifyVariable(method = "updateCrosshairTarget(F)V", at = @At(value = "INVOKE_ASSIGN", target = "Lnet/minecraft/client/MinecraftClient;getCameraEntity()Lnet/minecraft/entity/Entity;"))
     private Entity onUpdateTargetedEntity(Entity entity) {
-        if (Freecam.isEnabled() && (Freecam.isPlayerControlEnabled() || ModConfig.INSTANCE.utility.interactionMode.equals(ModConfig.InteractionMode.PLAYER))) {
+        if (Freecam.isEnabled() && (Freecam.isPlayerControlEnabled() || ModConfig.INSTANCE.utility.interactionMode.equals(PLAYER))) {
             return MC.player;
         }
         return entity;

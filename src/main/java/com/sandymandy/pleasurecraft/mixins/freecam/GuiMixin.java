@@ -15,6 +15,7 @@ import static com.sandymandy.pleasurecraft.freecam.Freecam.MC;
 
 @Mixin(InGameHud.class)
 public class GuiMixin {
+    // Makes HUD correspond to the player rather than the FreeCamera.
     @Inject(method = "getCameraPlayer", at = @At("HEAD"), cancellable = true)
     private void onGetCameraPlayer(CallbackInfoReturnable<PlayerEntity> cir) {
         if (Freecam.isEnabled()) {
@@ -22,6 +23,7 @@ public class GuiMixin {
         }
     }
 
+    // Don't render equipped-item overlays while Freecam is active
     @Inject(method = "renderOverlay", at = @At("HEAD"), cancellable = true)
     private void onRenderTextureOverlay(DrawContext guiGraphics, Identifier shaderLocation, float alpha, CallbackInfo ci) {
         if (Freecam.isEnabled()) {
