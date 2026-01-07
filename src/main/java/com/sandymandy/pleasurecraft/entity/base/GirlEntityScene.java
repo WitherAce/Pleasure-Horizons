@@ -24,7 +24,6 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.texture.PlayerSkinProvider;
-import net.minecraft.client.util.SkinTextures;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.DyedColorComponent;
@@ -36,6 +35,8 @@ import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.PlayerSkinType;
+import net.minecraft.entity.player.SkinTextures;
 import net.minecraft.item.ItemStack;
 import net.minecraft.loot.LootTable;
 import net.minecraft.loot.LootTables;
@@ -63,13 +64,13 @@ import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
 import software.bernie.geckolib.animatable.manager.AnimatableManager;
-import software.bernie.geckolib.animatable.processing.AnimationController;
-import software.bernie.geckolib.animatable.processing.AnimationTest;
-import software.bernie.geckolib.animation.Animation;
-import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.RawAnimation;
-import software.bernie.geckolib.animation.keyframe.event.KeyFrameEvent;
-import software.bernie.geckolib.animation.keyframe.event.data.SoundKeyframeData;
+import software.bernie.geckolib.animation.object.LoopType;
+import software.bernie.geckolib.animation.object.PlayState;
+import software.bernie.geckolib.animation.state.AnimationTest;
+import software.bernie.geckolib.animation.state.KeyFrameEvent;
+import software.bernie.geckolib.cache.animation.keyframeevent.SoundKeyframeData;
 
 import java.util.*;
 
@@ -220,7 +221,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
     }
 
     public void setBoneVisibility(List<String> bones, boolean visible){
-        if(!getWorld().isClient){
+        if(!getEntityWorld().isClient()){
             return;
         }
 
@@ -247,7 +248,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
     }
 
     public @Nullable PlayerEntity getScenePlayer() {
-        if (this.getWorld().isClient()) {
+        if (this.getEntityWorld().isClient()) {
             return getScenePlayerClient();
         } else {
             return getScenePlayerServer();
@@ -258,7 +259,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
         Optional<UUID> opt = this.getDataTracker().get(CURRENT_SCENE_PLAYER);
 
         if (opt.isEmpty()) return null;
-        if (!(this.getWorld() instanceof ServerWorld serverWorld)) return null;
+        if (!(this.getEntityWorld() instanceof ServerWorld serverWorld)) return null;
 
         return serverWorld.getServer()
                 .getPlayerManager()
@@ -270,7 +271,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
         Optional<UUID> opt = this.getDataTracker().get(CURRENT_SCENE_PLAYER);
 
         if (opt.isEmpty()) return null;
-        if (!(this.getWorld() instanceof ClientWorld clientWorld)) return null;
+        if (!(this.getEntityWorld() instanceof ClientWorld clientWorld)) return null;
 
         UUID uuid = opt.get();
 
@@ -405,7 +406,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
         if (option.sceneType().equals(SceneType.ON_BED)) {
             //  Check for a bed before starting
             Utils.BlockInfo bedInfo = Utils.findNearbyBed(
-                    this.getWorld(),
+                    this.getEntityWorld(),
                     this.getBlockPos(),
                     15// radius
             );
@@ -454,7 +455,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
         this.setCumThreshold(getCurrentScene().cumThreshold());
         setThrusting(false);
         this.targetBedPos = null;
-        this.getScenePlayer().startRiding(this, false);
+        this.getScenePlayer().startRiding(this, false, false);
         setIntroIndex(0);
         lastSceneAnim = "";
         playPhase(ScenePhase.INTRO);
@@ -484,7 +485,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
 
     public void stopScene() {
         if (!this.isSceneActive()) return;
-        if(this.getWorld().isClient()){
+        if(this.getEntityWorld().isClient()){
             ClientPlayNetworking.send(new StopSceneOnServerC2SPacket(this.getId()));
             return;
         }
@@ -508,7 +509,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
     }
 
     public void playPhase(ScenePhase phase) {
-        if (this.getWorld().isClient()) {
+        if (this.getEntityWorld().isClient()) {
             ClientPlayNetworking.send(new ScenePhaseSyncC2SPacket(this.getId(), phase));
             return;
         }
@@ -521,7 +522,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
         if (this.isSceneActive() && this.getSceneProgress() >= this.getCumThreshold() && getCurrentScenePhase() != ScenePhase.CUM) {
             playPhase(ScenePhase.CUM);
 
-            if (!this.getWorld().isClient()) {
+            if (!this.getEntityWorld().isClient()) {
                 if (this.getFirstPassenger() instanceof ServerPlayerEntity rider) {
                     // send packet to rider only
                     ServerPlayNetworking.send(rider, new PlayCumHudAnimationS2CPacket());
@@ -530,12 +531,11 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
         }
     }
 
-    private PlayState setSceneAnimIfChanged(AnimationTest<?> state, String anim, Animation.LoopType loop) {
+    private PlayState setSceneAnimIfChanged(AnimationTest<?> state, String anim, LoopType loop) {
         if (anim == null || anim.isEmpty()) return null;
 
         // Only reset if different from last
         if (!anim.equals(lastSceneAnim)) {
-            state.resetCurrentAnimation();
             lastSceneAnim = anim;
             return state.setAndContinue(RawAnimation.begin().then(getAnimationPath(anim), loop));
         }
@@ -544,15 +544,15 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
 
     private void onSceneActive(){
         this.applySkinToBone(this.getScenePlayer());
-        if(this.getWorld().isClient()) return;
+        if(this.getEntityWorld().isClient()) return;
 
-        if(bedPos != null && isBedScene() && !Utils.checkForBlockAt(this.getWorld(),bedPos,null,BlockTags.BEDS)){
+        if(bedPos != null && isBedScene() && !Utils.checkForBlockAt(this.getEntityWorld(),bedPos,null,BlockTags.BEDS)){
             stopScene();
         }
     }
 
     public void modelLogic(){
-        if(!this.getWorld().isClient()) return;
+        if(!this.getEntityWorld().isClient()) return;
         boolean isActivePhase = switch (getCurrentScenePhase()) {
             case NONE, BED_IDLE, LAYING_DOWN -> false; // Inactive/resting
             default -> true; // Active NSFW phases
@@ -623,7 +623,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
 
     private void handleSceneFootstepSounds(){
         BlockPos posBelow = this.getBlockPos().down();
-        BlockState state = this.getWorld().getBlockState(posBelow);
+        BlockState state = this.getEntityWorld().getBlockState(posBelow);
         BlockSoundGroup soundGroup = state.getSoundGroup();
         SoundEvent stepSound = soundGroup.getStepSound();
 
@@ -656,9 +656,9 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
 
         //Scene
         keyFrameEventHandler();
-        if(this.getWorld().isClient())messageHandler();
+        if(this.getEntityWorld().isClient())messageHandler();
 
-        if(!this.getWorld().isClient()) {
+        if(!this.getEntityWorld().isClient()) {
             soundHandler();
             handleSceneFootstepSounds();
             this.setSceneState(getCurrentScenePhase() != ScenePhase.NONE);
@@ -682,7 +682,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
 
         if(!this.hasPassengers() && this.isSceneActive() && isStopPhase) stopScene();
 
-        if(!this.getWorld().isClient()) {
+        if(!this.getEntityWorld().isClient()) {
             handleSceneSpeed();
 
             if(amountOfUnprotectedSex() >= maxAmountOfSexUntilImpregnation() && !isPregnant()){
@@ -710,7 +710,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
 
     public void triggerSwing() {
         this.swinging = true;
-        this.lastSwing = this.getWorld().getTime();
+        this.lastSwing = this.getEntityWorld().getTime();
     }
 
     @Override
@@ -725,23 +725,22 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
         AnimationController<?> controller = state.controller();
 
 
-        return state.setAndContinue(RawAnimation.begin().then(getAnimationPath("blink"), Animation.LoopType.LOOP));
+        return state.setAndContinue(RawAnimation.begin().then(getAnimationPath("blink"), LoopType.LOOP));
     }
 
     private PlayState handleAttackAnimations(AnimationTest<GeoAnimatable> state) {
         AnimationController<?> controller = state.controller();
 
         // End swing after 7 ticks
-        if (this.swinging && this.lastSwing + 7L <= this.getWorld().getTime()) {
+        if (this.swinging && this.lastSwing + 7L <= this.getEntityWorld().getTime()) {
             this.swinging = false;
         }
 
         // If swinging and controller is idle, play attack animation once
-        if (this.swinging && controller.getAnimationState() == AnimationController.State.STOPPED) {
-            controller.forceAnimationReset();
+        if (this.swinging && controller.hasAnimationFinished()) {
             return state.setAndContinue(
                     //Get a random animation out of the three
-                    RawAnimation.begin().then(getAnimationPath("attack" + RANDOM.nextInt(0, 3)), Animation.LoopType.PLAY_ONCE)
+                    RawAnimation.begin().then(getAnimationPath("attack" + RANDOM.nextInt(0, 3)), LoopType.PLAY_ONCE)
             );
         }
 
@@ -753,7 +752,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
     public boolean tryAttack(ServerWorld world, Entity target) {
         boolean hit = super.tryAttack(world, target);
 
-        if (hit && !this.getWorld().isClient) {
+        if (hit && !this.getEntityWorld().isClient()) {
             for (ServerPlayerEntity player : world.getPlayers()){
                 ServerPlayNetworking.send(player, new PlayAttackAnimationS2CPacket(this.getId()));
             }
@@ -769,7 +768,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
             final Scene options = this.getCurrentScene();
 
             // Notify server when an animation finishes (only once per cycle)
-            if ((controller.hasAnimationFinished() || controller.getAnimationState() == AnimationController.State.PAUSED) && !lastSceneAnim.isEmpty()) {
+            if (controller.hasAnimationFinished() && !lastSceneAnim.isEmpty()) {
                 ClientPlayNetworking.send(new AnimationFinishC2SPacket(this.getId()));
                 lastSceneAnim = ""; // prevent spamming until new anim set
             }
@@ -777,11 +776,11 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
             switch (getCurrentScenePhase()) {
                 case LAYING_DOWN -> {
                     String laying = options.bedIdle().isEmpty() ? "null" : options.layOnBed();
-                    return setSceneAnimIfChanged(state, laying, Animation.LoopType.HOLD_ON_LAST_FRAME);
+                    return setSceneAnimIfChanged(state, laying, LoopType.HOLD_ON_LAST_FRAME);
                 }
                 case BED_IDLE -> {
                     String bedIdle = options.bedIdle().isEmpty() ? "null" : options.bedIdle();
-                    return setSceneAnimIfChanged(state, bedIdle, Animation.LoopType.LOOP);
+                    return setSceneAnimIfChanged(state, bedIdle, LoopType.LOOP);
                 }
                 case INTRO -> {
                     List<String> intros = options.introAnim();
@@ -790,7 +789,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
                         return PlayState.CONTINUE;
                     }
                     String current = intros.get(Math.min(getIntroIndex(), intros.size() - 1));
-                    return setSceneAnimIfChanged(state, current, Animation.LoopType.HOLD_ON_LAST_FRAME);
+                    return setSceneAnimIfChanged(state, current, LoopType.HOLD_ON_LAST_FRAME);
                 }
                 case HAVING_SEX -> {
                     boolean thrustKeyDown = isThrusting();
@@ -807,23 +806,23 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
                         }
 
                         if (key.contains("reset") && thrustKeyDown) {
-                            return state.setAndContinue(RawAnimation.begin().then(getAnimationPath(getRandomFromList(options.fastAnim())), Animation.LoopType.LOOP));
+                            return state.setAndContinue(RawAnimation.begin().then(getAnimationPath(getRandomFromList(options.fastAnim())), LoopType.LOOP));
                         }
 
                         if (key.contains("reset") && !thrustKeyDown) {
                             setCurrentSexAnim(getRandomFromList(options.slowAnim()));
                         }
 
-                        return setSceneAnimIfChanged(state, getCurrentSexAnim(), Animation.LoopType.LOOP);
+                        return setSceneAnimIfChanged(state, getCurrentSexAnim(), LoopType.LOOP);
                     }
                     else {
                         List<String> anims = thrustKeyDown ? options.fastAnim() : options.slowAnim();
-                        return state.setAndContinue(RawAnimation.begin().then(getAnimationPath(anims.getFirst()), Animation.LoopType.LOOP));
+                        return state.setAndContinue(RawAnimation.begin().then(getAnimationPath(anims.getFirst()), LoopType.LOOP));
                     }
                 }
                 case CUM -> {
                     setCurrentSexAnim("");
-                    return setSceneAnimIfChanged(state, options.cumAnim(), Animation.LoopType.HOLD_ON_LAST_FRAME);
+                    return setSceneAnimIfChanged(state, options.cumAnim(), LoopType.HOLD_ON_LAST_FRAME);
                 }
                 case STATIONARY_INTRO -> {
                     List<String> sequence = options.stationaryIntroAnim(); // add to SceneOptions
@@ -832,7 +831,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
                         return PlayState.CONTINUE;
                     }
                     String current = sequence.get(Math.min(getStationaryIndex(), sequence.size() - 1));
-                    return setSceneAnimIfChanged(state, current, Animation.LoopType.HOLD_ON_LAST_FRAME);
+                    return setSceneAnimIfChanged(state, current, LoopType.HOLD_ON_LAST_FRAME);
                 }
                 case STATIONARY -> {
                     String loopAnim = options.stationaryLoopAnim();
@@ -851,7 +850,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
                     }
 
                     // Continue looping
-                    return setSceneAnimIfChanged(state, loopAnim, Animation.LoopType.HOLD_ON_LAST_FRAME);
+                    return setSceneAnimIfChanged(state, loopAnim, LoopType.HOLD_ON_LAST_FRAME);
                 }
                 default -> {
                     return PlayState.STOP;
@@ -873,7 +872,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
                 if(!overrideLoop) {
 
                     // End override if it was one-shot and finished playing
-                    if (controller.getAnimationState() == AnimationController.State.STOPPED || controller.getAnimationState() == AnimationController.State.PAUSED) {
+                    if (controller.hasAnimationFinished()) {
                         ClientPlayNetworking.send(new AnimationSyncC2SPacket(this.getId(), "", false, false));
                     }
                 }
@@ -883,14 +882,14 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
                 this.currentLoopState = true;
             }
 
-            Animation.LoopType loopType;
+            LoopType loopType;
 
             if (this.currentLoopState) {
-                loopType = Animation.LoopType.LOOP;
+                loopType = LoopType.LOOP;
             } else if (this.currentHoldState) {
-                loopType = Animation.LoopType.HOLD_ON_LAST_FRAME;
+                loopType = LoopType.HOLD_ON_LAST_FRAME;
             } else {
-                loopType = Animation.LoopType.PLAY_ONCE;
+                loopType = LoopType.PLAY_ONCE;
             }
 
 
@@ -901,7 +900,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
     }
 
     public void animationFinished(){
-        if (this.getWorld().isClient()) return;
+        if (this.getEntityWorld().isClient()) return;
         if (!this.isSceneActive()) return;
 
         switch (getCurrentScenePhase()) {
@@ -949,7 +948,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
     }
 
     private void dropPregnancyLoot(RegistryKey<LootTable> lootTableRegistryKey) {
-        ServerWorld world = (ServerWorld) this.getWorld();
+        ServerWorld world = (ServerWorld) this.getEntityWorld();
         LootTable lootTable = world.getServer()
                 .getReloadableRegistries()
                 .getLootTable(lootTableRegistryKey);
@@ -958,7 +957,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
 
         LootWorldContext context = new LootWorldContext.Builder(world)
                 .add(LootContextParameters.THIS_ENTITY, this)
-                .add(LootContextParameters.ORIGIN, this.getPos())
+                .add(LootContextParameters.ORIGIN, this.getEntityPos())
                 .add(LootContextParameters.DAMAGE_SOURCE, fakeSource)
                 .build(LootContextTypes.ENTITY);
 
@@ -985,7 +984,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
     // Call this to force an animation
 
     public void playAnimation(String animationName, boolean loop, boolean holdOnLastFrame) {
-        if (!this.getWorld().isClient) { // run only on server
+        if (!this.getEntityWorld().isClient()) { // run only on server
             this.setOverrideAnim(animationName != null ? animationName : "");
             this.setOverrideLoop(loop);
             this.setOverrideHold(holdOnLastFrame);
@@ -1010,7 +1009,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
 
 
     public void applySkinToBone(PlayerEntity player) {
-        if (!this.getWorld().isClient()) return;
+        if (!this.getEntityWorld().isClient()) return;
 
 
         Identifier texture;
@@ -1025,8 +1024,9 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
             GameProfile profile = player.getGameProfile();
 
             // Get the skin identifier
-            texture = skinProvider.getSkinTextures(profile).texture();
-            setIsPlayerModelSlim(skinProvider.getSkinTextures(profile).model() == SkinTextures.Model.SLIM);
+            SkinTextures skinTextures = skinProvider.supplySkinTextures(profile, false).get();
+            texture = skinTextures.body().texturePath();
+            setIsPlayerModelSlim(skinTextures.model() == PlayerSkinType.SLIM);
 
             // if isn't null set the player texture
             if (texture != null) {
@@ -1038,7 +1038,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
     }
 
     private void updateClothingAndArmor() {
-        if (this.getWorld().isClient()) return;
+        if (this.getEntityWorld().isClient()) return;
 
         boolean stripped = isStripped();
 
@@ -1057,13 +1057,13 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
         ClothingArmorVisibilityS2CPacket packet =
                 new ClothingArmorVisibilityS2CPacket(this.getId(), armorList);
 
-        for (ServerPlayerEntity player : Objects.requireNonNull(this.getServer()).getPlayerManager().getPlayerList()) {
+        for (ServerPlayerEntity player : Objects.requireNonNull(this.getEntityWorld().getServer()).getPlayerManager().getPlayerList()) {
             ServerPlayNetworking.send(player, packet);
         }
     }
 
     public void applyClothingAndArmor() {
-        if (!this.getWorld().isClient()) return;
+        if (!this.getEntityWorld().isClient()) return;
 
         for (EquipmentSlot slot : EquipmentSlot.values()) {
             if (!isGirlArmorSlot(slot)) continue;
@@ -1136,8 +1136,8 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
     public void messageAsEntity(boolean sendFromServer, String message){
         String finalMessage = "<"+getGirlDisplayName()+"> " + message;
 
-        if((sendFromServer && !this.getWorld().isClient()) || this.getScenePlayer() == null){
-            PleasureCraftMessages.GlobleMessage(this.getWorld(), finalMessage);
+        if((sendFromServer && !this.getEntityWorld().isClient()) || this.getScenePlayer() == null){
+            PleasureCraftMessages.GlobleMessage(this.getEntityWorld(), finalMessage);
         }
         else{
             PleasureCraftMessages.PlayerSpecificMessage(this.getScenePlayer(),finalMessage);
@@ -1149,7 +1149,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
         if(this.getScenePlayer() == null) return;
 
         GameProfile profile = this.getScenePlayer().getGameProfile();
-        String finalMessage = "<" + profile.getName() + "> " + message;
+        String finalMessage = "<" + profile.name() + "> " + message;
         PleasureCraftMessages.PlayerSpecificMessage(this.getScenePlayer(), finalMessage);
     }
 
@@ -1255,7 +1255,7 @@ public abstract class GirlEntityScene extends GirlEntity implements GeoEntity {
 
         @Override
         public void handle(KeyFrameEvent<GirlEntityScene, SoundKeyframeData> event) {
-            if (!this.entity.getWorld().isClient()) return;
+            if (!this.entity.getEntityWorld().isClient()) return;
 
             String key = event.keyframeData().getSound().toLowerCase();
             ClientPlayNetworking.send(new SoundEventSyncC2SPacket(this.entity.getId(), key));

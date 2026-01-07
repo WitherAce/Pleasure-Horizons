@@ -29,7 +29,6 @@ import net.minecraft.inventory.Inventories;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.minecraft.particle.ItemStackParticleEffect;
 import net.minecraft.particle.ParticleEffect;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.tag.ItemTags;
@@ -41,7 +40,8 @@ import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.*;
-import net.minecraft.world.GameRules;
+import net.minecraft.world.rule.GameRule;
+import net.minecraft.world.rule.GameRules;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
@@ -461,7 +461,7 @@ public abstract class GirlEntity extends PathAwareEntity implements RangedAttack
     public void readCustomData(ReadView view) {
         super.readCustomData(view);
 
-        var w = this.getWorld();
+        var w = this.getEntityWorld();
         if (w != null) {
             Inventories.readData(view, this.inventory.getItems());
         }
@@ -537,7 +537,7 @@ public abstract class GirlEntity extends PathAwareEntity implements RangedAttack
         stack.decrementUnlessCreative(1, player);
         this.playSound(SoundEvents.ENTITY_GENERIC_EAT.value());
         this.dataTracker.set(CONSUMING_STACK, stack);
-        this.getWorld().sendEntityStatus(this, PleasureCraftEntityStatuses.EAT_PARTICLES);
+        this.getEntityWorld().sendEntityStatus(this, PleasureCraftEntityStatuses.EAT_PARTICLES);
         if (useRemainderComponent != null) {
             ItemStack itemStack = useRemainderComponent.convert(stack, i, player.isInCreativeMode(), player::giveOrDropStack);
             player.setStackInHand(hand, itemStack);
@@ -549,10 +549,10 @@ public abstract class GirlEntity extends PathAwareEntity implements RangedAttack
 
         if(isZero || !this.isHavingSex()){
             // Default position when no bone data is available
-            return this.getPos().add(0, 1, 0);
+            return this.getEntityPos().add(0, 1, 0);
         }
 
-        return this.getPos().add(this.getPassengerBonePosition())
+        return this.getEntityPos().add(this.getPassengerBonePosition())
                 .add(0, this.passengerYOffset, 0);
     }
 
@@ -574,7 +574,7 @@ public abstract class GirlEntity extends PathAwareEntity implements RangedAttack
     @Override
     protected void dropInventory(ServerWorld world) {
         super.dropInventory(world); // calls standard drop logic
-        if(!isRuleEnabled((ServerWorld) this.getWorld(), GameRules.KEEP_INVENTORY)) {
+        if(!isRuleEnabled((ServerWorld) this.getEntityWorld(), GameRules.KEEP_INVENTORY)) {
             for (ItemStack stack : this.getInventory().getItems()) {
                 if (!stack.isEmpty()) {
                     this.dropStack(world, stack);
@@ -584,8 +584,8 @@ public abstract class GirlEntity extends PathAwareEntity implements RangedAttack
         }
     }
 
-    public boolean isRuleEnabled(ServerWorld world, GameRules.Key<GameRules.BooleanRule> rule) {
-        return world.getGameRules().getBoolean(rule);
+    public boolean isRuleEnabled(ServerWorld world, GameRule<Boolean> rule) {
+        return world.getGameRules().getValue(rule);
     }
 
     @Override
@@ -648,7 +648,7 @@ public abstract class GirlEntity extends PathAwareEntity implements RangedAttack
         double e = target.getBodyY(0.3333333333333333) - persistentProjectileEntity.getY();
         double f = target.getZ() - this.getZ();
         double g = Math.sqrt(d * d + f * f);
-        if (this.getWorld() instanceof ServerWorld serverWorld) {
+        if (this.getEntityWorld() instanceof ServerWorld serverWorld) {
             ProjectileEntity.spawnWithVelocity(
                     persistentProjectileEntity, serverWorld, itemStack2, d, e + g * 0.2F, f, 1.6F, 1
             );
@@ -688,7 +688,7 @@ public abstract class GirlEntity extends PathAwareEntity implements RangedAttack
             double d = this.random.nextGaussian() * 0.02;
             double e = this.random.nextGaussian() * 0.02;
             double f = this.random.nextGaussian() * 0.02;
-            this.getWorld().addParticleClient(parameters, this.getParticleX(1.0), this.getRandomBodyY() + 0.5f, this.getParticleZ(1.0), d, e, f);
+            this.getEntityWorld().addParticleClient(parameters, this.getParticleX(1.0), this.getRandomBodyY() + 0.5f, this.getParticleZ(1.0), d, e, f);
         }
     }
 
@@ -738,9 +738,9 @@ public abstract class GirlEntity extends PathAwareEntity implements RangedAttack
     }
 
     public GirlEntity createTempClone() {
-        if(this.getWorld().isClient()) return null;
+        if(this.getEntityWorld().isClient()) return null;
 
-        GirlEntity clone = (GirlEntity) this.getType().create(this.getWorld(), SpawnReason.EVENT);
+        GirlEntity clone = (GirlEntity) this.getType().create(this.getEntityWorld(), SpawnReason.EVENT);
 
         clone.setTemporaryState(true);
         clone.setPosition(this.getX(), 800, this.getZ());
@@ -750,7 +750,7 @@ public abstract class GirlEntity extends PathAwareEntity implements RangedAttack
 
         this.onTempCloneCreation(clone);
 
-        this.getWorld().spawnEntity(clone);
+        this.getEntityWorld().spawnEntity(clone);
         this.setCreatedCloneState(true);
         return clone;
     }

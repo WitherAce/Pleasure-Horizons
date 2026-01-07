@@ -3,7 +3,7 @@ package com.sandymandy.pleasurecraft.networking;
 import com.sandymandy.pleasurecraft.PleasureCraft;
 import com.sandymandy.pleasurecraft.client.gui.screen.GirlCustomizeScreen;
 import com.sandymandy.pleasurecraft.client.gui.screen.KoboldCustomizeScreen;
-import com.sandymandy.pleasurecraft.client.models.AbstractGirlModel;
+import com.sandymandy.pleasurecraft.client.rendering.renderers.AbstractGirlRenderer;
 import com.sandymandy.pleasurecraft.entity.base.GirlEntityScene;
 import com.sandymandy.pleasurecraft.client.gui.screen.hud.SceneProgressOverlay;
 import com.sandymandy.pleasurecraft.networking.S2C.*;
@@ -60,7 +60,7 @@ public class PleasureCraftClientPackets {
         ClientPlayNetworking.registerGlobalReceiver(
                 RefreshModelsS2CPacket.ID,
                 (packet, context) -> {
-                    AbstractGirlModel.refreshAllModels();
+                    AbstractGirlRenderer.refreshJiggle();
                 }
         );
 

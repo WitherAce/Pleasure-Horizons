@@ -23,8 +23,15 @@ public class UnlitNormalVertexConsumer implements VertexConsumer {
     }
 
     // Forward all other calls:
+
     @Override public VertexConsumer vertex(float x, float y, float z) { return parent.vertex(x, y, z); }
     @Override public VertexConsumer color(int r, int g, int b, int a) { return parent.color(r,g,b,a); }
+    @Override public VertexConsumer color(int argb) {
+        return parent.color(argb);
+    }
     @Override public VertexConsumer overlay(int u, int v) { return parent.overlay(u,v); }
     @Override public VertexConsumer texture(float u, float v) { return parent.texture(u,v); }
+    @Override public VertexConsumer lineWidth(float width) {
+        return parent.lineWidth(width);
+    }
 }

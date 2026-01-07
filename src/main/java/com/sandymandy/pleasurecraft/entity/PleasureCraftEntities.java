@@ -69,7 +69,7 @@ public class PleasureCraftEntities {
                 // Auto spawn egg
                 Identifier eggId = Identifier.of(PleasureCraft.MOD_ID, id + "_spawn_egg");
                 Item egg = Registry.register(Registries.ITEM, eggId,
-                        new SpawnEggItem(type, new Item.Settings().registryKey(RegistryKey.of(RegistryKeys.ITEM, eggId))));
+                        new SpawnEggItem(new Item.Settings().registryKey(RegistryKey.of(RegistryKeys.ITEM, eggId)).spawnEgg(type)));
                 AUTO_SPAWN_EGGS.add(egg);
             }
 

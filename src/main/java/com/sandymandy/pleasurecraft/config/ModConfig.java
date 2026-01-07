@@ -9,8 +9,6 @@ import me.shedaniel.autoconfig.annotation.ConfigEntry.Gui.EnumHandler.EnumDispla
 import me.shedaniel.autoconfig.serializer.JanksonConfigSerializer;
 import me.shedaniel.clothconfig2.gui.entries.SelectionListEntry;
 import com.sandymandy.pleasurecraft.config.gui.AutoConfigExtensions;
-import com.sandymandy.pleasurecraft.config.gui.BoundedContinuous;
-import com.sandymandy.pleasurecraft.config.gui.ModBindingsConfig;
 import org.jetbrains.annotations.NotNull;
 
 @Config(name = "pleasurecraft")
@@ -62,10 +60,6 @@ public class ModConfig implements ConfigData {
 
     @ConfigEntry.Category("freecam")
     @ConfigEntry.Gui.CollapsibleObject
-    public ControlsConfig controls = new ControlsConfig();
-
-    @ConfigEntry.Category("freecam")
-    @ConfigEntry.Gui.CollapsibleObject
     public MovementConfig movement = new MovementConfig();
 
     @ConfigEntry.Category("freecam")
@@ -80,23 +74,10 @@ public class ModConfig implements ConfigData {
     @ConfigEntry.Gui.CollapsibleObject
     public NotificationConfig notification = new NotificationConfig();
 
-    public static class ControlsConfig {
-        @ModBindingsConfig
-        private Object keys;
-    }
-
     public static class MovementConfig {
         @ConfigEntry.Gui.Tooltip
         @ConfigEntry.Gui.EnumHandler(option = EnumDisplayOption.BUTTON)
         public FlightMode flightMode = FlightMode.DEFAULT;
-
-        @ConfigEntry.Gui.Tooltip
-        @BoundedContinuous(max = 10)
-        public double horizontalSpeed = 1.0;
-
-        @ConfigEntry.Gui.Tooltip
-        @BoundedContinuous(max = 10)
-        public double verticalSpeed = 1.0;
     }
 
     public static class VisualConfig {

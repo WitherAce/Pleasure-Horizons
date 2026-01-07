@@ -29,7 +29,7 @@ public class SettlementRecruitContract extends Item {
 
     @Override
     public ActionResult useOnEntity(ItemStack stack, PlayerEntity user, LivingEntity entity, Hand hand) {
-        if(user.getWorld().isClient()) return ActionResult.SUCCESS;
+        if(user.getEntityWorld().isClient()) return ActionResult.SUCCESS;
 
         if(!(entity instanceof SettlementGirlEntityAI girl)) {
             user.sendMessage(Text.translatable("item.pleasurecraft.settlement_recruit_contract.use_on_entity.invalid_entity").formatted(Formatting.RED), true);
@@ -48,7 +48,7 @@ public class SettlementRecruitContract extends Item {
             return ActionResult.FAIL;
         }
 
-        ServerWorld world = (ServerWorld) user.getWorld();
+        ServerWorld world = (ServerWorld) user.getEntityWorld();
         SettlementManager manager = SettlementManager.get(world);
         Settlement settlement = manager.getSettlement(settlementId);
 

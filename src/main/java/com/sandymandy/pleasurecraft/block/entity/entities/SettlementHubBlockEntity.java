@@ -126,7 +126,7 @@ public class SettlementHubBlockEntity extends BlockEntity {
     public Settlement getSettlement() {
         if (this.settlement != null) return this.settlement;
 
-        if (this.world != null && !this.world.isClient && this.settlementId != null) {
+        if (this.world != null && !this.world.isClient() && this.settlementId != null) {
             this.settlement = SettlementManager.get((ServerWorld) this.world).getSettlement(this.settlementId);
         }
         return this.settlement;
@@ -136,7 +136,7 @@ public class SettlementHubBlockEntity extends BlockEntity {
     public void setWorld(World world) {
         super.setWorld(world);
         // As soon as the world is attached, try to resolve the settlement
-        if (!world.isClient && this.settlementId != null) {
+        if (!world.isClient() && this.settlementId != null) {
             this.settlement = SettlementManager.get((ServerWorld) world).getSettlement(this.settlementId);
         }
     }

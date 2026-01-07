@@ -38,8 +38,8 @@ public class TamedGirlManager extends PersistentState {
     public static final PersistentStateType<TamedGirlManager> TYPE =
             new PersistentStateType<>(
                     "pleasurecraft_girls",
-                    ctx -> new TamedGirlManager(),
-                    ctx -> CODEC,
+                    TamedGirlManager::new,
+                    CODEC,
                     DataFixTypes.LEVEL
             );
 

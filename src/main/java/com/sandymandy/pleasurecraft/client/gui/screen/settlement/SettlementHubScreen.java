@@ -9,6 +9,7 @@ import com.sandymandy.pleasurecraft.settlement.SettlementDisplay;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gl.RenderPipelines;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.entity.player.PlayerInventory;
@@ -163,14 +164,14 @@ public class SettlementHubScreen extends HandledScreen<SettlementHubScreenHandle
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        if (click.button() == 0) {
             int x = (width - WINDOW_WIDTH) / 2;
             int y = (height - WINDOW_HEIGHT) / 2;
 
             // Check tab clicks
             for (SettlementTabWidget tab : tabs.values()) {
-                if (tab.isClickOnTab(x, y, mouseX, mouseY)) {
+                if (tab.isClickOnTab(x, y, click.x(), click.y())) {
                     selectTab(tab);
                     return true;
                 }
@@ -178,13 +179,12 @@ public class SettlementHubScreen extends HandledScreen<SettlementHubScreenHandle
 
             // Forward to content
             if (selectedTab != null) {
-                double localMouseX = mouseX - (x + PAGE_X);
-                double localMouseY = mouseY - (y + PAGE_Y);
-                selectedTab.mouseClicked(localMouseX, localMouseY, button);
+                double localMouseX = click.x() - (x + PAGE_X);
+                double localMouseY = click.y() - (y + PAGE_Y);
+                selectedTab.mouseClicked(localMouseX, localMouseY, click.button());
             }
         }
-
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     private void selectTab(SettlementTabWidget tab) {

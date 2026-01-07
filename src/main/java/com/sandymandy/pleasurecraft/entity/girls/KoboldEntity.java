@@ -224,7 +224,7 @@ public class KoboldEntity extends WildGirlEntity {
         this.dataTracker.set(BODY_SIZE, clampedSize);
 
         // Update hitbox height on server
-        if (!this.getWorld().isClient()) {
+        if (!this.getEntityWorld().isClient()) {
             float newHeight = calculateHitboxHeight(clampedSize);
             this.dataTracker.set(HITBOX_HEIGHT, newHeight);
         }
@@ -273,7 +273,7 @@ public class KoboldEntity extends WildGirlEntity {
     }
 
     private void applyCustomizations() {
-        if (!this.getWorld().isClient()) return;
+        if (!this.getEntityWorld().isClient()) return;
 
         this.setBoneVisibility(List.of("crown"), getLeaderState());
 
@@ -381,7 +381,7 @@ public class KoboldEntity extends WildGirlEntity {
         super.tick();
 
         // Server-side: Update hitbox if body size changed
-        if (!this.getWorld().isClient()) {
+        if (!this.getEntityWorld().isClient()) {
             float currentHeight = calculateHitboxHeight(getBodySize());
             if (Math.abs(currentHeight - lastHitboxHeight) > 0.001f) {
                 lastHitboxHeight = currentHeight;
@@ -391,7 +391,7 @@ public class KoboldEntity extends WildGirlEntity {
         }
 
         // Client-side: Apply customizations and bone size
-        if (this.getWorld().isClient()) {
+        if (this.getEntityWorld().isClient()) {
             if (!customizationApplied) {
                 applyCustomizations();
             }
@@ -497,7 +497,7 @@ public class KoboldEntity extends WildGirlEntity {
 
         if(stack.isOf(Items.STICK)){
             this.setGUIOpenState(true, player);
-            if(!this.getWorld().isClient() && !createdClone()){
+            if(!this.getEntityWorld().isClient() && !createdClone()){
                 ServerPlayNetworking.send((ServerPlayerEntity) player,
                         new OpenKoboldCustomizeScreenS2CPacket(this.getId(), this.createTempClone().getId()));
             }

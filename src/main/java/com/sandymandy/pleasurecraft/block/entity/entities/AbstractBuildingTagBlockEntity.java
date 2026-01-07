@@ -46,7 +46,7 @@ public class AbstractBuildingTagBlockEntity extends BlockEntity {
     @Nullable
     public Settlement getSettlement() {
         if (this.settlement != null) return this.settlement;
-        if (this.world != null && !this.world.isClient && this.settlementId != null) {
+        if (this.world != null && !this.world.isClient() && this.settlementId != null) {
             this.settlement = SettlementManager.get((ServerWorld) this.world).getSettlement(this.settlementId);
         }
         return this.settlement;
@@ -98,7 +98,7 @@ public class AbstractBuildingTagBlockEntity extends BlockEntity {
     }
 
     public ActionResult onInteract(PlayerEntity player, World world, BlockPos pos){
-        if (world.isClient) return ActionResult.SUCCESS;
+        if (world.isClient()) return ActionResult.SUCCESS;
 
         Settlement nearestSettlement = Utils.findNearestSettlement(world, pos);
         Direction facingDirection = world.getBlockState(pos).get(Properties.HORIZONTAL_FACING);

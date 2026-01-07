@@ -7,25 +7,6 @@
     "bugfix.ScreenHandlerMixin"
   ],
   "client": [
-    "freecam.BubbleColumnAmbientSoundHandlerMixin",
-    "freecam.CameraMixin",
-    "freecam.ClientPacketListenerMixin",
-    "freecam.EntityRenderDispatcherAccessor",
-    "freecam.EntityRenderDispatcherMixin",
-    "freecam.BlockStateBaseMixin",
-    "freecam.EntityMixin",
-    "freecam.LivingEntityMixin",
-    "freecam.EntityRendererMixin",
-    "freecam.GameRendererMixin",
-    "freecam.GuiMixin",
-    "freecam.ItemInHandRendererMixin",
-    "freecam.LevelRendererMixin",
-    "freecam.LightTextureMixin",
-    "freecam.LocalPlayerMixin",
-    "freecam.MinecraftMixin",
-    "freecam.MultiPlayerGameModeMixin",
-    "freecam.OptionsMixin",
-    "geckolib.GeoBoneMixin"
   ],
   "injectors": {
     "defaultRequire": 1

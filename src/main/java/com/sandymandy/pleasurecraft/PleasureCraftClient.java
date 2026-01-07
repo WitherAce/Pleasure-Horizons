@@ -5,9 +5,7 @@ import com.sandymandy.pleasurecraft.client.PleasureCraftKeybinds;
 import com.sandymandy.pleasurecraft.client.gui.screen.GirlInventoryScreen;
 import com.sandymandy.pleasurecraft.client.gui.screen.settlement.SettlementHubScreen;
 import com.sandymandy.pleasurecraft.client.rendering.renderers.*;
-import com.sandymandy.pleasurecraft.config.ModBindings;
 import com.sandymandy.pleasurecraft.config.ModConfig;
-import com.sandymandy.pleasurecraft.freecam.Freecam;
 import com.sandymandy.pleasurecraft.networking.C2S.CumKeybindC2SPacket;
 import com.sandymandy.pleasurecraft.networking.C2S.ThrustKeybindC2SPacket;
 import com.sandymandy.pleasurecraft.networking.PleasureCraftClientPackets;
@@ -23,9 +21,6 @@ import net.minecraft.client.gui.screen.ingame.HandledScreens;
 import net.minecraft.network.RegistryByteBuf;
 import net.minecraft.network.codec.PacketCodec;
 import net.minecraft.network.codec.PacketCodecs;
-import software.bernie.geckolib.GeckoLib;
-import software.bernie.geckolib.loading.math.MathParser;
-import software.bernie.geckolib.loading.math.value.Variable;
 
 import static com.sandymandy.pleasurecraft.registries.PleasureCraftScreenHandlerRegistry.GIRL_INVENTORY_SCREEN_HANDLER;
 import static com.sandymandy.pleasurecraft.registries.PleasureCraftScreenHandlerRegistry.SETTLEMENT_HUB_SCREEN_HANDLER;
@@ -39,9 +34,6 @@ public class PleasureCraftClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ModConfig.init();
-        ModBindings.forEach(KeyBindingHelper::registerKeyBinding);
-        ClientTickEvents.START_CLIENT_TICK.register(Freecam::preTick);
-        ClientTickEvents.END_CLIENT_TICK.register(Freecam::postTick);
         HandledScreens.register(GIRL_INVENTORY_SCREEN_HANDLER, GirlInventoryScreen::new);
         HandledScreens.register(SETTLEMENT_HUB_SCREEN_HANDLER, SettlementHubScreen::new);
 

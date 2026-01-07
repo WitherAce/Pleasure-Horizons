@@ -96,8 +96,8 @@ public abstract class SettlementGirlEntityAI extends TameableGirlEntity implemen
     @Override
     public @Nullable Settlement getSettlement() {
         // Lazy load settlement from ID if needed
-        if (settlementCache == null && settlementId != null && !this.getWorld().isClient()) {
-            ServerWorld serverWorld = (ServerWorld) this.getWorld();
+        if (settlementCache == null && settlementId != null && !this.getEntityWorld().isClient()) {
+            ServerWorld serverWorld = (ServerWorld) this.getEntityWorld();
             SettlementManager manager = SettlementManager.get(serverWorld);
             settlementCache = manager.getSettlement(settlementId);
 
@@ -228,7 +228,7 @@ public abstract class SettlementGirlEntityAI extends TameableGirlEntity implemen
 
     @Override
     public void onDeath(DamageSource damageSource) {
-        if (this.getWorld() instanceof ServerWorld && this.hasSettlement()) {
+        if (this.getEntityWorld() instanceof ServerWorld && this.hasSettlement()) {
             this.getSettlement().removeMember(this);
         }
         super.onDeath(damageSource);
@@ -236,7 +236,7 @@ public abstract class SettlementGirlEntityAI extends TameableGirlEntity implemen
 
     @Override
     public void breakUp(PlayerEntity player) {
-        if(!player.getWorld().isClient() && this.hasSettlement()) this.getSettlement().removeMember(this);
+        if(!player.getEntityWorld().isClient() && this.hasSettlement()) this.getSettlement().removeMember(this);
         super.breakUp(player);
     }
 }

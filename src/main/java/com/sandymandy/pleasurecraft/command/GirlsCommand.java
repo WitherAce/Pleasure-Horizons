@@ -61,7 +61,8 @@ public class GirlsCommand {
 
                         // --- spawn <girlName> ---
                         .then(literal("spawn")
-                                .requires(src -> src.hasPermissionLevel(2))
+//                                .requires(src -> src.hasPermissionLevel(2))
+//                                TODO fix the perms
                                 // /girl spawn <id>
                                 .then(argument("id", StringArgumentType.string())
                                         .suggests(PROFILE_SUGGESTIONS)
@@ -111,7 +112,7 @@ public class GirlsCommand {
         ServerPlayerEntity player = source.getPlayer();
         if (player == null) return 0;
 
-        ServerWorld world = player.getWorld();
+        ServerWorld world = player.getEntityWorld();
         TamedGirlManager manager = TamedGirlManager.get(world);
 
         var owned = manager.getGirlsOwnedBy(player.getUuid());
@@ -122,10 +123,10 @@ public class GirlsCommand {
 
         int found = 0;
         for (var entry : owned) {
-            GirlEntity girl = (GirlEntity) player.getWorld().getEntity(entry);
+            GirlEntity girl = (GirlEntity) player.getEntityWorld().getEntity(entry);
             found++;
 
-            Vec3d pos = girl.getPos();
+            Vec3d pos = girl.getEntityPos();
             String name = girl.getGirlDisplayName();
 
             player.sendMessage(

@@ -33,7 +33,7 @@ import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.GameRules;
+import net.minecraft.world.rule.GameRules;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
@@ -65,7 +65,7 @@ public abstract class TameableGirlEntity extends GirlEntityScene implements Tame
     public ActionResult interactMob(PlayerEntity player, Hand hand) {
         ItemStack itemStack = player.getStackInHand(hand);
         Item itemInHand = itemStack.getItem();
-        if (!this.getWorld().isClient() && this.getOverrideAnim().isEmpty() && hand.equals(Hand.MAIN_HAND)) {
+        if (!this.getEntityWorld().isClient() && this.getOverrideAnim().isEmpty() && hand.equals(Hand.MAIN_HAND)) {
 
             if (this.isFoodItem(itemStack) && this.getHealth() < this.getMaxHealth()) {
                 this.getNavigation().findPathTo(player, 20);
@@ -89,7 +89,7 @@ public abstract class TameableGirlEntity extends GirlEntityScene implements Tame
                 itemStack.decrementUnlessCreative(1, player);
                 player.sendMessage(Text.literal("She Liked The Gift"), true);
                 setCurrentRelationshipLevel(getCurrentRelationshipLevel() + 1);
-                this.getWorld().sendEntityStatus(this, PleasureCraftEntityStatuses.HAPPY_PARTICLES);
+                this.getEntityWorld().sendEntityStatus(this, PleasureCraftEntityStatuses.HAPPY_PARTICLES);
                 this.playSound(PleasureCraftSoundEventRegistry.SoundGroup.GIGGLE.getSound(this.getGirlID()));
                 return ActionResult.SUCCESS_SERVER;
             }
@@ -129,23 +129,23 @@ public abstract class TameableGirlEntity extends GirlEntityScene implements Tame
             this.setTamedBy(player);
             this.navigation.stop();
             setTarget(null);
-            this.getWorld().sendEntityStatus(this, PleasureCraftEntityStatuses.POSITIVE_REACTION_PARTICLES);
+            this.getEntityWorld().sendEntityStatus(this, PleasureCraftEntityStatuses.POSITIVE_REACTION_PARTICLES);
             player.sendMessage(Text.literal("You Asked " + getGirlDisplayName() + " Out And She Said §aYes" ), true);
             this.setBasePosHere();
         } else {
-            this.getWorld().sendEntityStatus(this, PleasureCraftEntityStatuses.NEGATIVE_REACTION_PARTICLES);
+            this.getEntityWorld().sendEntityStatus(this, PleasureCraftEntityStatuses.NEGATIVE_REACTION_PARTICLES);
         }
     }
 
     public void breakUp(PlayerEntity player) {
-        if(!this.getWorld().isClient()){
+        if(!this.getEntityWorld().isClient()){
             this.setTamed(false,true); // Mark the entity as untamed
             this.setOwner((LivingEntity) null);
-            TamedGirlManager.get((ServerWorld) this.getWorld()).removeGirl(this.getUuid());
+            TamedGirlManager.get((ServerWorld) this.getEntityWorld()).removeGirl(this.getUuid());
             this.setSitting(false);
             this.setStripped(false);
             this.setFollowing(false);
-            this.dropInventory((ServerWorld) this.getWorld());
+            this.dropInventory((ServerWorld) this.getEntityWorld());
             this.setCurrentRelationshipLevel(0);
             if(!isTamed() && !isOwner(player)){
                 player.sendMessage(Text.literal("§cYou Broke Up With " + getGirlDisplayName()), true);
@@ -155,7 +155,7 @@ public abstract class TameableGirlEntity extends GirlEntityScene implements Tame
 
     public void breakUpParticles(PlayerEntity player) {
         this.breakUp(player);
-        this.getWorld().sendEntityStatus(this, PleasureCraftEntityStatuses.ANGRY_PARTICLES);
+        this.getEntityWorld().sendEntityStatus(this, PleasureCraftEntityStatuses.ANGRY_PARTICLES);
         this.playSound(PleasureCraftSoundEventRegistry.SoundGroup.SADOH.getSound(this.getGirlID()));
     }
 
@@ -175,7 +175,7 @@ public abstract class TameableGirlEntity extends GirlEntityScene implements Tame
 
             // Send a message referencing whichever Pos we have
             PleasureCraftMessages.GlobleMessage(
-                    this.getWorld(),
+                    this.getEntityWorld(),
                     getPlayerName((PlayerEntity) this.getOwner()) + "'s " +
                             getGirlDisplayName() + " died and respawned at base: " +
                             this.getBasePos().getX() + ", " +
@@ -205,8 +205,8 @@ public abstract class TameableGirlEntity extends GirlEntityScene implements Tame
 
     @Override
     public void onDeath(DamageSource damageSource) {
-        if (this.getWorld() instanceof ServerWorld serverWorld
-                && serverWorld.getGameRules().getBoolean(GameRules.SHOW_DEATH_MESSAGES)
+        if (this.getEntityWorld() instanceof ServerWorld serverWorld
+                && serverWorld.getGameRules().getValue(GameRules.SHOW_DEATH_MESSAGES)
                 && this.getOwner() instanceof ServerPlayerEntity serverPlayerEntity) {
             serverPlayerEntity.sendMessage(this.getDamageTracker().getDeathMessage());
         }
@@ -216,8 +216,8 @@ public abstract class TameableGirlEntity extends GirlEntityScene implements Tame
     @Override
     public void tick() {
         super.tick();
-        if (!this.getWorld().isClient()) {
-            ServerWorld world = (ServerWorld) this.getWorld();
+        if (!this.getEntityWorld().isClient()) {
+            ServerWorld world = (ServerWorld) this.getEntityWorld();
 
             if (this.isTamed()) {
                 TamedGirlManager.get(world).registerGirl(this);
@@ -276,11 +276,11 @@ public abstract class TameableGirlEntity extends GirlEntityScene implements Tame
         return (LazyEntityReference)((Optional)this.dataTracker.get(OWNER_UUID)).orElse((Object)null);
     }
 
-    public void setOwner(@Nullable LivingEntity owner) {
-        this.dataTracker.set(OWNER_UUID, Optional.ofNullable(owner).map(LazyEntityReference::new));
+    public void setOwner(@org.jspecify.annotations.Nullable LivingEntity owner) {
+        this.dataTracker.set(OWNER_UUID, Optional.ofNullable(owner).map(LazyEntityReference::of));
     }
 
-    public void setOwner(@Nullable LazyEntityReference<LivingEntity> owner) {
+    public void setOwner(@org.jspecify.annotations.Nullable LazyEntityReference<LivingEntity> owner) {
         this.dataTracker.set(OWNER_UUID, Optional.ofNullable(owner));
     }
 
@@ -374,12 +374,12 @@ public abstract class TameableGirlEntity extends GirlEntityScene implements Tame
         if (pathNodeType != PathNodeType.WALKABLE) {
             return false;
         } else {
-            BlockState blockState = this.getWorld().getBlockState(pos.down());
+            BlockState blockState = this.getEntityWorld().getBlockState(pos.down());
             if (!this.canTeleportOntoLeaves() && blockState.getBlock() instanceof LeavesBlock) {
                 return false;
             } else {
                 BlockPos blockPos = pos.subtract(this.getBlockPos());
-                return this.getWorld().isSpaceEmpty(this, this.getBoundingBox().offset(blockPos));
+                return this.getEntityWorld().isSpaceEmpty(this, this.getBoundingBox().offset(blockPos));
             }
         }
     }
@@ -406,7 +406,7 @@ public abstract class TameableGirlEntity extends GirlEntityScene implements Tame
         super.readCustomData(view);
 
         LazyEntityReference<LivingEntity> lazyEntityReference =
-                LazyEntityReference.fromDataOrPlayerName(view, "Owner", this.getWorld());
+                LazyEntityReference.fromDataOrPlayerName(view, "Owner", this.getEntityWorld());
 
         if (lazyEntityReference != null) {
             try {
