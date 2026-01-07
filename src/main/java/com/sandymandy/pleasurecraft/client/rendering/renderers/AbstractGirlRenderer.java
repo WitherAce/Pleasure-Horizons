@@ -45,7 +45,6 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
     private static final double FIXED_TIMESTEP = 1.0 / 25.0;// 25Hz
     private final Map<Long, Double> timeAccumulator = new HashMap<>();
     private static final List<AbstractGirlRenderer<?,?>> RENDERER_INSTANCES = new ArrayList<>();
-    protected ItemStack mainHandItem;
 
     public AbstractGirlRenderer(EntityRendererFactory.Context renderManager, GeoModel<T> model) {
         super(renderManager, model);
@@ -53,6 +52,7 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
         this.withRenderLayer(new BlockAndItemGeoLayer<>(this) {
             @Override
             public void addRenderData(T animatable, Void relatedObject, R renderState, float partialTick) {
+                // This part is correct: you are saving the stack into the renderState
                 renderState.addGeckolibData(PleasureCraftDataTicketRegistry.GIRL_MAIN_HAND_STACK, animatable.getMainHandStack());
                 renderState.addGeckolibData(PleasureCraftDataTicketRegistry.GIRL_WEAPON_BONE_ROTATION_X, animatable.getWeaponBoneXRotation());
             }
@@ -61,13 +61,12 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
             protected List<RenderData<R>> getRelevantBones(R renderState, BakedGeoModel model) {
                 List<RenderData<R>> list = new ArrayList<>();
 
-                // Weapon bone
                 list.add(new RenderData<>(
                         "weapon",
                         ItemDisplayContext.THIRD_PERSON_RIGHT_HAND,
                         (bone, state) -> {
-                            ItemStack stack = AbstractGirlRenderer.this.mainHandItem;
-                            return Either.left(stack);
+                            ItemStack stack = state.getGeckolibData(PleasureCraftDataTicketRegistry.GIRL_MAIN_HAND_STACK);
+                            return Either.left(stack == null ? ItemStack.EMPTY : stack);
                         }
                 ));
                 return list;
@@ -94,9 +93,7 @@ public abstract class AbstractGirlRenderer<T extends GirlEntityScene, R extends 
                 boolean isNotInScene = !renderState.getGeckolibData(PleasureCraftDataTicketRegistry.IS_IN_SCENE);
                 if(isNotInScene) super.submitItemStackRender(matrices, bone, stack, displayContext, renderState, renderTasks, cameraState, packedLight, packedOverlay, renderColor);
             }
-
         });
-
 
     }
 
