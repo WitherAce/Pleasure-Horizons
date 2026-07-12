@@ -19,9 +19,12 @@ public class PleasureHorizonsMessages {
         GlobleMessage(world, Text.literal(message));
     }
 
-    public static void PlayerSpecificMessage(PlayerEntity playerEntity, String messageContent){
-        Text message = Text.literal(messageContent);
+    public static void PlayerSpecificMessage(PlayerEntity playerEntity, Text message){
         playerEntity.sendMessage(message,false);
+    }
+
+    public static void PlayerSpecificMessage(PlayerEntity playerEntity, String messageContent){
+        PlayerSpecificMessage(playerEntity, Text.literal(messageContent));
     }
 
 }

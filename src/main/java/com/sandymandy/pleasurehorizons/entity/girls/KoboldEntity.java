@@ -453,7 +453,7 @@ public class KoboldEntity extends WildGirlEntity {
     @Override
     public List<Scene> getScenes() {
         return List.of(
-                Scene.onPlayer("Blow Job",
+                Scene.onPlayer("scene.pleasurehorizons.blow_job",
                         4,
                         List.of("blowjob_intro"),
                         List.of("blowjob_slow_R", "blowjob_slow_L"),
@@ -464,7 +464,7 @@ public class KoboldEntity extends WildGirlEntity {
                         false,
                         false),
 
-                Scene.onPlayer("Anal",
+                Scene.onPlayer("scene.pleasurehorizons.anal",
                         6,
                         List.of("anal_intro"),
                         List.of("anal_slow"),

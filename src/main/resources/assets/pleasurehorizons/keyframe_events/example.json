@@ -9,7 +9,7 @@
         "minecraft:block.metal.break"
       ],
       "messages": [
-        "*Sigh*"
+        "dialogue.pleasurehorizons.keyframe.example.sigh"
       ],
       "player_messages": []
     },
@@ -21,7 +21,7 @@
       ],
       "random_sounds": [],
       "messages": [
-        "OooOh~"
+        "dialogue.pleasurehorizons.keyframe.example.orgasm"
       ],
       "player_messages": []
     }

@@ -12,7 +12,7 @@ import java.util.function.Supplier;
 
 public class ButtonGridSection<T extends GirlSceneEntity, V> extends CustomizeSection<T> {
 
-    private final String title;
+    private final Text title;
     private final String groupId;
     private final V[] options;
     private final int columns;
@@ -20,7 +20,7 @@ public class ButtonGridSection<T extends GirlSceneEntity, V> extends CustomizeSe
     private final Consumer<V> onSelect;
     private final Supplier<V> currentValue;
 
-    public ButtonGridSection(T entity, T previewEntity, String title, String groupId, V[] options, int columns,
+    public ButtonGridSection(T entity, T previewEntity, Text title, String groupId, V[] options, int columns,
                              Function<V, Text> labelProvider, Consumer<V> onSelect, Supplier<V> currentValue) {
         super(entity, previewEntity);
         this.title = title;
@@ -40,7 +40,7 @@ public class ButtonGridSection<T extends GirlSceneEntity, V> extends CustomizeSe
     public int render(CustomizeScreen<T> screen, LayoutConfig layout, int currentY) {
         screen.addWidget(new net.minecraft.client.gui.widget.TextWidget(
                 layout.centerX, currentY, layout.contentWidth, 20,
-                Text.literal(title),
+                title,
                 screen.getTextRenderer()
         ));
         currentY += 20;

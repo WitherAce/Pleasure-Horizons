@@ -6,6 +6,7 @@ import com.sandymandy.pleasurehorizons.client.gui.screen.customize.SliderSection
 import com.sandymandy.pleasurehorizons.client.gui.screen.customize.Vec3dInputSection;
 import com.sandymandy.pleasurehorizons.entity.base.GirlSceneEntity;
 import com.sandymandy.pleasurehorizons.networking.C2S.GirlCustomizeC2SPacket;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
@@ -19,7 +20,7 @@ public class GirlCustomizeScreen extends CustomizeScreen<GirlSceneEntity> {
     private Vec3d breastOffset;
 
     public GirlCustomizeScreen(int entityId, int previewEntityId) {
-        super(Text.literal("Customize Girl"), entityId, previewEntityId, GirlSceneEntity.class);
+        super(PleasureHorizonsLangUtils.screen("customize.girl.title"), entityId, previewEntityId, GirlSceneEntity.class);
         entity.setGUIOpenState(true);
 
         if (entity != null) {
@@ -34,16 +35,16 @@ public class GirlCustomizeScreen extends CustomizeScreen<GirlSceneEntity> {
         //Breast Size Slider
         sections.add(new SliderSection<>(
                 entity, previewEntity,
-                "Breast Size", entity.getBreastMinSize(), entity.getBreastMaxSize(),
+                PleasureHorizonsLangUtils.screen("customize.girl.breast_size"), entity.getBreastMinSize(), entity.getBreastMaxSize(),
                 () -> breastSize,
                 value -> breastSize = value,
-                ""
-                ));
+                null
+        ));
 
         //Breast Offset
         sections.add(new Vec3dInputSection<>(
                 entity, previewEntity,
-                "Breast Offset",
+                PleasureHorizonsLangUtils.screen("customize.girl.breast_offset"),
                 () -> breastOffset,
                 vec3d -> breastOffset = vec3d
         ));
@@ -51,7 +52,7 @@ public class GirlCustomizeScreen extends CustomizeScreen<GirlSceneEntity> {
         // Can Get Impregnated
         sections.add(new ButtonSection<>(
                 entity, previewEntity,
-                "Can Get Impegnated",
+                PleasureHorizonsLangUtils.screen("customize.girl.can_get_impregnated"),
                 () -> canGetImpregnated,
                 value -> canGetImpregnated = value
         ));
@@ -65,7 +66,7 @@ public class GirlCustomizeScreen extends CustomizeScreen<GirlSceneEntity> {
             @Override
             public int render(CustomizeScreen<GirlSceneEntity> screen, LayoutConfig layout, int currentY) {
                 ButtonWidget randomizeBtn = ButtonWidget.builder(
-                        Text.literal("Clear").formatted(Formatting.RED, Formatting.BOLD),
+                        PleasureHorizonsLangUtils.screen("customize.girl.clear").formatted(Formatting.RED, Formatting.BOLD),
                         button -> {
                             onClear();
                             screen.close();

@@ -4,6 +4,7 @@ import com.google.common.collect.Maps;
 import com.sandymandy.pleasurehorizons.client.gui.screen.settlement.tabs.ResourcesTab;
 import com.sandymandy.pleasurehorizons.client.gui.screen.settlement.tabs.SettlersTab;
 import com.sandymandy.pleasurehorizons.screen.SettlementHubScreenHandler;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import com.sandymandy.pleasurehorizons.settlement.Settlement;
 import com.sandymandy.pleasurehorizons.settlement.SettlementDisplay;
 import net.fabricmc.api.EnvType;
@@ -53,15 +54,15 @@ public class SettlementHubScreen extends HandledScreen<SettlementHubScreenHandle
         // Create tabs with proper displays
         addTab("resources", SettlementDisplay.create(
                 Items.CHEST.getDefaultStack(),
-                Text.literal("Resources"),
-                Text.literal("Resource overview"),
+                PleasureHorizonsLangUtils.settlement("tab.resources.title"),
+                PleasureHorizonsLangUtils.settlement("tab.resources.description"),
                 Identifier.ofVanilla("textures/gui/advancements/backgrounds/nether.png")
         )).setContentProvider(new ResourcesTab(this, settlement));
 
         addTab("settlers", SettlementDisplay.create(
                 Items.PLAYER_HEAD.getDefaultStack(),
-                Text.literal("Settlers"),
-                Text.literal("Population management"),
+                PleasureHorizonsLangUtils.settlement("tab.settlers.title"),
+                PleasureHorizonsLangUtils.settlement("tab.settlers.description"),
                 Identifier.ofVanilla("textures/gui/advancements/backgrounds/end.png")
         )).setContentProvider(new SettlersTab(this, settlement));
 
@@ -134,7 +135,7 @@ public class SettlementHubScreen extends HandledScreen<SettlementHubScreenHandle
             // No tabs = draw empty message
             context.fill(x + PAGE_X, y + PAGE_Y, x + PAGE_X + PAGE_WIDTH, y + PAGE_Y + PAGE_HEIGHT, Colors.BLACK);
             int centerX = x + PAGE_X + PAGE_WIDTH / 2;
-            context.drawCenteredTextWithShadow(textRenderer, Text.literal("No Settlement Data"), centerX, y + PAGE_Y + 40, Colors.WHITE);
+            context.drawCenteredTextWithShadow(textRenderer, PleasureHorizonsLangUtils.settlement("no_data"), centerX, y + PAGE_Y + 40, Colors.WHITE);
             return;
         }
 

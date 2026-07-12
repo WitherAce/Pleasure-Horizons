@@ -11,15 +11,15 @@ import java.util.function.Supplier;
 
 public class SliderSection<T extends GirlSceneEntity> extends CustomizeSection<T> {
 
-    private final String label;
+    private final Text label;
     private final int minValue;
     private final int maxValue;
     private final Supplier<Integer> valueGetter;
     private final Consumer<Integer> valueSetter;
-    private final String tooltipText;
+    private final Text tooltipText;
 
-    public SliderSection(T entity, T previewEntity, String label, int minValue, int maxValue,
-                         Supplier<Integer> valueGetter, Consumer<Integer> valueSetter, String tooltipText) {
+    public SliderSection(T entity, T previewEntity, Text label, int minValue, int maxValue,
+                         Supplier<Integer> valueGetter, Consumer<Integer> valueSetter, Text tooltipText) {
         super(entity, previewEntity);
         this.label = label;
         this.minValue = minValue;
@@ -39,13 +39,13 @@ public class SliderSection<T extends GirlSceneEntity> extends CustomizeSection<T
 
         SliderWidget slider = new SliderWidget(
                 layout.centerX, currentY, layout.contentWidth, 20,
-                Text.literal(label + ": " + value),
+                Text.translatable("screen.pleasurehorizons.common.value", label, value),
                 (value - (float)minValue) / (maxValue - minValue)
         ) {
             @Override
             protected void updateMessage() {
                 int currentValue = minValue + (int)(this.value * (maxValue - minValue));
-                this.setMessage(Text.literal(label + ": " + currentValue));
+                this.setMessage(Text.translatable("screen.pleasurehorizons.common.value", label, currentValue));
             }
 
             @Override
@@ -56,7 +56,7 @@ public class SliderSection<T extends GirlSceneEntity> extends CustomizeSection<T
         };
 
         if (tooltipText != null) {
-            slider.setTooltip(Tooltip.of(Text.literal(tooltipText)));
+            slider.setTooltip(Tooltip.of(tooltipText));
         }
 
         screen.addWidget(slider);

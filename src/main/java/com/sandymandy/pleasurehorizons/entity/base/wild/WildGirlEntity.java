@@ -3,6 +3,7 @@ package com.sandymandy.pleasurehorizons.entity.base.wild;
 import com.sandymandy.pleasurehorizons.entity.PleasureHorizonsEntityStatuses;
 import com.sandymandy.pleasurehorizons.entity.base.GirlSceneEntity;
 import com.sandymandy.pleasurehorizons.networking.S2C.SceneOptionsS2CPacket;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EquipmentSlot;
@@ -109,7 +110,7 @@ public abstract class WildGirlEntity extends GirlSceneEntity {
             if (stack.isOf(isAttractedTo())) {
                 if (getCurrentRelationshipLevel() < maxRelationshipLevel()) {
                     stack.decrementUnlessCreative(1, player);
-                    player.sendMessage(Text.literal("She Liked The Gift"), true);
+                    player.sendMessage(PleasureHorizonsLangUtils.msg("gift.liked"), true);
                     setCurrentRelationshipLevel(getCurrentRelationshipLevel() + 1);
                     this.getWorld().sendEntityStatus(this, PleasureHorizonsEntityStatuses.HAPPY_PARTICLES);
                     return ActionResult.SUCCESS_SERVER;

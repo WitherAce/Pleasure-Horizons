@@ -24,7 +24,7 @@ public class SettlementHubScreenHandlerFactory implements ExtendedScreenHandlerF
 
     @Override
     public Text getDisplayName() {
-        return Text.translatable("screen.pleasurecraft.settlement_hub");
+        return Text.translatable("screen.pleasurehorizons.settlement_hub");
     }
 
     // Called on the client

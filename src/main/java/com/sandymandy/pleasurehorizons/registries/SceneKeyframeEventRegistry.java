@@ -11,6 +11,13 @@ public class SceneKeyframeEventRegistry {
     private static final Map<String, List<String>> PLAYER_MESSAGES = new HashMap<>();
     private static final Random RANDOM = new Random();
 
+    public static void clear() {
+        SOUND_EVENTS.clear();
+        RANDOM_SOUNDS.clear();
+        CHAT_MESSAGES.clear();
+        PLAYER_MESSAGES.clear();
+    }
+
     public static void registerSoundEvents() {
         PleasureHorizons.LOGGER.info("Registering Scene Keyframe Events for " + PleasureHorizons.MOD_NAME);
     }
@@ -18,13 +25,17 @@ public class SceneKeyframeEventRegistry {
     public static void registerSound(String girlID, String frameKey, SoundEvent event) {
         frameKey = frameKey.toLowerCase();
         SceneKey key = new SceneKey(girlID, frameKey);
-        SOUND_EVENTS.computeIfAbsent(key, k -> new ArrayList<>()).add(event);
+        List<SoundEvent> sounds = SOUND_EVENTS.computeIfAbsent(key, k -> new ArrayList<>());
+        if (!sounds.contains(event)) sounds.add(event);
     }
 
     public static void registerSound(String girlID, String frameKey, List<SoundEvent> events) {
         frameKey = frameKey.toLowerCase();
         SceneKey key = new SceneKey(girlID, frameKey);
-        RANDOM_SOUNDS.computeIfAbsent(key, k -> new ArrayList<>()).addAll(events);
+        List<SoundEvent> sounds = RANDOM_SOUNDS.computeIfAbsent(key, k -> new ArrayList<>());
+        for (SoundEvent event : events) {
+            if (!sounds.contains(event)) sounds.add(event);
+        }
     }
 
     public static List<SoundEvent> getSound(String girlID, String keyframe) {
@@ -71,13 +82,15 @@ public class SceneKeyframeEventRegistry {
     public static void registerMessage(String girlID, String frameKey, String message) {
         frameKey = frameKey.toLowerCase();
         SceneKey key = new SceneKey(girlID, frameKey);
-        CHAT_MESSAGES.computeIfAbsent(key, k -> new ArrayList<>()).add(message);
+        List<String> messages = CHAT_MESSAGES.computeIfAbsent(key, k -> new ArrayList<>());
+        if (!messages.contains(message)) messages.add(message);
     }
 
     // --- Register Player message ---
     public static void registerPlayerMessage(String frameKey, String message) {
         frameKey = frameKey.toLowerCase();
-        PLAYER_MESSAGES.computeIfAbsent(frameKey, k -> new ArrayList<>()).add(message);
+        List<String> messages = PLAYER_MESSAGES.computeIfAbsent(frameKey, k -> new ArrayList<>());
+        if (!messages.contains(message)) messages.add(message);
     }
 
     public static List<String> getPlayerMessage(String key) {

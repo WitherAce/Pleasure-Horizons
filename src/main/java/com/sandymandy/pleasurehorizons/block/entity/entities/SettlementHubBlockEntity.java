@@ -4,6 +4,7 @@ import com.sandymandy.pleasurehorizons.block.entity.PleasureHorizonsBlockEntitie
 import com.sandymandy.pleasurehorizons.screen.SettlementHubScreenHandlerFactory;
 import com.sandymandy.pleasurehorizons.settlement.Settlement;
 import com.sandymandy.pleasurehorizons.util.managers.SettlementManager;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -17,6 +18,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.Uuids;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -57,7 +59,7 @@ public class SettlementHubBlockEntity extends BlockEntity {
                 player.openHandledScreen(new SettlementHubScreenHandlerFactory(settlement));
             }
             else {
-                player.sendMessage(Text.of("§cThis is not owned by you"), true);
+                player.sendMessage(PleasureHorizonsLangUtils.msg("settlement_hub.not_owned_by_you").formatted(Formatting.RED), true);
             }
         }
     }

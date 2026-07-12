@@ -59,19 +59,19 @@ public class SettlementRecruitContract extends Item {
 
         if (girl.hasSettlement()) {
             if(settlement.getId().equals(girl.getSettlement().getId())) {
-                user.sendMessage(Text.literal(girl.getGirlDisplayName() + " " + PleasureHorizonsLangUtils.getStringFromKey("item.pleasurehorizons.settlement_recruit_contract.use_on_entity.already_in_settlement") + " " + settlement.getName() + "!").formatted(Formatting.YELLOW), true);
+                user.sendMessage(PleasureHorizonsLangUtils.translate("item.pleasurehorizons.settlement_recruit_contract.use_on_entity.already_in_settlement", girl.getGirlDisplayName(), settlement.getName()).formatted(Formatting.YELLOW), true);
                 return ActionResult.FAIL;
             }
 
             Settlement oldSettlement = girl.getSettlement();
             oldSettlement.removeMember(girl);
-            user.sendMessage(Text.literal(girl.getGirlDisplayName() + " " + PleasureHorizonsLangUtils.getStringFromKey("item.pleasurehorizons.settlement_recruit_contract.use_on_entity.left_settlement") + " " + oldSettlement.getName()).formatted(Formatting.GRAY), false);
+            user.sendMessage(PleasureHorizonsLangUtils.translate("item.pleasurehorizons.settlement_recruit_contract.use_on_entity.left_settlement", girl.getGirlDisplayName(), oldSettlement.getName()).formatted(Formatting.GRAY), false);
         }
 
         settlement.addMember(girl);
         manager.markDirty();
 
-        user.sendMessage(Text.literal(girl.getGirlDisplayName() + " " + PleasureHorizonsLangUtils.getStringFromKey("item.pleasurehorizons.settlement_recruit_contract.use_on_entity.joined_settlement") + " " + settlement.getName() + "!").formatted(Formatting.GREEN), true);
+        user.sendMessage(PleasureHorizonsLangUtils.translate("item.pleasurehorizons.settlement_recruit_contract.use_on_entity.joined_settlement", girl.getGirlDisplayName(), settlement.getName()).formatted(Formatting.GREEN), true);
 
         stack.decrementUnlessCreative(1, user);
         return ActionResult.SUCCESS;
@@ -86,7 +86,7 @@ public class SettlementRecruitContract extends Item {
             BlockEntity be = world.getBlockEntity(context.getBlockPos());
             if (be instanceof SettlementHubBlockEntity hub) {
                 if (world.isClient()) return ActionResult.SUCCESS;
-                user.sendMessage(Text.literal(PleasureHorizonsLangUtils.getStringFromKey("item.pleasurehorizons.settlement_recruit_contract.use_on_block.set_settlement_id") + " " + hub.getSettlement().getName()).formatted(Formatting.GREEN), true);
+                user.sendMessage(PleasureHorizonsLangUtils.translate("item.pleasurehorizons.settlement_recruit_contract.use_on_block.set_settlement_id", hub.getSettlement().getName()).formatted(Formatting.GREEN), true);
                 stack.set(PleasureHorizonsDataComponentTypes.SETTLEMENT_UUID, hub.getSettlement().getId());
             }
         }

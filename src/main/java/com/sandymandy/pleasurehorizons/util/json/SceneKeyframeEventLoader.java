@@ -18,6 +18,7 @@ import java.util.List;
 public class SceneKeyframeEventLoader {
 
     public static void loadFromAssets(ResourceManager resourceManager) {
+        SceneKeyframeEventRegistry.clear();
 
         resourceManager.findResources("keyframe_events", path -> path.getPath().endsWith(".json")).forEach((id, resource) -> {
             try (InputStreamReader reader = new InputStreamReader(resource.getInputStream(), StandardCharsets.UTF_8)) {

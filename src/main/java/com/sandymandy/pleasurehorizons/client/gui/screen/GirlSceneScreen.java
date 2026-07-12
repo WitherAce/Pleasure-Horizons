@@ -3,6 +3,7 @@ package com.sandymandy.pleasurehorizons.client.gui.screen;
 import com.sandymandy.pleasurehorizons.networking.C2S.SetGUIOpenStateC2SPacket;
 import com.sandymandy.pleasurehorizons.networking.C2S.StartSceneC2SPacket;
 import com.sandymandy.pleasurehorizons.util.ScreenUtils;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import com.sandymandy.pleasurehorizons.util.variables.Scene;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gl.RenderPipelines;
@@ -25,7 +26,7 @@ public class GirlSceneScreen extends Screen {
     private final List<Scene> scene;
 
     public GirlSceneScreen(int entityId, int currentRelationshipLevel, ItemStack attractedTo, List<Scene> scene) {
-        super(Text.literal("Scene Options"));
+        super(PleasureHorizonsLangUtils.screen("scene_options.title"));
         this.entityId = entityId;
         this.currentRelationshipLevel = currentRelationshipLevel;
         this.attractedTo = attractedTo;
@@ -36,7 +37,7 @@ public class GirlSceneScreen extends Screen {
     protected void init() {
         int y = this.height / 4;
         for (Scene scene : this.scene) {
-            ButtonWidget buttonWidget = ButtonWidget.builder(Text.of(scene.displayName()), button -> {
+            ButtonWidget buttonWidget = ButtonWidget.builder(PleasureHorizonsLangUtils.translateOrLiteral(scene.displayName()), button -> {
                 ClientPlayNetworking.send(new StartSceneC2SPacket(
                         this.entityId,
                         scene
@@ -49,7 +50,7 @@ public class GirlSceneScreen extends Screen {
             }
 
             if (!buttonWidget.active) {
-                buttonWidget.setTooltip(Tooltip.of(Text.literal("Requires Relationship Level " + scene.requiredRelationshipLevel())));
+                buttonWidget.setTooltip(Tooltip.of(PleasureHorizonsLangUtils.tooltip("relationship_level_required", scene.requiredRelationshipLevel())));
             }
 
             this.addDrawableChild(buttonWidget);

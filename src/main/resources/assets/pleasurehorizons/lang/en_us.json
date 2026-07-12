@@ -1,378 +1,343 @@
 {
   "item.pleasurehorizons.lucy_spawn_egg": "Lucy Spawn Egg",
-
   "item.pleasurehorizons.mika_spawn_egg": "Mika Spawn Egg",
-
   "item.pleasurehorizons.momo_spawn_egg": "Momo Spawn Egg",
-
   "item.pleasurehorizons.slime_spawn_egg": "Slime Spawn Egg",
-  
   "item.pleasurehorizons.coppie_spawn_egg": "Coppie Spawn Egg",
-
   "item.pleasurehorizons.kobold_spawn_egg": "Kobold Spawn Egg",
-
   "item.pleasurehorizons.settlement_hub": "Settlement Hub",
-
   "item.pleasurehorizons.bottle_of_breast_milk": "Bottle of Breast Milk",
-
   "item.pleasurehorizons.settlement_recruit_contract": "Settlement Recruit Contract",
   "item.pleasurehorizons.settlement_recruit_contract.use_on_entity.invalid_entity": "This can only be used on girls that support settlements!",
   "item.pleasurehorizons.settlement_recruit_contract.use_on_entity.is_not_owner": "You don't own this girl!",
   "item.pleasurehorizons.settlement_recruit_contract.use_on_entity.settlement_no_assigned_overlay": "This contract is not assigned to any settlement!",
   "item.pleasurehorizons.settlement_recruit_contract.use_on_entity.settlement_no_assigned_chat": "Shift + Right-click a Settlement Hub to assign it.",
   "item.pleasurehorizons.settlement_recruit_contract.use_on_entity.settlement_no_longer_exists": "Settlement no longer exists!",
-  "item.pleasurehorizons.settlement_recruit_contract.use_on_entity.already_in_settlement": "is already in",
-  "item.pleasurehorizons.settlement_recruit_contract.use_on_entity.left_settlement": "left",
-  "item.pleasurehorizons.settlement_recruit_contract.use_on_entity.joined_settlement": "joined",
-  "item.pleasurehorizons.settlement_recruit_contract.use_on_block.set_settlement_id": "Connected To",
-
+  "item.pleasurehorizons.settlement_recruit_contract.use_on_entity.already_in_settlement": "%s is already in %s!",
+  "item.pleasurehorizons.settlement_recruit_contract.use_on_entity.left_settlement": "%s left %s",
+  "item.pleasurehorizons.settlement_recruit_contract.use_on_entity.joined_settlement": "%s joined %s!",
+  "item.pleasurehorizons.settlement_recruit_contract.use_on_block.set_settlement_id": "Connected To %s",
   "item.pleasurehorizons.milk_jug_full": "Milk Jug",
   "item.pleasurehorizons.milk_jug_half": "Used Milk Jug",
   "item.pleasurehorizons.milk_jug_empty": "Empty Milk Jug",
-
-  "block.pleasurehorizons.settlement_hub" : "Settlement Hub",
-
-  "block.pleasurehorizons.house_tag" : "House Building Tag",
-
-  "block.pleasurehorizons.carved_girl_pumpkin" : "Carved Girl Pumpkin",
-
+  "block.pleasurehorizons.settlement_hub": "Settlement Hub",
+  "block.pleasurehorizons.house_tag": "House Building Tag",
+  "block.pleasurehorizons.carved_girl_pumpkin": "Carved Girl Pumpkin",
   "entity.pleasurehorizons.lucy": "Lucy",
-
   "entity.pleasurehorizons.mika": "Mika",
-
   "entity.pleasurehorizons.momo": "Momo",
-
   "entity.pleasurehorizons.slime": "Slime",
-  
   "entity.pleasurehorizons.coppie": "Coppie",
-
   "entity.pleasurehorizons.kobold": "Kobold",
-
   "entity.pleasurehorizons.custom_girl": "Custom Girl",
-
   "screen.pleasurehorizons.girl_inventory": "Inventory",
   "screen.pleasurehorizons.girl_inventory.relationship_tooltip": "Relationship Level",
   "screen.pleasurehorizons.girl_inventory.pregnancy_tooltip": "Pregnancy Stage",
-
-  "screen.pleasurehorizons.settlement_hub" : "Settlement Hub",
-
+  "screen.pleasurehorizons.settlement_hub": "Settlement Hub",
   "itemgroup.pleasurehorizons.pleasure_horizons_items": "Pleasure Horizons Items",
-
   "itemgroup.pleasurehorizons.pleasure_horizons_blocks": "Pleasure Horizons Blocks",
-
-  "msg.pleasurehorizons.noBedFound" : "We need a vacant bed nearby for this...",
-
-  "msg.pleasurehorizons.alreadyInRelationship" : "She's Already In A Relationship With Someone",
-
+  "msg.pleasurehorizons.noBedFound": "We need a vacant bed nearby for this...",
+  "msg.pleasurehorizons.alreadyInRelationship": "She's Already In A Relationship With Someone",
   "msg.pleasurehorizons.isPregnant": "She isn't in the mood to talk",
-
-  "msg.pleasurehorizons.canGoInToFreeCam" : "To go into freecam mode press F4",
-
+  "msg.pleasurehorizons.canGoInToFreeCam": "To go into freecam mode press F4",
   "key.pleasurehorizons.thrust": "Thrust",
-
   "key.pleasurehorizons.cum": "Cum",
-
   "key.categories.pleasurehorizons": "Pleasure Horizons",
-
-  "subtitles.bedrustle" : "Bed rustles",
-
-  "subtitles.belljingle" : "Bell Jingles",
-
-  "subtitles.clap" : "Clap",
-
-  "subtitles.cuminflation" : "Cum Inflation",
-
-  "subtitles.flap" : "Flap",
-
-  "subtitles.inserts" : "Inserts",
-
-  "subtitles.pounding" : "Pounding",
-
-  "subtitles.slap" : "Slap",
-
-  "subtitles.slide" : "Slide",
-
-  "subtitles.smallinserts" : "Small Inserts",
-
-  "subtitles.touch" : "Touch",
-
-  "subtitles.plob" : "Plob",
-
+  "subtitles.bedrustle": "Bed rustles",
+  "subtitles.belljingle": "Bell Jingles",
+  "subtitles.clap": "Clap",
+  "subtitles.cuminflation": "Cum Inflation",
+  "subtitles.flap": "Flap",
+  "subtitles.inserts": "Inserts",
+  "subtitles.pounding": "Pounding",
+  "subtitles.slap": "Slap",
+  "subtitles.slide": "Slide",
+  "subtitles.smallinserts": "Small Inserts",
+  "subtitles.touch": "Touch",
+  "subtitles.plob": "Plob",
   "subtitles.lucy.heavybreathing": "Heavy breathing",
-
   "subtitles.lucy.hmph": "Hmph",
-
   "subtitles.lucy.huh": "Huh",
-
   "subtitles.lucy.aftersessionmoan": "After Session Moan",
-
   "subtitles.lucy.ahh": "Ahh",
-
   "subtitles.lucy.bjmoan": "BJ Moan",
-
   "subtitles.lucy.giggle": "Giggle",
-
   "subtitles.lucy.happyoh": "Happy Oh",
-
   "subtitles.lucy.lightbreathing": "Light Breathing",
-
   "subtitles.lucy.lipsound": "Lip Sounds",
-
   "subtitles.lucy.mmm": "Mmm",
-
   "subtitles.lucy.moan": "Moan",
-
   "subtitles.lucy.sadoh": "Sad Oh",
-
   "subtitles.lucy.sigh": "Sigh",
-
   "subtitles.momo.ahh": "Ahh",
-
   "subtitles.momo.bjmoan": "BJ Moan",
-
   "subtitles.momo.moan": "Moan",
-
   "subtitles.momo.lightbreathing": "Light Breathing",
-
   "subtitles.momo.giggle": "Giggle",
-
   "subtitles.momo.hey": "Hey",
-
   "subtitles.momo.happyoh": "Happy Oh",
-
   "subtitles.momo.sadoh": "Sad Oh",
-
   "subtitles.momo.sigh": "Sigh",
-
   "subtitles.momo.huh": "Huh",
-
   "subtitles.momo.hmph": "Hmph",
-
   "subtitles.momo.mmm": "Mmm",
-
   "subtitles.mika.aftersessionmoan": "After Session Moan",
-
   "subtitles.mika.ahh": "Ahh",
-
   "subtitles.mika.bjmoan": "BJ Moan",
-
   "subtitles.mika.cometomommy": "Come To Mommy",
-
   "subtitles.mika.giggle": "Giggle",
-
   "subtitles.mika.goodboy": "Good Boy",
-
   "subtitles.mika.happyoh": "Happy Oh",
-
   "subtitles.mika.heavybreathing": "Heavy Breathing",
-
   "subtitles.mika.hmph": "Hmph",
-
   "subtitles.mika.huh": "Huh",
-
   "subtitles.mika.lightbreathing": "Light Breathing",
-
   "subtitles.mika.lipsound": "Lip Sounds",
-
   "subtitles.mika.mmm": "Mmm",
-
   "subtitles.mika.moan": "Moan",
-
   "subtitles.mika.mommyhorny": "Mommy's hornny",
-
   "subtitles.mika.sadoh": "Sad Oh",
-
   "subtitles.mika.sigh": "Sigh",
-
   "key.categories.freecam": "Pleasure Horizons - Freecam",
-
   "key.freecam.toggle": "Toggle Freecam",
-
   "key.freecam.playerControl": "Control Player",
-
   "key.freecam.tripodReset": "Reset Tripod",
-
   "key.freecam.configGui": "Config GUI",
-
   "msg.freecam.enable": "Freecam has been enabled.",
-
   "msg.freecam.disable": "Freecam has been disabled.",
-
   "msg.freecam.openTripod": "Opening camera %s",
-
   "msg.freecam.closeTripod": "Closing camera %s",
-
   "msg.freecam.tripodReset": "Reset camera %s",
-
   "text.autoconfig.pleasurehorizons.category.default": "Pleasure Horizons",
-
   "text.autoconfig.pleasurehorizons.category.freecam": "Free Cam",
-
   "text.autoconfig.pleasurehorizons.title": "Pleasure Horizons Options",
-
   "text.autoconfig.pleasurehorizons.option.girls": "Girls",
-
   "text.autoconfig.pleasurehorizons.option.girls.boobWindow": "Boob Window",
-
   "text.autoconfig.pleasurehorizons.option.girls.disableShading": "Disable Shading",
-
   "text.autoconfig.pleasurehorizons.option.girls.disableVillagerNose": "Disables Villager Nose",
-
   "text.autoconfig.pleasurehorizons.option.girls.disableVillagerNose.@Tooltip": "Disables the villager nose on the copper golem girl",
-
   "text.autoconfig.pleasurehorizons.option.girls.boobWindow.@Tooltip": "Makes the armor on the girls have a window to see their breast",
-
   "text.autoconfig.pleasurehorizons.option.girls.disableShading.@Tooltip": "Disables the shading/shadows on the girls and makes them have flat lighting",
-
   "text.autoconfig.pleasurehorizons.option.player": "Player",
-
   "text.autoconfig.pleasurehorizons.option.player.penisShaftColor": "Penis Shaft Color",
-
   "text.autoconfig.pleasurehorizons.option.player.penisShaftColor.@Tooltip": "Sets the color of the shaft of penis on the player model",
-
   "text.autoconfig.pleasurehorizons.option.player.penisHeadColor": "Penis Head Color",
-
   "text.autoconfig.pleasurehorizons.option.player.penisHeadColor.@Tooltip": "Sets the color of the head of penis on the player model",
-
   "text.autoconfig.pleasurehorizons.option.keybinds": "Keybinds",
-
   "text.autoconfig.pleasurehorizons.option.keybinds.holdThrust": "Hold Thrust",
-
   "text.autoconfig.pleasurehorizons.option.keybinds.holdThrust.@Tooltip": "Makes the thrust key act either as a toggle or a hold",
-
   "text.autoconfig.pleasurehorizons.option.controls": "Key Bindings",
-
   "text.autoconfig.pleasurehorizons.option.controls.@Tooltip": "Freecam key bindings.",
-
   "text.autoconfig.pleasurehorizons.option.movement": "Movement Options",
-
   "text.autoconfig.pleasurehorizons.option.movement.@Tooltip": "How the camera moves.",
-
   "text.autoconfig.pleasurehorizons.option.movement.flightMode": "Flight Mode",
-
   "text.autoconfig.pleasurehorizons.option.movement.flightMode.@Tooltip": "The type of flight used by freecam.",
-
   "text.autoconfig.pleasurehorizons.option.movement.flightMode.default": "Default",
-
   "text.autoconfig.pleasurehorizons.option.movement.flightMode.creative": "Creative",
-
   "text.autoconfig.pleasurehorizons.option.movement.horizontalSpeed": "Horizontal Speed",
-
   "text.autoconfig.pleasurehorizons.option.movement.horizontalSpeed.@Tooltip": "The horizontal speed of freecam.",
-
   "text.autoconfig.pleasurehorizons.option.movement.verticalSpeed": "Vertical Speed",
-
   "text.autoconfig.pleasurehorizons.option.movement.verticalSpeed.@Tooltip": "The vertical speed of freecam.",
-
   "text.autoconfig.pleasurehorizons.option.collision": "Collision Options",
-
   "text.autoconfig.pleasurehorizons.option.collision.@Tooltip": "Which blocks you can travel through in freecam.",
-
   "text.autoconfig.pleasurehorizons.option.collision.ignoreTransparent": "Ignore Transparent Blocks",
-
   "text.autoconfig.pleasurehorizons.option.collision.ignoreTransparent.@Tooltip": "Allows travelling through transparent blocks in freecam.",
-
   "text.autoconfig.pleasurehorizons.option.collision.ignoreOpenable": "Ignore Openable Blocks",
-
   "text.autoconfig.pleasurehorizons.option.collision.ignoreOpenable.@Tooltip": "Allows travelling through doors/trapdoors/gates in freecam.",
-
   "text.autoconfig.pleasurehorizons.option.collision.ignoreCustom": "Custom Ignore List",
-
   "text.autoconfig.pleasurehorizons.option.collision.ignoreCustom.@Tooltip[0]": "Allows travelling through specific blocks in freecam.",
-
   "text.autoconfig.pleasurehorizons.option.collision.whitelist.ids": "Ignore IDs",
-
   "text.autoconfig.pleasurehorizons.option.collision.whitelist.ids.@Tooltip[0]": "Use block id, e.g. \"grass_block\".",
-
   "text.autoconfig.pleasurehorizons.option.collision.whitelist.ids.@Tooltip[1]": "If the namespace is omitted, \"minehorizons:\" is assumed.",
-
   "text.autoconfig.pleasurehorizons.option.collision.whitelist.patterns": "Ignore Regular Expressions",
-
   "text.autoconfig.pleasurehorizons.option.collision.whitelist.patterns.@Tooltip[0]": "Use Regular Expression syntax.",
-
   "text.autoconfig.pleasurehorizons.option.collision.whitelist.patterns.@Tooltip[1]": "Matched against full block id, e.g. \"minehorizons:grass_block\".",
-
   "text.autoconfig.pleasurehorizons.option.collision.ignoreAll": "Ignore All Collision",
-
   "text.autoconfig.pleasurehorizons.option.collision.ignoreAll.@Tooltip[0]": "Allows travelling through all blocks in freecam.",
-
   "text.autoconfig.pleasurehorizons.option.collision.ignoreAll.@Tooltip[1]": "§eOverrides above settings.",
-
   "text.autoconfig.pleasurehorizons.option.collision.ignoreAll.@ModrinthTooltip[2]": "§cNOTE: Can only be used in singleplayer, creative, or with operator status.",
-
   "text.autoconfig.pleasurehorizons.option.collision.alwaysCheck": "Always Check Initial Collision",
-
   "text.autoconfig.pleasurehorizons.option.collision.alwaysCheck.@Tooltip[0]": "Whether §7Initial Perspective§r should check for",
-
   "text.autoconfig.pleasurehorizons.option.collision.alwaysCheck.@Tooltip[1]": "collision, even when using §7Ignore All Collision§r.",
-
   "text.autoconfig.pleasurehorizons.option.visual": "Visual Options",
-
   "text.autoconfig.pleasurehorizons.option.visual.@Tooltip": "The look of freecam.",
-
   "text.autoconfig.pleasurehorizons.option.visual.perspective": "Initial Perspective",
-
   "text.autoconfig.pleasurehorizons.option.visual.perspective.@Tooltip": "The initial perspective of the camera.",
-
   "text.autoconfig.pleasurehorizons.option.visual.perspective.firstPerson": "First Person",
-
   "text.autoconfig.pleasurehorizons.option.visual.perspective.thirdPerson": "Third Person",
-
   "text.autoconfig.pleasurehorizons.option.visual.perspective.thirdPersonMirror": "Mirror",
-
   "text.autoconfig.pleasurehorizons.option.visual.perspective.inside": "Inside",
-
   "text.autoconfig.pleasurehorizons.option.visual.hidePlayer": "Hide Player",
-
   "text.autoconfig.pleasurehorizons.option.visual.showPlayer.@Tooltip": "Hides your player model.",
-
   "text.autoconfig.pleasurehorizons.option.visual.showHand": "Show Hand",
-
   "text.autoconfig.pleasurehorizons.option.visual.showHand.@Tooltip": "Whether you can see your hand in freecam.",
-
   "text.autoconfig.pleasurehorizons.option.visual.fullBright": "Full Brightness",
-
   "text.autoconfig.pleasurehorizons.option.visual.fullBright.@Tooltip": "Increases brightness while in freecam.",
-
   "text.autoconfig.pleasurehorizons.option.visual.showSubmersion": "Show Submersion Fog",
-
   "text.autoconfig.pleasurehorizons.option.visual.showSubmersion.@Tooltip": "Whether you see a fog overlay underwater, in lava, or powdered snow.",
-
   "text.autoconfig.pleasurehorizons.option.utility": "Utility Options",
-
   "text.autoconfig.pleasurehorizons.option.utility.@Tooltip": "Freecam enhancements.",
-
   "text.autoconfig.pleasurehorizons.option.utility.disableOnDamage": "Disable on Damage",
-
   "text.autoconfig.pleasurehorizons.option.utility.disableOnDamage.@Tooltip": "Disables freecam when damage is received.",
-
   "text.autoconfig.pleasurehorizons.option.utility.freezePlayer": "Freeze Player",
-
   "text.autoconfig.pleasurehorizons.option.utility.freezePlayer.@Tooltip[0]": "Prevents player movement while freecam is active.",
-
   "text.autoconfig.pleasurehorizons.option.utility.freezePlayer.@Tooltip[1]": "§cWARNING: Multiplayer usage not advised.",
-
   "text.autoconfig.pleasurehorizons.option.utility.allowInteract": "Allow Interaction",
-
   "text.autoconfig.pleasurehorizons.option.utility.allowInteract.@Tooltip[0]": "Whether you can interact with blocks/entities in freecam.",
-
   "text.autoconfig.pleasurehorizons.option.utility.interactionMode": "Interaction Mode",
-
   "text.autoconfig.pleasurehorizons.option.utility.interactionMode.@Tooltip": "The source of block/entity interactions.",
-
   "text.autoconfig.pleasurehorizons.option.utility.interactionMode.camera": "Camera",
-
   "text.autoconfig.pleasurehorizons.option.utility.interactionMode.player": "Player",
-
   "text.autoconfig.pleasurehorizons.option.notification": "Notification Options",
-
   "text.autoconfig.pleasurehorizons.option.notification.@Tooltip": "Show or hide notifications.",
-
   "text.autoconfig.pleasurehorizons.option.notification.notifyFreecam": "Freecam Notifications",
-
   "text.autoconfig.pleasurehorizons.option.notification.notifyFreecam.@Tooltip": "Notifies you when entering/exiting freecam.",
-
   "text.autoconfig.pleasurehorizons.option.notification.notifyTripod": "Tripod Notifications",
-
-  "text.autoconfig.pleasurehorizons.option.notification.notifyTripod.@Tooltip": "Notifies you when entering/exiting tripod cameras."
+  "text.autoconfig.pleasurehorizons.option.notification.notifyTripod.@Tooltip": "Notifies you when entering/exiting tripod cameras.",
+  "screen.pleasurehorizons.common.confirm": "Confirm",
+  "screen.pleasurehorizons.common.cancel": "Cancel",
+  "screen.pleasurehorizons.common.enabled": "Enabled",
+  "screen.pleasurehorizons.common.disabled": "Disabled",
+  "screen.pleasurehorizons.common.value": "%s: %s",
+  "screen.pleasurehorizons.common.value_short": "Value: %s",
+  "screen.pleasurehorizons.common.axis.x": "X",
+  "screen.pleasurehorizons.common.axis.y": "Y",
+  "screen.pleasurehorizons.common.axis.z": "Z",
+  "screen.pleasurehorizons.customize.girl.title": "Customize Girl",
+  "screen.pleasurehorizons.customize.girl.breast_size": "Breast Size",
+  "screen.pleasurehorizons.customize.girl.breast_offset": "Breast Offset",
+  "screen.pleasurehorizons.customize.girl.can_get_impregnated": "Can Get Impregnated",
+  "screen.pleasurehorizons.customize.girl.clear": "Clear",
+  "screen.pleasurehorizons.customize.kobold.title": "Kobold Customization",
+  "screen.pleasurehorizons.customize.kobold.body_size": "Body Size",
+  "screen.pleasurehorizons.customize.kobold.breast_size": "Breast Size",
+  "screen.pleasurehorizons.customize.kobold.color_pattern": "Color Pattern:",
+  "screen.pleasurehorizons.customize.kobold.iris_color": "Iris Color:",
+  "screen.pleasurehorizons.customize.kobold.top_horns": "Top Horns:",
+  "screen.pleasurehorizons.customize.kobold.bottom_horns": "Bottom Horns:",
+  "screen.pleasurehorizons.customize.kobold.horn_type": "Type %s",
+  "screen.pleasurehorizons.customize.kobold.randomize": "Randomize",
+  "screen.pleasurehorizons.customize.vec3d.x_offset": "X Offset",
+  "screen.pleasurehorizons.customize.vec3d.y_offset": "Y Offset",
+  "screen.pleasurehorizons.customize.vec3d.z_offset": "Z Offset",
+  "screen.pleasurehorizons.scene_options.title": "Scene Options",
+  "tooltip.pleasurehorizons.relationship_level_required": "Requires Relationship Level %s",
+  "tooltip.pleasurehorizons.customize.kobold.body_size": "Size affects hitbox height\n65 = 1 block, 115 = 1.75 blocks",
+  "tooltip.pleasurehorizons.customize.kobold.breast_size": "Adjust breast size (60-160)",
+  "customize.pleasurehorizons.kobold.pattern.peach_banana": "Peach Banana",
+  "customize.pleasurehorizons.kobold.pattern.blue_white": "Blue White",
+  "customize.pleasurehorizons.kobold.pattern.red_orange": "Red Orange",
+  "customize.pleasurehorizons.kobold.pattern.green_lime": "Green Lime",
+  "customize.pleasurehorizons.kobold.pattern.purple_pink": "Purple Pink",
+  "customize.pleasurehorizons.kobold.pattern.gray_dark": "Gray Dark",
+  "customize.pleasurehorizons.kobold.pattern.cyan_teal": "Cyan Teal",
+  "action.pleasurehorizons.inventory.break_up": "Break Up",
+  "action.pleasurehorizons.inventory.set_base_here": "Set Base Here",
+  "action.pleasurehorizons.inventory.go_to_base": "Go To Base",
+  "action.pleasurehorizons.inventory.customize": "Customize",
+  "action.pleasurehorizons.inventory.sit": "Sit",
+  "action.pleasurehorizons.inventory.stand": "Stand",
+  "action.pleasurehorizons.inventory.follow_me": "Follow Me",
+  "action.pleasurehorizons.inventory.stop_following": "Stop Following",
+  "action.pleasurehorizons.inventory.strip": "Strip",
+  "action.pleasurehorizons.inventory.dress_up": "Dress Up",
+  "action.pleasurehorizons.inventory.talk": "Talk",
+  "settlement.pleasurehorizons.tab.resources.title": "Resources",
+  "settlement.pleasurehorizons.tab.resources.description": "Resource overview",
+  "settlement.pleasurehorizons.tab.settlers.title": "Settlers",
+  "settlement.pleasurehorizons.tab.settlers.description": "Population management",
+  "settlement.pleasurehorizons.no_data": "No Settlement Data",
+  "settlement.pleasurehorizons.resources.amount_of_buildings": "Amount Of Buildings",
+  "settlement.pleasurehorizons.resources.amount_of_settlers": "Amount Of Settlers",
+  "settlement.pleasurehorizons.resources.storage_usage": "Storage Usage:",
+  "settlement.pleasurehorizons.settlers.population": "Settlement Population",
+  "settlement.pleasurehorizons.settlers.total_population": "Total Population: %s",
+  "settlement.pleasurehorizons.settlers.employed": "Employed: %s",
+  "settlement.pleasurehorizons.settlers.idle": "Idle: %s",
+  "settlement.pleasurehorizons.settlers.occupations": "Occupations:",
+  "settlement.pleasurehorizons.settlers.occupation_entry": "• %s",
+  "settlement.pleasurehorizons.settlers.happiness": "Settlement Happiness:",
+  "settlement.pleasurehorizons.settlers.happiness_percent": "%s%%",
+  "msg.pleasurehorizons.building_tag.must_place_near_door": "You must place this tag above or beside a door!",
+  "msg.pleasurehorizons.building_tag.no_owned_settlements_nearby": "No nearby settlements found owned by you",
+  "msg.pleasurehorizons.building_tag.registering": "Registering building to %s",
+  "msg.pleasurehorizons.building_tag.removed_missing_door": "Building removed at %s because the door is missing!",
+  "msg.pleasurehorizons.settlement_hub.not_owned_by_you": "This is not owned by you",
+  "msg.pleasurehorizons.gift.liked": "She Liked The Gift",
+  "msg.pleasurehorizons.tame.ignored_try_gift": "She ignores you. Maybe try giving her a %s.",
+  "msg.pleasurehorizons.tame.asked_out_yes": "You asked %s out, and she blushed and said yes!",
+  "msg.pleasurehorizons.tame.broke_up": "You Broke Up With %s",
+  "msg.pleasurehorizons.tame.busy": "%s is busy at the moment",
+  "msg.pleasurehorizons.building_scanner.no_ground": "[BuildingScanner] Could not find ground below origin.",
+  "msg.pleasurehorizons.building_scanner.invalid_quadrants": "[BuildingScanner] Invalid building: only %s quadrants found (min %s).",
+  "msg.pleasurehorizons.building_scanner.missing_requirement": "Missing requirement: %s (Found %s/%s)",
+  "msg.pleasurehorizons.building_scanner.registered": "[BuildingScanner] Registered building with %s valid quadrants.",
+  "msg.pleasurehorizons.building_scanner.invalid_after_change": "[BuildingScanner] Invalid building at: X%s, Y%s, Z%s due to changes inside",
+  "command.pleasurehorizons.refresh_jiggle.success": "Refreshed All Loaded Girl Models",
+  "command.pleasurehorizons.custom_girl_info.no_profiles": "You have no profiles registered.",
+  "command.pleasurehorizons.custom_girl_info.profile_entry": "%s - %s",
+  "command.pleasurehorizons.custom_girl_info.switched_profile": "Switched girl profile to - %s",
+  "command.pleasurehorizons.locate_all.no_tamed_girls": "You have no tamed girls in this world.",
+  "command.pleasurehorizons.locate_all.entry": "%s coordinates -> X: %s Y: %s Z: %s",
+  "command.pleasurehorizons.locate_all.total": "Total girls found: %s",
+  "command.pleasurehorizons.spawn_custom.profile_not_found": "Girl profile not found: %s",
+  "command.pleasurehorizons.spawn_custom.invalid_position": "Invalid spawn position.",
+  "command.pleasurehorizons.spawn_custom.create_failed": "Failed to create girl entity.",
+  "command.pleasurehorizons.spawn_custom.spawn_failed": "Failed to spawn entity in the world.",
+  "command.pleasurehorizons.spawn_custom.success": "Spawned girl: %s",
+  "dialogue.pleasurehorizons.default.gift.like.0": "Nice",
+  "dialogue.pleasurehorizons.default.gift.like.1": "Thank you so much",
+  "dialogue.pleasurehorizons.default.gift.love.0": "Oh, Thank you",
+  "dialogue.pleasurehorizons.default.gift.love.1": "Love you ~_^",
+  "dialogue.pleasurehorizons.mika.gift.like.0": "Wait is that… An actual open eyeblossom…!",
+  "dialogue.pleasurehorizons.mika.gift.like.1": "You’re a pretty lame but this is… Thanks…!",
+  "dialogue.pleasurehorizons.mika.gift.like.2": "Amazing… So that’s what an eyeblossom looks like…!",
+  "dialogue.pleasurehorizons.mika.gift.love.0": "Mm, you’re actually pretty hot y’know…",
+  "dialogue.pleasurehorizons.mika.gift.love.1": "Are you in need of a mommy or something?",
+  "dialogue.pleasurehorizons.mika.gift.love.2": "C-Come on… This is too much…",
+  "dialogue.pleasurehorizons.lucy.gift.like.0": "Wow, for me? Thanks!",
+  "dialogue.pleasurehorizons.lucy.gift.like.1": "An allium? That’s so nice of you…!",
+  "dialogue.pleasurehorizons.lucy.gift.like.2": "Ahah, this is great!",
+  "dialogue.pleasurehorizons.lucy.gift.love.0": "Oh, another one? Well, you’re the real gift here~.",
+  "dialogue.pleasurehorizons.lucy.gift.love.1": "Babe, you’re too nice. And hot~.",
+  "dialogue.pleasurehorizons.lucy.gift.love.2": "Stop giving me gifts and just fuck me already~!",
+  "dialogue.pleasurehorizons.momo.gift.like.0": "Wow!!! A poppy!! Yay!!",
+  "dialogue.pleasurehorizons.momo.gift.like.1": "Wow, wow wow! A gift for me!",
+  "dialogue.pleasurehorizons.momo.gift.like.2": "Momo loves gifts! Give Momo more!",
+  "dialogue.pleasurehorizons.momo.gift.love.0": "Yay!! Another gift! You should really be my owner!",
+  "dialogue.pleasurehorizons.momo.gift.love.1": "Yay, yay, yay! Can we play now!",
+  "dialogue.pleasurehorizons.momo.gift.love.2": "M-Momo is in heat because of you…",
+  "dialogue.pleasurehorizons.coppie.gift.like.0": "This golem accepts this… thing.",
+  "dialogue.pleasurehorizons.coppie.gift.like.1": "This golem will accept the gift accordingly.",
+  "dialogue.pleasurehorizons.coppie.gift.like.2": "Why are you giving this golem gifts, master?",
+  "dialogue.pleasurehorizons.coppie.gift.love.0": "This golem… no… I appreciate this, master.",
+  "dialogue.pleasurehorizons.coppie.gift.love.1": "This really means alot to me master.",
+  "dialogue.pleasurehorizons.coppie.gift.love.2": "Are you sure you don’t want to use my sexual functions, master?",
+  "scene.pleasurehorizons.anal": "Anal",
+  "scene.pleasurehorizons.doggy": "Doggy",
+  "scene.pleasurehorizons.blow_job": "Blow Job",
+  "scene.pleasurehorizons.masturbation": "Masturbation",
+  "scene.pleasurehorizons.paizuri": "Paizuri",
+  "scene.pleasurehorizons.face_fuck": "Face Fuck",
+  "scene.pleasurehorizons.missionary": "Missionary",
+  "scene.pleasurehorizons.cowgirl": "Cowgirl",
+  "dialogue.pleasurehorizons.keyframe.mika.carry_intro.0": "I'm hungry..",
+  "dialogue.pleasurehorizons.keyframe.mika.carry_intro.1": "heh~",
+  "dialogue.pleasurehorizons.keyframe.mika.sit_down.0": "Come to mommy~",
+  "dialogue.pleasurehorizons.keyframe.mika.cum.good_boy": "goooood.. ehh.. boy.. hehe~",
+  "dialogue.pleasurehorizons.keyframe.mika.cowgirl_start.0": "Do you like what you see honey?~",
+  "dialogue.pleasurehorizons.keyframe.lucy.strip.0": "Hihi~",
+  "dialogue.pleasurehorizons.keyframe.lucy.bj_intro.0": "What are you...",
+  "dialogue.pleasurehorizons.keyframe.lucy.bj_intro.1": "eh... boys...",
+  "dialogue.pleasurehorizons.keyframe.lucy.bj_intro.2": "OHOhh...!",
+  "dialogue.pleasurehorizons.keyframe.lucy.bj_intro.3": "Was this really necessary?!",
+  "dialogue.pleasurehorizons.keyframe.lucy.bj_intro.4": "Oh~",
+  "dialogue.pleasurehorizons.keyframe.lucy.bj_intro.5": "You like it?~",
+  "dialogue.pleasurehorizons.keyframe.player.yee": "Yee",
+  "dialogue.pleasurehorizons.keyframe.lucy.bj_intro.6": "Hihihi~",
+  "dialogue.pleasurehorizons.keyframe.lucy.doggy_lay.0": "what are you waiting for?~",
+  "dialogue.pleasurehorizons.keyframe.lucy.doggy_lay.1": "this ass ain't gonna fuck itself...",
+  "dialogue.pleasurehorizons.keyframe.momo.sit_down.0": "come here big boy~",
+  "dialogue.pleasurehorizons.keyframe.example.sigh": "*Sigh*",
+  "dialogue.pleasurehorizons.keyframe.example.orgasm": "OooOh~"
 }

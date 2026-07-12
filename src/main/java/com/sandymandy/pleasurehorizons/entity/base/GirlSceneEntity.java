@@ -449,7 +449,7 @@ public abstract class GirlSceneEntity extends GirlEntity implements GeoEntity {
         if (type.equals(SceneType.STATIONARY_INTRO) || type.equals(SceneType.STATIONARY))
             return;
         player.setInvisible(true);
-        this.getScenePlayer().sendMessage(Text.of("msg.pleasurehorizons.canGoInToFreeCam"), true);
+        this.getScenePlayer().sendMessage(PleasureHorizonsLangUtils.msg("canGoInToFreeCam"), true);
         this.setSceneProgress(0f);
         this.setCumThreshold(getCurrentScene().cumThreshold());
         setThrusting(false);
@@ -589,11 +589,11 @@ public abstract class GirlSceneEntity extends GirlEntity implements GeoEntity {
         List<String> playerMsgs = SceneKeyframeEventRegistry.getPlayerMessage(key);
 
         for (String msg : girlMsgs) {
-            this.messageAsEntity(false, msg);
+            this.messageAsEntity(false, PleasureHorizonsLangUtils.translateOrLiteral(msg));
         }
 
         for (String msg : playerMsgs) {
-            this.messageAsPlayer(msg);
+            this.messageAsPlayer(PleasureHorizonsLangUtils.translateOrLiteral(msg));
         }
 
         List<SoundEvent> sounds = SceneKeyframeEventRegistry.getSound(this.getGirlID(), key);
@@ -1125,26 +1125,38 @@ public abstract class GirlSceneEntity extends GirlEntity implements GeoEntity {
     }
 
     public void messageAsEntity(String message) {
+        messageAsEntity(false, Text.literal(message));
+    }
+
+    public void messageAsEntity(Text message) {
         messageAsEntity(false, message);
     }
 
     public void messageAsEntity(boolean sendFromServer, String message){
-        String finalMessage = "<"+getGirlDisplayName()+"> " + message;
+        messageAsEntity(sendFromServer, Text.literal(message));
+    }
+
+    public void messageAsEntity(boolean sendFromServer, Text message){
+        Text finalMessage = Text.literal("<" + getGirlDisplayName() + "> ").append(message);
 
         if((sendFromServer && !this.getWorld().isClient()) || this.getScenePlayer() == null){
             PleasureHorizonsMessages.GlobleMessage(this.getWorld(), finalMessage);
         }
         else{
-            PleasureHorizonsMessages.PlayerSpecificMessage(this.getScenePlayer(),finalMessage);
+            PleasureHorizonsMessages.PlayerSpecificMessage(this.getScenePlayer(), finalMessage);
         }
 
     }
 
     public void messageAsPlayer(String message) {
+        messageAsPlayer(Text.literal(message));
+    }
+
+    public void messageAsPlayer(Text message) {
         if(this.getScenePlayer() == null) return;
 
         GameProfile profile = this.getScenePlayer().getGameProfile();
-        String finalMessage = "<" + profile.getName() + "> " + message;
+        Text finalMessage = Text.literal("<" + profile.getName() + "> ").append(message);
         PleasureHorizonsMessages.PlayerSpecificMessage(this.getScenePlayer(), finalMessage);
     }
 

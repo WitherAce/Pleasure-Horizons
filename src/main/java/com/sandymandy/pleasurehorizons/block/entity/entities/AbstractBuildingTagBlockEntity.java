@@ -4,6 +4,7 @@ import com.sandymandy.pleasurehorizons.PleasureHorizons;
 import com.sandymandy.pleasurehorizons.settlement.Settlement;
 import com.sandymandy.pleasurehorizons.settlement.building.BuildingType;
 import com.sandymandy.pleasurehorizons.util.PleasureHorizonsMessages;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import com.sandymandy.pleasurehorizons.util.Utils;
 import com.sandymandy.pleasurehorizons.util.managers.SettlementManager;
 import net.minecraft.block.BlockState;
@@ -90,7 +91,7 @@ public class AbstractBuildingTagBlockEntity extends BlockEntity {
                 Settlement settlement = be.getSettlement();
                 if (settlement != null) {
                     settlement.removeBuilding(doorPos, (ServerWorld) world);
-                    PleasureHorizonsMessages.GlobleMessage(world, "Building Removed at " + doorPos.toShortString() + " because the door is missing!");
+                    PleasureHorizonsMessages.GlobleMessage(world, PleasureHorizonsLangUtils.msg("building_tag.removed_missing_door", doorPos.toShortString()));
                     be.setDoorPos(doorNullPos);
                 }
             }
@@ -105,16 +106,16 @@ public class AbstractBuildingTagBlockEntity extends BlockEntity {
         BlockPos foundDoor = Utils.findNearbyDoor(world, pos, facingDirection);
 
         if (foundDoor == null) {
-            player.sendMessage(Text.literal("You must place this tag above or beside a door!").formatted(Formatting.RED), true);
+            player.sendMessage(PleasureHorizonsLangUtils.msg("building_tag.must_place_near_door").formatted(Formatting.RED), true);
             return ActionResult.FAIL;
         }
 
         if(nearestSettlement == null || !nearestSettlement.getOwner().equals(player.getUuid())){
-            player.sendMessage(Text.literal("No nearby settlements found owned by you").formatted(Formatting.RED), true);
+            player.sendMessage(PleasureHorizonsLangUtils.msg("building_tag.no_owned_settlements_nearby").formatted(Formatting.RED), true);
             return ActionResult.FAIL;
         }
 
-        player.sendMessage(Text.literal("Registering building to " + nearestSettlement.getName()), true);
+        player.sendMessage(PleasureHorizonsLangUtils.msg("building_tag.registering", nearestSettlement.getName()), true);
         nearestSettlement.registerBuilding(world, foundDoor, facingDirection, pos, this.getBuildingType(), player);
 
         this.setSettlement(nearestSettlement);
