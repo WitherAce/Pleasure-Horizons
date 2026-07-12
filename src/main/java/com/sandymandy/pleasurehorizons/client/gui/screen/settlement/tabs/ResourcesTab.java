@@ -3,6 +3,7 @@ package com.sandymandy.pleasurehorizons.client.gui.screen.settlement.tabs;
 import com.sandymandy.pleasurehorizons.client.gui.screen.settlement.SettlementHubScreen;
 import com.sandymandy.pleasurehorizons.client.gui.screen.settlement.SettlementTab;
 import com.sandymandy.pleasurehorizons.settlement.Settlement;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
 import net.minecraft.util.Colors;
@@ -22,7 +23,7 @@ public class ResourcesTab extends SettlementTab {
 
     @Override
     public Text getTitle() {
-        return Text.literal("Resources");
+        return PleasureHorizonsLangUtils.settlement("tab.resources.title");
     }
 
     @Override
@@ -43,7 +44,7 @@ public class ResourcesTab extends SettlementTab {
         // Example: Display resources
         context.drawText(
                 screen.getTextRenderer(),
-                Text.literal("Amount Of Buildings"),
+                PleasureHorizonsLangUtils.settlement("resources.amount_of_buildings"),
                 20, yOffset,
                 Colors.LIGHT_GRAY,
                 false
@@ -61,7 +62,7 @@ public class ResourcesTab extends SettlementTab {
 
         context.drawText(
                 screen.getTextRenderer(),
-                Text.literal("Amount Of Settlers"),
+                PleasureHorizonsLangUtils.settlement("resources.amount_of_settlers"),
                 20, yOffset,
                 Colors.LIGHT_GRAY,
                 false
@@ -85,7 +86,7 @@ public class ResourcesTab extends SettlementTab {
 
         context.drawText(
                 screen.getTextRenderer(),
-                Text.literal("Storage Usage:"),
+                PleasureHorizonsLangUtils.settlement("resources.storage_usage"),
                 barX, barY - 12,
                 Colors.LIGHT_GRAY,
                 false

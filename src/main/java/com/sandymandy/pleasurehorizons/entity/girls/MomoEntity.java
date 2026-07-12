@@ -3,11 +3,13 @@ package com.sandymandy.pleasurehorizons.entity.girls;
 import com.sandymandy.pleasurehorizons.entity.base.tamable.SettlementGirlEntityAI;
 import com.sandymandy.pleasurehorizons.entity.base.GirlEntity;
 import com.sandymandy.pleasurehorizons.util.variables.Scene;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
+import net.minecraft.text.Text;
 import net.minecraft.world.World;
 
 import java.util.List;
@@ -34,7 +36,7 @@ public class MomoEntity extends SettlementGirlEntityAI {
     @Override
     public List<Scene> getScenes() {
         return List.of(
-                Scene.onBed("Anal",
+                Scene.onBed("scene.pleasurehorizons.anal",
                         6,
                         List.of("anal_intro"),
                         List.of("anal_slow"),
@@ -48,7 +50,7 @@ public class MomoEntity extends SettlementGirlEntityAI {
                         "anal_lay_on_bed",
                         "anal_bed_idle"),
 
-                Scene.onBed("Doggy",
+                Scene.onBed("scene.pleasurehorizons.doggy",
                         8,
                         List.of("prone_doggy_intro", "prone_doggy_insert"),
                         List.of("prone_doggy_slow"),
@@ -65,13 +67,21 @@ public class MomoEntity extends SettlementGirlEntityAI {
     }
 
     @Override
-    public List<String> giftRepliesLike() {
-        return List.of("Wow!!! A poppy!! Yay!!", "Wow, wow wow! A gift for me!", "Momo loves gifts! Give Momo more!");
+    public List<Text> giftRepliesLike() {
+        return List.of(
+                PleasureHorizonsLangUtils.dialogue("momo.gift.like.0"),
+                PleasureHorizonsLangUtils.dialogue("momo.gift.like.1"),
+                PleasureHorizonsLangUtils.dialogue("momo.gift.like.2")
+        );
     }
 
     @Override
-    public List<String> giftRepliesLove() {
-        return List.of("Yay!! Another gift! You should really be my owner!", "Yay, yay, yay! Can we play now!", "M-Momo is in heat because of you…");
+    public List<Text> giftRepliesLove() {
+        return List.of(
+                PleasureHorizonsLangUtils.dialogue("momo.gift.love.0"),
+                PleasureHorizonsLangUtils.dialogue("momo.gift.love.1"),
+                PleasureHorizonsLangUtils.dialogue("momo.gift.love.2")
+        );
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {

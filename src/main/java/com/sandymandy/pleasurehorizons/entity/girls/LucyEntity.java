@@ -2,9 +2,11 @@ package com.sandymandy.pleasurehorizons.entity.girls;
 
 import com.sandymandy.pleasurehorizons.entity.base.tamable.SettlementGirlEntityAI;
 import com.sandymandy.pleasurehorizons.util.variables.Scene;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import net.minecraft.entity.EntityType;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
+import net.minecraft.text.Text;
 import net.minecraft.world.World;
 
 import java.util.List;
@@ -35,14 +37,14 @@ public class LucyEntity extends SettlementGirlEntityAI {
     public List<Scene> getScenes() {
         return List.of(
 
-                Scene.stationary("Masturbation",
+                Scene.stationary("scene.pleasurehorizons.masturbation",
                         4,
                         "masturbating",
                         4,
                         true,
                         true),
 
-                Scene.onPlayer("Paizuri",
+                Scene.onPlayer("scene.pleasurehorizons.paizuri",
                         6,
                         List.of("paizuri_intro"),
                         List.of("paizuri_slow"),
@@ -54,7 +56,7 @@ public class LucyEntity extends SettlementGirlEntityAI {
                         false),
 
 
-                Scene.onPlayer("Blow Job",
+                Scene.onPlayer("scene.pleasurehorizons.blow_job",
                         8,
                         List.of("blowjob_intro"),
                         List.of("blowjob_slow"),
@@ -65,7 +67,7 @@ public class LucyEntity extends SettlementGirlEntityAI {
                         false,
                         false),
 
-                Scene.onBed("Doggy",
+                Scene.onBed("scene.pleasurehorizons.doggy",
                         10,
                         List.of("doggy_intro"),
                         List.of("doggy_slow"),
@@ -82,12 +84,20 @@ public class LucyEntity extends SettlementGirlEntityAI {
     }
 
     @Override
-    public List<String> giftRepliesLike() {
-        return List.of("Wow, for me? Thanks!", "An allium? That’s so nice of you…!", "Ahah, this is great!");
+    public List<Text> giftRepliesLike() {
+        return List.of(
+                PleasureHorizonsLangUtils.dialogue("lucy.gift.like.0"),
+                PleasureHorizonsLangUtils.dialogue("lucy.gift.like.1"),
+                PleasureHorizonsLangUtils.dialogue("lucy.gift.like.2")
+        );
     }
 
     @Override
-    public List<String> giftRepliesLove() {
-        return List.of("Oh, another one? Well, you’re the real gift here~.", "Babe, you’re too nice. And hot~.", "Stop giving me gifts and just fuck me already~!");
+    public List<Text> giftRepliesLove() {
+        return List.of(
+                PleasureHorizonsLangUtils.dialogue("lucy.gift.love.0"),
+                PleasureHorizonsLangUtils.dialogue("lucy.gift.love.1"),
+                PleasureHorizonsLangUtils.dialogue("lucy.gift.love.2")
+        );
     }
 }

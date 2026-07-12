@@ -3,11 +3,13 @@ package com.sandymandy.pleasurehorizons.entity.girls;
 import com.sandymandy.pleasurehorizons.entity.base.GirlEntity;
 import com.sandymandy.pleasurehorizons.entity.base.tamable.SettlementGirlEntityAI;
 import com.sandymandy.pleasurehorizons.util.variables.Scene;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.attribute.DefaultAttributeContainer;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
+import net.minecraft.text.Text;
 import net.minecraft.world.World;
 
 import java.util.List;
@@ -39,7 +41,7 @@ public class MikaEntity extends SettlementGirlEntityAI {
     @Override
     public List<Scene> getScenes() {
         return List.of(
-                Scene.onPlayer("Face fuck",
+                Scene.onPlayer("scene.pleasurehorizons.face_fuck",
                         6,
                         List.of("carry_intro"),
                         List.of("carry_slow1"),
@@ -50,7 +52,7 @@ public class MikaEntity extends SettlementGirlEntityAI {
                         false,
                         false),
 
-                Scene.onBed("Missionary",
+                Scene.onBed("scene.pleasurehorizons.missionary",
                         8,
                         List.of("missionary_intro"),
                         List.of("missionary_slow"),
@@ -64,7 +66,7 @@ public class MikaEntity extends SettlementGirlEntityAI {
                         "sit_down",
                         "sit_down_idle"),
 
-                Scene.onBed("Cowgirl",
+                Scene.onBed("scene.pleasurehorizons.cowgirl",
                         10,
                         List.of("cowgirl_intro"),
                         List.of("cowgirl_slow"),
@@ -81,13 +83,21 @@ public class MikaEntity extends SettlementGirlEntityAI {
     }
 
     @Override
-    public List<String> giftRepliesLike() {
-        return List.of("Wait is that… An actual open eyeblossom…!", "You’re a pretty lame but this is… Thanks…!", "Amazing… So that’s what an eyeblossom looks like…!");
+    public List<Text> giftRepliesLike() {
+        return List.of(
+                PleasureHorizonsLangUtils.dialogue("mika.gift.like.0"),
+                PleasureHorizonsLangUtils.dialogue("mika.gift.like.1"),
+                PleasureHorizonsLangUtils.dialogue("mika.gift.like.2")
+        );
     }
 
     @Override
-    public List<String> giftRepliesLove() {
-        return List.of("Mm, you’re actually pretty hot y’know…", "Are you in need of a mommy or something?", "C-Come on… This is too much…");
+    public List<Text> giftRepliesLove() {
+        return List.of(
+                PleasureHorizonsLangUtils.dialogue("mika.gift.love.0"),
+                PleasureHorizonsLangUtils.dialogue("mika.gift.love.1"),
+                PleasureHorizonsLangUtils.dialogue("mika.gift.love.2")
+        );
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {

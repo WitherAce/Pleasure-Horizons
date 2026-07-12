@@ -3,6 +3,7 @@ package com.sandymandy.pleasurehorizons.mixins.settlement;
 import com.sandymandy.pleasurehorizons.settlement.Settlement;
 import com.sandymandy.pleasurehorizons.settlement.building.SettlementBuilding;
 import com.sandymandy.pleasurehorizons.util.PleasureHorizonsMessages;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import com.sandymandy.pleasurehorizons.util.Utils;
 import com.sandymandy.pleasurehorizons.util.managers.SettlementBuildingManager;
 import net.minecraft.block.BlockState;
@@ -49,7 +50,7 @@ public abstract class ServerWorldMixin {
 
         if (!stillValid) {
             settlement.removeBuilding(building.getDoorPos(), world);
-            PleasureHorizonsMessages.GlobleMessage(world, Text.literal("[BuildingScanner] Invalid building at: X" + doorPos.getX() + ", Y" + doorPos.getY() + ", Z" + doorPos.getZ() + " due to changes inside").formatted(Formatting.RED));
+            PleasureHorizonsMessages.GlobleMessage(world, PleasureHorizonsLangUtils.msg("building_scanner.invalid_after_change", doorPos.getX(), doorPos.getY(), doorPos.getZ()).formatted(Formatting.RED));
         }
     }
 }

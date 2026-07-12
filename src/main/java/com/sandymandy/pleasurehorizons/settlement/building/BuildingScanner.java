@@ -5,6 +5,7 @@ import com.sandymandy.pleasurehorizons.settlement.Settlement;
 import com.sandymandy.pleasurehorizons.util.Utils;
 import com.sandymandy.pleasurehorizons.util.managers.SettlementBuildingManager;
 import com.sandymandy.pleasurehorizons.util.variables.BlockEntry;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.server.world.ServerWorld;
@@ -47,7 +48,7 @@ public class BuildingScanner {
 
         BlockPos groundAligned = findGroundLevel(world, origin);
         if (groundAligned == null) {
-            player.sendMessage(Text.literal("[BuildingScanner] Could not find ground below origin.").formatted(Formatting.RED), false);
+            player.sendMessage(PleasureHorizonsLangUtils.msg("building_scanner.no_ground").formatted(Formatting.RED), false);
             return;
         }
 
@@ -115,7 +116,7 @@ public class BuildingScanner {
         if (hasSize && hasRequirements) {
             registerBuilding(world, doorPos, tagPos, type, structureBlocks, List.copyOf(validQuadrants), player);
         } else if (!hasSize) {
-            player.sendMessage(Text.literal("[BuildingScanner] Invalid building: only " + validQuadrants.size() + " quadrants found (min 9).").formatted(Formatting.RED), false);
+            player.sendMessage(PleasureHorizonsLangUtils.msg("building_scanner.invalid_quadrants", validQuadrants.size(), 9).formatted(Formatting.RED), false);
         }
     }
 
@@ -203,7 +204,7 @@ public class BuildingScanner {
 
             if (foundCount < requiredAmount) {
                 String name = (required instanceof TagKey<?> tag) ? tag.id().getPath() : ((Block) required).getName().getString();
-                if(player != null) player.sendMessage(Text.literal("Missing requirement: " + name + " (Found " + foundCount + "/" + requiredAmount + ")").formatted(Formatting.RED), false);
+                if(player != null) player.sendMessage(PleasureHorizonsLangUtils.msg("building_scanner.missing_requirement", name, foundCount, requiredAmount).formatted(Formatting.RED), false);
                 return false;
             }
         }
@@ -290,6 +291,6 @@ public class BuildingScanner {
                 "[BuildingScanner] Registered building with {} valid quadrants.",
                 validBlocks.size()
         );
-        player.sendMessage(Text.literal("[BuildingScanner] Registered building with " + validBlocks.size() + " valid quadrants.").formatted(Formatting.GREEN), false);
+        player.sendMessage(PleasureHorizonsLangUtils.msg("building_scanner.registered", validBlocks.size()).formatted(Formatting.GREEN), false);
     }
 }

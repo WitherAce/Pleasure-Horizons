@@ -6,13 +6,14 @@ import net.minecraft.client.gui.tooltip.Tooltip;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.Vec3d;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 public class Vec3dInputSection<T extends GirlSceneEntity> extends CustomizeSection<T> {
 
-    private final String label;
+    private final Text label;
     private final Supplier<Vec3d> valueGetter;
     private final Consumer<Vec3d> valueSetter;
 
@@ -20,7 +21,7 @@ public class Vec3dInputSection<T extends GirlSceneEntity> extends CustomizeSecti
     private TextFieldWidget yField;
     private TextFieldWidget zField;
 
-    public Vec3dInputSection(T entity, T previewEntity, String label,
+    public Vec3dInputSection(T entity, T previewEntity, Text label,
                              Supplier<Vec3d> valueGetter, Consumer<Vec3d> valueSetter) {
         super(entity, previewEntity);
         this.label = label;
@@ -39,7 +40,7 @@ public class Vec3dInputSection<T extends GirlSceneEntity> extends CustomizeSecti
         // Label
         screen.addWidget(new net.minecraft.client.gui.widget.TextWidget(
                 layout.centerX, currentY, layout.contentWidth, 20,
-                Text.literal(label),
+                label,
                 screen.getTextRenderer()
         ));
         currentY += 20;
@@ -50,23 +51,23 @@ public class Vec3dInputSection<T extends GirlSceneEntity> extends CustomizeSecti
         int startX = layout.centerX  + totalWidth;
 
         // X Field
-        xField = new TextFieldWidget(screen.getTextRenderer(), startX, currentY, fieldWidth, 20, Text.literal("X"));
+        xField = new TextFieldWidget(screen.getTextRenderer(), startX, currentY, fieldWidth, 20, PleasureHorizonsLangUtils.screen("common.axis.x"));
         xField.setText(String.valueOf(currentValue.getX()));
-        xField.setTooltip(Tooltip.of(Text.literal("X Offset")));
+        xField.setTooltip(Tooltip.of(PleasureHorizonsLangUtils.screen("customize.vec3d.x_offset")));
         xField.setChangedListener(text -> onValueChanged());
         screen.addWidget(xField);
 
         // Y Field
-        yField = new TextFieldWidget(screen.getTextRenderer(), startX + fieldWidth + fieldGap, currentY, fieldWidth, 20, Text.literal("Y"));
+        yField = new TextFieldWidget(screen.getTextRenderer(), startX + fieldWidth + fieldGap, currentY, fieldWidth, 20, PleasureHorizonsLangUtils.screen("common.axis.y"));
         yField.setText(String.valueOf(currentValue.getY()));
-        yField.setTooltip(Tooltip.of(Text.literal("Y Offset")));
+        yField.setTooltip(Tooltip.of(PleasureHorizonsLangUtils.screen("customize.vec3d.y_offset")));
         yField.setChangedListener(text -> onValueChanged());
         screen.addWidget(yField);
 
         // Z Field
-        zField = new TextFieldWidget(screen.getTextRenderer(), startX + (fieldWidth + fieldGap) * 2, currentY, fieldWidth, 20, Text.literal("Z"));
+        zField = new TextFieldWidget(screen.getTextRenderer(), startX + (fieldWidth + fieldGap) * 2, currentY, fieldWidth, 20, PleasureHorizonsLangUtils.screen("common.axis.z"));
         zField.setText(String.valueOf(currentValue.getZ()));
-        zField.setTooltip(Tooltip.of(Text.literal("Z Offset")));
+        zField.setTooltip(Tooltip.of(PleasureHorizonsLangUtils.screen("customize.vec3d.z_offset")));
         zField.setChangedListener(text -> onValueChanged());
         screen.addWidget(zField);
 

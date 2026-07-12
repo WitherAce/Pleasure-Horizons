@@ -5,9 +5,11 @@ import com.sandymandy.pleasurehorizons.entity.base.GirlEntity;
 import com.sandymandy.pleasurehorizons.entity.girls.KoboldEntity;
 import com.sandymandy.pleasurehorizons.networking.C2S.KoboldCustomizeC2SPacket;
 import com.sandymandy.pleasurehorizons.util.Colors;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 
 import static com.sandymandy.pleasurehorizons.util.Utils.getFormattedByUnderscore;
 
@@ -22,7 +24,7 @@ public class KoboldCustomizeScreen extends CustomizeScreen<KoboldEntity> {
     private int bottomHornType;
 
     public KoboldCustomizeScreen(int entityId, int previewEntityId) {
-        super(Text.literal("§6§lKobold Customization"), entityId, previewEntityId, KoboldEntity.class);
+        super(PleasureHorizonsLangUtils.screen("customize.kobold.title").formatted(Formatting.GOLD, Formatting.BOLD), entityId, previewEntityId, KoboldEntity.class);
 
         if (entity != null) {
             this.bodySize = entity.getBodySize();
@@ -40,31 +42,31 @@ public class KoboldCustomizeScreen extends CustomizeScreen<KoboldEntity> {
         // Body Size Slider
         sections.add(new SliderSection<>(
                 entity, previewEntity,
-                "Body Size", 65, 115,
+                PleasureHorizonsLangUtils.screen("customize.kobold.body_size"), 65, 115,
                 () -> bodySize,
                 value -> bodySize = value,
-                "Size affects hitbox height\n65 = 1 block, 115 = 1.75 blocks"
+                PleasureHorizonsLangUtils.tooltip("customize.kobold.body_size")
         ));
 
         // Breast Size Slider
         sections.add(new SliderSection<>(
                 entity, previewEntity,
-                "Breast Size", 60, 160,
+                PleasureHorizonsLangUtils.screen("customize.kobold.breast_size"), 60, 160,
                 () -> breastSize,
                 value -> {
                     breastSize = value;
                 },
-                "Adjust breast size (60-160)"
+                PleasureHorizonsLangUtils.tooltip("customize.kobold.breast_size")
         ));
 
         // Color Presets
         sections.add(new ButtonGridSection<>(
                 entity, previewEntity,
-                "§eColor Pattern:",
+                PleasureHorizonsLangUtils.screen("customize.kobold.color_pattern").formatted(Formatting.YELLOW),
                 "color_preset",
                 KoboldEntity.PatternPresets.values(),
                 2, // 2 columns
-                preset -> Text.literal(getFormattedByUnderscore(preset.name())),
+                preset -> PleasureHorizonsLangUtils.translate("customize.pleasurehorizons.kobold.pattern." + preset.name().toLowerCase()),
                 preset -> {
                     primaryColor = preset.primary;
                     secondaryColor = preset.secondary;
@@ -90,7 +92,7 @@ public class KoboldCustomizeScreen extends CustomizeScreen<KoboldEntity> {
 
         sections.add(new ButtonGridSection<>(
                 entity, previewEntity,
-                "§eIris Color:",
+                PleasureHorizonsLangUtils.screen("customize.kobold.iris_color").formatted(Formatting.YELLOW),
                 "iris_color",
                 irisColors,
                 3, // 3 columns
@@ -105,11 +107,11 @@ public class KoboldCustomizeScreen extends CustomizeScreen<KoboldEntity> {
         Integer[] topHornTypes = {0, 1, 2, 3, 4, 5, 6, 7};
         sections.add(new ButtonGridSection<>(
                 entity, previewEntity,
-                "§eTop Horns:",
+                PleasureHorizonsLangUtils.screen("customize.kobold.top_horns").formatted(Formatting.YELLOW),
                 "top_horn",
                 topHornTypes,
                 4, // 4 columns
-                type -> Text.literal("Type " + type),
+                type -> PleasureHorizonsLangUtils.screen("customize.kobold.horn_type", type),
                 type -> {
                     topHornType = type;
                 },
@@ -120,11 +122,11 @@ public class KoboldCustomizeScreen extends CustomizeScreen<KoboldEntity> {
         Integer[] bottomHornTypes = {0, 1, 2};
         sections.add(new ButtonGridSection<>(
                 entity, previewEntity,
-                "§eBottom Horns:",
+                PleasureHorizonsLangUtils.screen("customize.kobold.bottom_horns").formatted(Formatting.YELLOW),
                 "bottom_horn",
                 bottomHornTypes,
                 3, // 3 columns
-                type -> Text.literal("Type " + type),
+                type -> PleasureHorizonsLangUtils.screen("customize.kobold.horn_type", type),
                 type -> {
                     bottomHornType = type;
                 },
@@ -140,7 +142,7 @@ public class KoboldCustomizeScreen extends CustomizeScreen<KoboldEntity> {
             @Override
             public int render(CustomizeScreen<KoboldEntity> screen, LayoutConfig layout, int currentY) {
                 ButtonWidget randomizeBtn = ButtonWidget.builder(
-                        Text.literal("§d§lRandomize"),
+                        PleasureHorizonsLangUtils.screen("customize.kobold.randomize").formatted(Formatting.LIGHT_PURPLE, Formatting.BOLD),
                         button -> randomizeAll()
                 ).dimensions(layout.centerX, currentY, layout.contentWidth, 20).build();
 

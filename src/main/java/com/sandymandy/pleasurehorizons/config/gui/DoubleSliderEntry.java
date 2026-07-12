@@ -1,5 +1,6 @@
 package com.sandymandy.pleasurehorizons.config.gui;
 
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import com.google.common.util.concurrent.AtomicDouble;
 import me.shedaniel.clothconfig2.gui.entries.IntegerSliderEntry;
 import me.shedaniel.clothconfig2.gui.entries.TooltipListEntry;
@@ -126,7 +127,7 @@ class DoubleSliderEntry extends TooltipListEntry<Double> {
             fmt.setMinimumIntegerDigits(1);
             fmt.setMinimumFractionDigits(precision);
             fmt.setMaximumFractionDigits(precision);
-            setMessage(Text.literal("Value: " + fmt.format(DoubleSliderEntry.this.value.get())));
+            setMessage(PleasureHorizonsLangUtils.screen("common.value_short", fmt.format(DoubleSliderEntry.this.value.get())));
         }
 
         @Override

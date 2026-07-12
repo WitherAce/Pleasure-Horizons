@@ -4,6 +4,8 @@ import com.sandymandy.pleasurehorizons.client.gui.screen.customize.CustomizeSect
 import com.sandymandy.pleasurehorizons.entity.base.GirlSceneEntity;
 import com.sandymandy.pleasurehorizons.networking.C2S.RemovePreviewEntityC2SPacket;
 import com.sandymandy.pleasurehorizons.networking.C2S.SetGUIOpenStateC2SPacket;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
+import net.minecraft.util.Formatting;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
@@ -105,7 +107,7 @@ public abstract class CustomizeScreen<T extends GirlSceneEntity> extends Screen 
         int actionButtonWidth = (layout.contentWidth - 5) / 2;
 
         ButtonWidget confirmBtn = ButtonWidget.builder(
-                Text.literal("§a§lConfirm"),
+                PleasureHorizonsLangUtils.screen("common.confirm").formatted(Formatting.GREEN, Formatting.BOLD),
                 button -> {
                     onConfirm();
                     this.close();
@@ -114,7 +116,7 @@ public abstract class CustomizeScreen<T extends GirlSceneEntity> extends Screen 
         this.addDrawableChild(confirmBtn);
 
         ButtonWidget cancelBtn = ButtonWidget.builder(
-                Text.literal("§c§lCancel"),
+                PleasureHorizonsLangUtils.screen("common.cancel").formatted(Formatting.RED, Formatting.BOLD),
                 button -> this.close()
         ).dimensions(layout.centerX + actionButtonWidth + 5, currentY, actionButtonWidth, 20).build();
         this.addDrawableChild(cancelBtn);

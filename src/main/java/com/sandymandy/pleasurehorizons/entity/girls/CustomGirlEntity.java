@@ -3,6 +3,7 @@ package com.sandymandy.pleasurehorizons.entity.girls;
 import com.sandymandy.pleasurehorizons.entity.base.GirlEntity;
 import com.sandymandy.pleasurehorizons.entity.base.tamable.SettlementGirlEntityAI;
 import com.sandymandy.pleasurehorizons.util.json.CustomGirlLoader;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import com.sandymandy.pleasurehorizons.util.variables.CustomGirlProfile;
 import com.sandymandy.pleasurehorizons.util.variables.Scene;
 import net.minecraft.entity.EntityDimensions;
@@ -172,7 +173,7 @@ public class CustomGirlEntity extends SettlementGirlEntityAI {
             this.setProfile(profile, false);
 
             player.sendMessage(
-                    Text.literal("§dSwitched girl profile → §b" + profile.id()),
+                    PleasureHorizonsLangUtils.command("custom_girl_info.switched_profile", profile.id()),
                     true
             );
             return ActionResult.SUCCESS;

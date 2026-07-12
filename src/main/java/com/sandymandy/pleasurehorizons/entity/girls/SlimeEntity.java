@@ -44,7 +44,7 @@ public class SlimeEntity extends WildGirlEntity {
     @Override
     public List<Scene> getScenes() {
         return List.of(
-                Scene.onPlayer("Blow Job",
+                Scene.onPlayer("scene.pleasurehorizons.blow_job",
                         4,
                         List.of("blowjob_intro"),
                         List.of("blowjob_slow"),
@@ -55,7 +55,7 @@ public class SlimeEntity extends WildGirlEntity {
                         false,
                         false),
 
-                Scene.stationaryContact("Doggy",
+                Scene.stationaryContact("scene.pleasurehorizons.doggy",
                         6,
                         List.of("doggy_intro"),
                         List.of("doggy_slow"),

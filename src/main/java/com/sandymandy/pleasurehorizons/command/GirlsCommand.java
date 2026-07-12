@@ -8,6 +8,7 @@ import com.sandymandy.pleasurehorizons.entity.base.GirlEntity;
 import com.sandymandy.pleasurehorizons.entity.girls.CustomGirlEntity;
 import com.sandymandy.pleasurehorizons.networking.S2C.RefreshModelsS2CPacket;
 import com.sandymandy.pleasurehorizons.registries.GirlRegistry;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import com.sandymandy.pleasurehorizons.util.json.CustomGirlLoader;
 import com.sandymandy.pleasurehorizons.util.managers.TamedGirlManager;
 import com.sandymandy.pleasurehorizons.util.variables.CustomGirlProfile;
@@ -18,13 +19,11 @@ import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
 import java.util.concurrent.CompletableFuture;
 
-import static com.sandymandy.pleasurehorizons.util.Utils.getReadableItemName;
 import static net.minecraft.server.command.CommandManager.argument;
 import static net.minecraft.server.command.CommandManager.literal;
 
@@ -87,7 +86,7 @@ public class GirlsCommand {
     private static int refresh(ServerCommandSource source) throws CommandSyntaxException {
         ServerPlayNetworking.send(source.getPlayerOrThrow(), new RefreshModelsS2CPacket());
         source.sendFeedback(() ->
-                        Text.literal("Refreshed All Loaded Girl Models"),
+                        PleasureHorizonsLangUtils.command("refresh_jiggle.success"),
                 false
         );
 
@@ -98,11 +97,11 @@ public class GirlsCommand {
         ServerPlayerEntity player = source.getPlayer();
         if (player == null) return 0;
         if(CustomGirlLoader.REGISTERED_PROFILES.isEmpty()) {
-            player.sendMessage(Text.literal("§cYou have no profiles registered."), false);
+            player.sendMessage(PleasureHorizonsLangUtils.command("custom_girl_info.no_profiles").formatted(net.minecraft.util.Formatting.RED), false);
             return 0;
         }
         for (CustomGirlProfile profile : CustomGirlLoader.REGISTERED_PROFILES.values()){
-            player.sendMessage(Text.of("§d"+profile.id() + " → §b" + getReadableItemName(profile.tameItem())), false);
+            player.sendMessage(PleasureHorizonsLangUtils.command("custom_girl_info.profile_entry", profile.id(), profile.tameItem().getDefaultStack().getName()), false);
         }
         return 1;
     }
@@ -116,7 +115,7 @@ public class GirlsCommand {
 
         var owned = manager.getGirlsOwnedBy(player.getUuid());
         if (owned.isEmpty()) {
-            player.sendMessage(Text.literal("§cYou have no tamed girls in this world."), false);
+            player.sendMessage(PleasureHorizonsLangUtils.command("locate_all.no_tamed_girls").formatted(net.minecraft.util.Formatting.RED), false);
             return 0;
         }
 
@@ -129,15 +128,12 @@ public class GirlsCommand {
             String name = girl.getGirlDisplayName();
 
             player.sendMessage(
-                    Text.literal("§d" + name
-                            + "§b → X: " + (int) pos.x
-                            + " Y: " + (int) pos.y
-                            + " Z: " + (int) pos.z),
+                    PleasureHorizonsLangUtils.command("locate_all.entry", name, (int) pos.x, (int) pos.y, (int) pos.z),
                     false
             );
         }
 
-        player.sendMessage(Text.literal("§aTotal girls found: §e" + found), false);
+        player.sendMessage(PleasureHorizonsLangUtils.command("locate_all.total", found).formatted(net.minecraft.util.Formatting.GREEN), false);
         return found;
     }
 
@@ -147,21 +143,21 @@ public class GirlsCommand {
         // Validate profile
         CustomGirlProfile profile = CustomGirlLoader.LOADED_PROFILES.get(id);
         if (profile == null) {
-            source.sendError(Text.literal("Girl profile not found: " + id));
+            source.sendError(PleasureHorizonsLangUtils.command("spawn_custom.profile_not_found", id));
             return 0;
         }
 
         // Validate position
         BlockPos blockPos = BlockPos.ofFloored(pos);
         if (!world.isValid(blockPos)) {
-            source.sendError(Text.literal("Invalid spawn position."));
+            source.sendError(PleasureHorizonsLangUtils.command("spawn_custom.invalid_position"));
             return 0;
         }
 
         // Create entity
         CustomGirlEntity girl = GirlRegistry.CUSTOM_GIRL.create(world, net.minecraft.entity.SpawnReason.COMMAND);
         if (girl == null) {
-            source.sendError(Text.literal("Failed to create girl entity."));
+            source.sendError(PleasureHorizonsLangUtils.command("spawn_custom.create_failed"));
             return 0;
         }
 
@@ -177,11 +173,11 @@ public class GirlsCommand {
 
         // Spawn entity
         if (!world.spawnEntity(girl)) {
-            source.sendError(Text.literal("Failed to spawn entity in the world."));
+            source.sendError(PleasureHorizonsLangUtils.command("spawn_custom.spawn_failed"));
             return 0;
         }
 
-        source.sendFeedback(() -> Text.literal("Spawned girl: " + id), true);
+        source.sendFeedback(() -> PleasureHorizonsLangUtils.command("spawn_custom.success", id), true);
         return 1;
     }
 

@@ -7,6 +7,7 @@ import com.sandymandy.pleasurehorizons.registries.InventoryButtonRegistry;
 import com.sandymandy.pleasurehorizons.screen.GirlInventoryScreenHandler;
 import com.sandymandy.pleasurehorizons.screen.InventoryButtonAction;
 import com.sandymandy.pleasurehorizons.util.ScreenUtils;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.DrawContext;
@@ -136,7 +137,7 @@ public class GirlInventoryScreen extends HandledScreen<GirlInventoryScreenHandle
         }
 
         if (!button.active) {
-            button.setTooltip(Tooltip.of(Text.literal("Requires Relationship Level " + action.requiredRelationshipLevel())));
+            button.setTooltip(Tooltip.of(PleasureHorizonsLangUtils.tooltip("relationship_level_required", action.requiredRelationshipLevel())));
         }
 
         this.addDrawableChild(button);
@@ -173,15 +174,15 @@ public class GirlInventoryScreen extends HandledScreen<GirlInventoryScreenHandle
                 int y = startY + i * (buttonHeight + paddingY);
                 Text dynamicLabel = action.label();
 
-                if (action.label().getString().equals("Sit") && girl.isSitting()){
-                    dynamicLabel = Text.literal("Stand");
+                if (action.labelKey().equals("inventory.sit") && girl.isSitting()){
+                    dynamicLabel = PleasureHorizonsLangUtils.action("inventory.stand");
                 }
-                else if (action.label().getString().equals("Follow Me") && girl.isFollowing()){
-                    dynamicLabel = Text.literal("Stop Following");
+                else if (action.labelKey().equals("inventory.follow_me") && girl.isFollowing()){
+                    dynamicLabel = PleasureHorizonsLangUtils.action("inventory.stop_following");
                 }
 
-                if (action.label().getString().equals("Strip") && girl.isStripped()) {
-                    dynamicLabel = Text.literal("Dress Up");
+                if (action.labelKey().equals("inventory.strip") && girl.isStripped()) {
+                    dynamicLabel = PleasureHorizonsLangUtils.action("inventory.dress_up");
                 }
 
                 this.drawButton(dynamicLabel, action, centerX + 176 + paddingX, y, buttonWidth, buttonHeight);

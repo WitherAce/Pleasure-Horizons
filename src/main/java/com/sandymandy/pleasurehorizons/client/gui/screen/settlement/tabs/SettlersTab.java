@@ -3,6 +3,7 @@ package com.sandymandy.pleasurehorizons.client.gui.screen.settlement.tabs;
 import com.sandymandy.pleasurehorizons.client.gui.screen.settlement.SettlementHubScreen;
 import com.sandymandy.pleasurehorizons.client.gui.screen.settlement.SettlementTab;
 import com.sandymandy.pleasurehorizons.settlement.Settlement;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.text.Text;
 import net.minecraft.util.Colors;
@@ -21,7 +22,7 @@ public class SettlersTab extends SettlementTab {
 
     @Override
     public Text getTitle() {
-        return Text.literal("Settlers");
+        return PleasureHorizonsLangUtils.settlement("tab.settlers.title");
     }
 
     @Override
@@ -31,7 +32,7 @@ public class SettlersTab extends SettlementTab {
         // Header
         context.drawText(
                 screen.getTextRenderer(),
-                Text.literal("Settlement Population").formatted(Formatting.BOLD),
+                PleasureHorizonsLangUtils.settlement("settlers.population").formatted(Formatting.BOLD),
                 10, yOffset,
                 Colors.WHITE,
                 true
@@ -42,7 +43,7 @@ public class SettlersTab extends SettlementTab {
         // Population stats
         context.drawText(
                 screen.getTextRenderer(),
-                Text.literal("Total Population: 25"),
+                PleasureHorizonsLangUtils.settlement("settlers.total_population", 25),
                 20, yOffset,
                 Colors.LIGHT_GRAY,
                 false
@@ -51,7 +52,7 @@ public class SettlersTab extends SettlementTab {
 
         context.drawText(
                 screen.getTextRenderer(),
-                Text.literal("Employed: 20"),
+                PleasureHorizonsLangUtils.settlement("settlers.employed", 20),
                 20, yOffset,
                 0x00FF0000,
                 false
@@ -60,7 +61,7 @@ public class SettlersTab extends SettlementTab {
 
         context.drawText(
                 screen.getTextRenderer(),
-                Text.literal("Idle: 5"),
+                PleasureHorizonsLangUtils.settlement("settlers.idle", 5),
                 20, yOffset,
                 0xFFAA0000,
                 false
@@ -70,7 +71,7 @@ public class SettlersTab extends SettlementTab {
         // Settler categories
         context.drawText(
                 screen.getTextRenderer(),
-                Text.literal("Occupations:").formatted(Formatting.UNDERLINE),
+                PleasureHorizonsLangUtils.settlement("settlers.occupations").formatted(Formatting.UNDERLINE),
                 20, yOffset,
                 Colors.LIGHT_YELLOW,
                 false
@@ -89,7 +90,7 @@ public class SettlersTab extends SettlementTab {
         for (String occupation : occupations) {
             context.drawText(
                     screen.getTextRenderer(),
-                    Text.literal("• " + occupation),
+                    PleasureHorizonsLangUtils.settlement("settlers.occupation_entry", occupation),
                     30, yOffset,
                     Colors.LIGHT_GRAY,
                     false
@@ -102,7 +103,7 @@ public class SettlersTab extends SettlementTab {
         // Happiness indicator
         context.drawText(
                 screen.getTextRenderer(),
-                Text.literal("Settlement Happiness:"),
+                PleasureHorizonsLangUtils.settlement("settlers.happiness"),
                 20, yOffset,
                 Colors.GRAY,
                 false
@@ -120,7 +121,7 @@ public class SettlersTab extends SettlementTab {
 
         context.drawText(
                 screen.getTextRenderer(),
-                Text.literal("85%"),
+                PleasureHorizonsLangUtils.settlement("settlers.happiness_percent", 85),
                 barX + barWidth + 5, yOffset,
                 0xFFAA00,
                 false

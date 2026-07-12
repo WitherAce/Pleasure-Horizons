@@ -7,6 +7,7 @@ import com.sandymandy.pleasurehorizons.item.PleasureHorizonsItems;
 import com.sandymandy.pleasurehorizons.registries.PleasureHorizonsSoundEventRegistry;
 import com.sandymandy.pleasurehorizons.screen.GirlInventoryScreenHandlerFactory;
 import com.sandymandy.pleasurehorizons.util.PleasureHorizonsMessages;
+import com.sandymandy.pleasurehorizons.util.PleasureHorizonsLangUtils;
 import com.sandymandy.pleasurehorizons.util.managers.TamedGirlManager;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeavesBlock;
@@ -44,7 +45,6 @@ import java.util.List;
 import java.util.Optional;
 
 import static com.sandymandy.pleasurehorizons.util.Utils.getPlayerName;
-import static com.sandymandy.pleasurehorizons.util.Utils.getReadableItemName;
 
 public abstract class TameableGirlEntity extends GirlSceneEntity implements Tameable {
 
@@ -53,11 +53,17 @@ public abstract class TameableGirlEntity extends GirlSceneEntity implements Tame
             TameableGirlEntity.class, TrackedDataHandlerRegistry.LAZY_ENTITY_REFERENCE
     );
 
-    public List<String> giftRepliesLike() {
-        return List.of("Nice", "Thank you so much");
+    public List<Text> giftRepliesLike() {
+        return List.of(
+                PleasureHorizonsLangUtils.dialogue("default.gift.like.0"),
+                PleasureHorizonsLangUtils.dialogue("default.gift.like.1")
+        );
     }
-    public List<String> giftRepliesLove() {
-        return List.of("Oh, Thank you", "Love you ~_^");
+    public List<Text> giftRepliesLove() {
+        return List.of(
+                PleasureHorizonsLangUtils.dialogue("default.gift.love.0"),
+                PleasureHorizonsLangUtils.dialogue("default.gift.love.1")
+        );
     }
 
     protected TameableGirlEntity(EntityType<? extends GirlSceneEntity> entityType, World world) {
@@ -108,7 +114,7 @@ public abstract class TameableGirlEntity extends GirlSceneEntity implements Tame
         if (this.isOwner(player)) {
             if (itemInHand.equals(isAttractedTo()) && getCurrentRelationshipLevel() < maxRelationshipLevel()) {
                 itemStack.decrementUnlessCreative(1, player);
-                player.sendMessage(Text.literal("She Liked The Gift"), true);
+                player.sendMessage(PleasureHorizonsLangUtils.msg("gift.liked"), true);
                 if(getCurrentRelationshipLevel() < 4) messageAsEntity(this.giftRepliesLike().get(RANDOM.nextInt(this.giftRepliesLike().size())));
                 else messageAsEntity(this.giftRepliesLove().get(RANDOM.nextInt(this.giftRepliesLove().size())));
                 setCurrentRelationshipLevel(getCurrentRelationshipLevel() + 1);
@@ -141,7 +147,7 @@ public abstract class TameableGirlEntity extends GirlSceneEntity implements Tame
             return ActionResult.SUCCESS_SERVER;
         }
 
-        player.sendMessage(Text.literal("She ignores you. Maybe try giving her a " + getReadableItemName(this.isAttractedTo()) + "."), true);
+        player.sendMessage(PleasureHorizonsLangUtils.msg("tame.ignored_try_gift", this.isAttractedTo().getDefaultStack().getName()), true);
         return ActionResult.FAIL;
     }
 
@@ -153,7 +159,7 @@ public abstract class TameableGirlEntity extends GirlSceneEntity implements Tame
             this.navigation.stop();
             setTarget(null);
             this.getWorld().sendEntityStatus(this, PleasureHorizonsEntityStatuses.POSITIVE_REACTION_PARTICLES);
-            player.sendMessage(Text.literal("You Asked " + getGirlDisplayName() + " Out And She Said §aYes" ), true);
+            player.sendMessage(PleasureHorizonsLangUtils.msg("tame.asked_out_yes", getGirlDisplayName()), true);
             this.setBasePosHere();
         } else {
             this.getWorld().sendEntityStatus(this, PleasureHorizonsEntityStatuses.NEGATIVE_REACTION_PARTICLES);
@@ -171,7 +177,7 @@ public abstract class TameableGirlEntity extends GirlSceneEntity implements Tame
             this.dropInventory((ServerWorld) this.getWorld());
             this.setCurrentRelationshipLevel(0);
             if(!isTamed() && !isOwner(player)){
-                player.sendMessage(Text.literal("§cYou Broke Up With " + getGirlDisplayName()), true);
+                player.sendMessage(PleasureHorizonsLangUtils.msg("tame.broke_up", getGirlDisplayName()).formatted(net.minecraft.util.Formatting.RED), true);
             }
         }
     }
@@ -217,7 +223,7 @@ public abstract class TameableGirlEntity extends GirlSceneEntity implements Tame
         else if(isMovementLocked() &! damageType.equals("outOfWorld") || damageType.equals("genericKill")){
             if(!this.hasPassengers()){
                 ((PlayerEntity)this.getOwner()).sendMessage(
-                        Text.of(getGirlDisplayName() + " is busy at the moment"), true);
+                        PleasureHorizonsLangUtils.msg("tame.busy", getGirlDisplayName()), true);
             }
             return false;
         }
