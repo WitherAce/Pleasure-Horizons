@@ -4,3 +4,37 @@ By the way, the first link is for the official Needs of Nature page. That's so y
 
 https://www.loverslab.com/topic/270877-needsofnature-official-website/
 https://needsofnature.com/home/
+
+Needs of Nature is an adult mod that utilizes Geckolib to create an immersive experience that fits vanilla looks and mechanics. Adult mechanics are designed to be challenging, presenting both danger and rewards. Every part of the mod is highly customizable, and most features are toggleable according to player preferences.
+
+Many features and frameworks are inspired by amazing user-content-focused mods like SCake and WickedWhims, and adult games like DoL.
+
+Features:
+Heat & Attacks:
+Every mob and player with valid animations has a new stat called "Heat", which slowly increases over time and determines its behavior inside NoN. If a mob has high enough heat, it will attempt to start an animation with another mob if its heat is high enough, or alternatively join an existing animation. If a mob's heat gets too high, it will attack any nearby mob/player with an animation. If a player is attacked, the player will need to escape by mashing A and D. If the player can't escape in time, they will lie defeated, allowing them to be attacked by nearby mobs until they successfully escape. If the player's heat is high, it will make escaping harder and also increase nearby mobs' heat, making managing player heat important if you don't want to get attacked. Player masturbation is also added, which allows players to decrease a smaller amount of heat and invite nearby mobs to start a voluntary animation. These animations can be stopped at any time by pressing Shift.
+
+Cum Tank:
+Every player will have an internal cum tank where mob cum will be stored after peaked animations. If the tank is too full, it will slow down the player and decrease jump height. Bottles can then be used by looking down with a bottle in hand and right-clicking to gather cum and craft special items that will alter mobs' NoN behavior, like preventing them from attacking with animations and lowering or increasing their natural heat accumulation. Some crafting recipes and items are specific to the mob's cum, so collecting mob-specific cum is part of the gameplay. You can also craft a Horse Cum Collector, which is a good way to collect Horse Cum less manually.
+
+Pregnancy:
+There is a chance for the player to get pregnant after a peaked animation. After some time, it will trigger a birth animation, and one or more mobs or eggs will spawn. A new Fertility potion can increase the probability of getting pregnant. Don't drink milk while pregnant!
+
+Mess & Clothes Ripping Systems:
+Certain events will trigger visual changes on the player's skin. Each attack animation will slowly destroy the player's clothes, and each peak will increase the visible mess on the player, depending on where the involved mob has peaked. The skin can be repaired by clicking the repair button in the inventory while near a crafting bench, and destroyed by clicking on the player with shears. Mess can be cleaned up by standing in water or rain. The standard pack provides some destroyed skins for default skins, but it's possible to add your own destroyed skins and custom per-player destroyed skin masks inside the config/needsofnature directory, which will be synced with all other players. If the player is naked and messed up, it will attract attention.
+
+Player and Mob Gender:
+Players and mobs will be male, female, or both, which will change their eligibility for animations and features. The mod content and features are heavily centered around a female player, but a male player is possible and supported.
+
+Player x Player system:
+Players can request a animation by sneak, right clicking another player. The other player will then get a popup and can accept or reject that animation. If the player has full heat (In Heat III) he will also be able to attack another player with an animation by punching them with an empty hand. Its possible to change per player animation behavior in the 'Player Profiles', making it possible to either prevent certain players from attacking you or allowing certain players to start animations with you without asking first (free use)
+
+Vanilla Overrides:
+Vanilla features like mob breeding and milking are adjusted to fit NoN's animations and new gender system. Like everything in this mod, this is toggleable.
+
+Trinket Integration:
+Data-driven NoN accessories can be added, which display on the player and can add a variety of effects, like slower liquid decay, pregnancy prevention, and protection from certain animations.
+
+Buttplug.io Integration:
+Support for a variety of different toys that can be linked using IntiFace, which will dynamically sync toys to NoN events.
+
+Content Packs:
